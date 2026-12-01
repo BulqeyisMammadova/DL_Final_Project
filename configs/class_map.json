@@ -1,0 +1,6 @@
+{
+  "other": 0,
+  "door_knock": 1,
+  "doorbell": 2,
+  "alarm": 3
+}
