@@ -2,6 +2,7 @@ import csv
 import soundfile as sf
 import torch
 from pathlib import Path
+from torch.utils.data import Dataset
 
 def read_manifest(path):
     with path.open("r", encoding="utf-8-sig", newline="") as file:
@@ -24,6 +25,21 @@ def load_audio(path):
         raise ValueError("Səs mono olmalıdır.")
     return waveform, sample_rate
 
+class HomeSoundDataset(Dataset):
+    def __init__(self, records, root):
+        self.records = records
+        self.root = Path(root)
+
+    def __len__(self):
+        return len(self.records)
+
+    def __getitem__(self, index):
+        record = self.records[index]
+        audio_path = self.root / record["path"]
+        waveform, _ = load_audio(audio_path)
+        audio_tensor = torch.from_numpy(waveform)
+        label_id = int(record["label_id"])
+        return audio_tensor, label_id
 
 
 def main():
@@ -52,10 +68,18 @@ def main():
     print("Sinif:", first_record["label"])
     print("Bölgü:", first_record["split"])
 
+    # train_records = select_split(records, "train")
+    # val_records = select_split(records, "val")
+    # print("Train səs sayı:", len(train_records))
+    # print("Validation səs sayı:", len(val_records))
+
     train_records = select_split(records, "train")
     val_records = select_split(records, "val")
-    print("Train səs sayı:", len(train_records))
-    print("Validation səs sayı:", len(val_records))
+    train_dataset = HomeSoundDataset(train_records, ROOT)
+    val_dataset = HomeSoundDataset(val_records, ROOT)
+    print("Train dataset ölçüsü:", len(train_dataset))
+    print("Validation dataset ölçüsü:", len(val_dataset))
+
     # train_records = []
     # val_records = []
     # for record in records:
@@ -67,20 +91,27 @@ def main():
     # print("Validation səs sayı:", len(val_records))
 
 
-    sample = train_records[0]
-    audio_path = ROOT / sample["path"]
-    # waveform, sample_rate = sf.read(audio_path, dtype="float32")
-    waveform, sample_rate = load_audio(audio_path)
-    print("Səsin forması:", waveform.shape)
-    print("Nümunələmə tezliyi:", sample_rate)
-    print("Müddət:", len(waveform) / sample_rate)
+    # sample = train_records[0]
+    # audio_path = ROOT / sample["path"]
+    # # waveform, sample_rate = sf.read(audio_path, dtype="float32")
+    # waveform, sample_rate = load_audio(audio_path)
+    # print("Səsin forması:", waveform.shape)
+    # print("Nümunələmə tezliyi:", sample_rate)
+    # print("Müddət:", len(waveform) / sample_rate)
 
-    audio_tensor = torch.from_numpy(waveform)
-    label_id = int(sample["label_id"])
+    # audio_tensor = torch.from_numpy(waveform)
+    # label_id = int(sample["label_id"])
+    # print("İlk 10 qiymət:", audio_tensor[:10])
+    # print("Tensorun ölçüsü:", audio_tensor.shape)
+    # print("Məlumat tipi:", audio_tensor.dtype)
+    # print("Sinfin nömrəsi:", label_id)
+    audio_tensor, label_id = train_dataset[0]
     print("İlk 10 qiymət:", audio_tensor[:10])
     print("Tensorun ölçüsü:", audio_tensor.shape)
     print("Məlumat tipi:", audio_tensor.dtype)
     print("Sinfin nömrəsi:", label_id)
+
+
 
     selected_records = train_records + val_records
     missing_files = []
