@@ -1,4 +1,6 @@
 import csv
+import soundfile as sf
+import torch
 from pathlib import Path
 
 current_file = Path(__file__).resolve()
@@ -33,3 +35,48 @@ for record in records:
         val_records.append(record)
 print("Train səs sayı:", len(train_records))
 print("Validation səs sayı:", len(val_records))
+
+sample = train_records[0]
+audio_path = ROOT / sample["path"]
+waveform, sample_rate = sf.read(audio_path, dtype="float32")
+print("Səsin forması:", waveform.shape)
+print("Nümunələmə tezliyi:", sample_rate)
+print("Müddət:", len(waveform) / sample_rate)
+
+audio_tensor = torch.from_numpy(waveform)
+label_id = int(sample["label_id"])
+print("İlk 10 qiymət:", audio_tensor[:10])
+print("Tensorun ölçüsü:", audio_tensor.shape)
+print("Məlumat tipi:", audio_tensor.dtype)
+print("Sinfin nömrəsi:", label_id)
+
+selected_records = train_records + val_records
+missing_files = []
+for record in selected_records:
+    file_path = ROOT / record["path"]
+    if not file_path.is_file():
+        missing_files.append(record["path"])
+print("Yoxlanılan fayl sayı:", len(selected_records))
+print("Çatışmayan fayl sayı:", len(missing_files))
+print("İlk 5 çatışmayan fayl:", missing_files[:5])
+
+
+
+
+problem_files = []
+missing_durations = []
+for record in selected_records:
+    audio_path = ROOT / record["path"]
+    info = sf.info(audio_path)
+    has_problem = info.samplerate != 16000 or info.channels != 1
+    duration_text = record["duration_s"].strip()
+    if duration_text == "":
+        missing_durations.append(record["file_id"])
+    elif abs(info.duration - float(duration_text)) > 0.05:
+        has_problem = True
+    if has_problem:
+        problem_files.append(record["file_id"])
+print("Uyğunsuz fayl sayı:", len(problem_files))
+print("İlk 5 uyğunsuz fayl:", problem_files[:5])
+print("CSV-də müddəti boş olan:", len(missing_durations))
+print("Müddəti müqayisə edilən:", len(selected_records) - len(missing_durations))
