@@ -91,7 +91,8 @@ Data auditini təkrarlamaq: `python src/data/audit_sources.py` (nəticə `docs/d
 ## 8. Etiket keyfiyyəti (dinləmə yoxlaması)
 
 Hər sinifdən təsadüfi 20 FSD50K səsi dinləndi (seed 42):
-
+Süzgəcdən sonra yeni 20 səslik nümunədə 17/20 (~85%) düzgün çıxdı.
+Fayl: `docs/data_audit/listening_check_knock_v2.csv`
 | Sinif | Düzgün | Faiz |
 |---|---|---|
 | doorbell | 17/20 | 85% |
@@ -103,11 +104,11 @@ Hər sinifdən təsadüfi 20 FSD50K səsi dinləndi (seed 42):
 
 | Sinif | train | val | test | Cəmi |
 |---|---|---|---|---|
-| other | 3102 | 553 | 924 | 4579 |
-| door_knock | 233 | 46 | 106 | 385 |
+|| other | 3102 | 553 | 924 | 4579 |
+| door_knock | 231 | 41 | 90 | 362 |
 | doorbell | 122 | 32 | 37 | 191 |
 | alarm | 104 | 22 | 27 | 153 |
-| **Cəmi** | 3561 | 653 | 1094 | 5308 |
+| **Cəmi** | 3559 | 648 | 1078 | 5285 |
 
 Təxminən 67% train, 12% validation, 21% test. Akademiyanın 5.000 klip tələbi ödənir.
 
