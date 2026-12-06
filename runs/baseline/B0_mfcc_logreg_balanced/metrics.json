@@ -1,7 +1,7 @@
 {
-  "run_id": "B0_mfcc_logreg_balanced_20261206-174904",
-  "commit": "3d8dcf6",
-  "manifest_sha256_12": "06afce48e475",
+  "run_id": "B0_mfcc_logreg_balanced_20261206-191103",
+  "commit": "d3038c8",
+  "manifest_sha256_12": "73bc57dd46b4",
   "class_map": {
     "other": 0,
     "door_knock": 1,
@@ -13,68 +13,68 @@
   "model": "StandardScaler + LogisticRegression(max_iter=2000)",
   "class_weight": "balanced",
   "seed": 42,
-  "n_train": 3792,
+  "n_train": 3821,
   "n_val": 687,
-  "runtime_s": 0.2,
-  "val_macro_f1": 0.537,
+  "runtime_s": 0.3,
+  "val_macro_f1": 0.5421,
   "val_per_class": {
     "other": {
-      "precision": 0.9555,
-      "recall": 0.6734,
-      "f1-score": 0.79,
+      "precision": 0.9653,
+      "recall": 0.6679,
+      "f1-score": 0.7895,
       "support": 542.0
     },
     "door_knock": {
-      "precision": 0.3182,
+      "precision": 0.3153,
       "recall": 0.8974,
-      "f1-score": 0.4698,
+      "f1-score": 0.4667,
       "support": 39.0
     },
     "doorbell": {
-      "precision": 0.32,
-      "recall": 0.5161,
-      "f1-score": 0.3951,
+      "precision": 0.36,
+      "recall": 0.5806,
+      "f1-score": 0.4444,
       "support": 31.0
     },
     "alarm": {
-      "precision": 0.1791,
+      "precision": 0.1667,
       "recall": 0.5714,
-      "f1-score": 0.2727,
+      "f1-score": 0.2581,
       "support": 21.0
     },
     "baby_cry": {
-      "precision": 0.641,
+      "precision": 0.6329,
       "recall": 0.9259,
-      "f1-score": 0.7576,
+      "f1-score": 0.7519,
       "support": 54.0
     }
   },
   "val_confusion_matrix": [
     [
-      365,
+      362,
       73,
-      31,
-      51,
-      22
+      27,
+      56,
+      24
     ],
     [
-      3,
+      4,
       35,
       0,
-      1,
+      0,
       0
     ],
     [
-      7,
-      2,
-      16,
-      2,
-      4
+      4,
+      3,
+      18,
+      3,
+      3
     ],
     [
-      5,
+      3,
       0,
-      2,
+      4,
       12,
       2
     ],
@@ -92,11 +92,11 @@
       "n": 3
     },
     "alarm/freesound": {
-      "recall": 0.667,
+      "recall": 0.533,
       "n": 15
     },
     "alarm/fsd50k": {
-      "recall": 0.0,
+      "recall": 0.667,
       "n": 3
     },
     "baby_cry/donateacry": {
@@ -124,7 +124,7 @@
       "n": 37
     },
     "doorbell/fsd50k": {
-      "recall": 0.471,
+      "recall": 0.588,
       "n": 17
     },
     "doorbell/realdesed": {

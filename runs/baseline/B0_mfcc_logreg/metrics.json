@@ -1,7 +1,7 @@
 {
-  "run_id": "B0_mfcc_logreg_20261206-174815",
-  "commit": "3d8dcf6",
-  "manifest_sha256_12": "06afce48e475",
+  "run_id": "B0_mfcc_logreg_20261206-191101",
+  "commit": "d3038c8",
+  "manifest_sha256_12": "73bc57dd46b4",
   "class_map": {
     "other": 0,
     "door_knock": 1,
@@ -13,15 +13,15 @@
   "model": "StandardScaler + LogisticRegression(max_iter=2000)",
   "class_weight": null,
   "seed": 42,
-  "n_train": 3792,
+  "n_train": 3821,
   "n_val": 687,
-  "runtime_s": 0.3,
-  "val_macro_f1": 0.6352,
+  "runtime_s": 0.2,
+  "val_macro_f1": 0.646,
   "val_per_class": {
     "other": {
-      "precision": 0.8887,
+      "precision": 0.8902,
       "recall": 0.9723,
-      "f1-score": 0.9286,
+      "f1-score": 0.9295,
       "support": 542.0
     },
     "door_knock": {
@@ -31,21 +31,21 @@
       "support": 39.0
     },
     "doorbell": {
-      "precision": 0.7333,
+      "precision": 0.6875,
       "recall": 0.3548,
-      "f1-score": 0.4783,
+      "f1-score": 0.4681,
       "support": 31.0
     },
     "alarm": {
       "precision": 1.0,
-      "recall": 0.2857,
-      "f1-score": 0.4444,
+      "recall": 0.3333,
+      "f1-score": 0.5,
       "support": 21.0
     },
     "baby_cry": {
-      "precision": 0.8235,
+      "precision": 0.84,
       "recall": 0.7778,
-      "f1-score": 0.8,
+      "f1-score": 0.8077,
       "support": 54.0
     }
   },
@@ -65,17 +65,17 @@
       0
     ],
     [
-      18,
+      19,
       0,
       11,
       0,
-      2
+      1
     ],
     [
-      13,
+      11,
       0,
-      2,
-      6,
+      3,
+      7,
       0
     ],
     [
@@ -96,7 +96,7 @@
       "n": 15
     },
     "alarm/fsd50k": {
-      "recall": 0.0,
+      "recall": 0.333,
       "n": 3
     },
     "baby_cry/donateacry": {
