@@ -1,7 +1,7 @@
 {
-  "run_id": "B0_mfcc_logreg_balanced_20261206-170804",
-  "commit": "eb0c2cc",
-  "manifest_sha256_12": "582771cafb8c",
+  "run_id": "B0_mfcc_logreg_balanced_20261206-174904",
+  "commit": "3d8dcf6",
+  "manifest_sha256_12": "06afce48e475",
   "class_map": {
     "other": 0,
     "door_knock": 1,
@@ -13,49 +13,49 @@
   "model": "StandardScaler + LogisticRegression(max_iter=2000)",
   "class_weight": "balanced",
   "seed": 42,
-  "n_train": 3715,
-  "n_val": 668,
+  "n_train": 3792,
+  "n_val": 687,
   "runtime_s": 0.2,
-  "val_macro_f1": 0.5194,
+  "val_macro_f1": 0.537,
   "val_per_class": {
     "other": {
-      "precision": 0.9558,
-      "recall": 0.679,
-      "f1-score": 0.794,
+      "precision": 0.9555,
+      "recall": 0.6734,
+      "f1-score": 0.79,
       "support": 542.0
     },
     "door_knock": {
-      "precision": 0.3211,
+      "precision": 0.3182,
       "recall": 0.8974,
-      "f1-score": 0.473,
+      "f1-score": 0.4698,
       "support": 39.0
     },
     "doorbell": {
-      "precision": 0.3333,
+      "precision": 0.32,
       "recall": 0.5161,
-      "f1-score": 0.4051,
+      "f1-score": 0.3951,
       "support": 31.0
     },
     "alarm": {
-      "precision": 0.1846,
+      "precision": 0.1791,
       "recall": 0.5714,
-      "f1-score": 0.2791,
+      "f1-score": 0.2727,
       "support": 21.0
     },
     "baby_cry": {
-      "precision": 0.5082,
-      "recall": 0.8857,
-      "f1-score": 0.6458,
-      "support": 35.0
+      "precision": 0.641,
+      "recall": 0.9259,
+      "f1-score": 0.7576,
+      "support": 54.0
     }
   },
   "val_confusion_matrix": [
     [
-      368,
-      72,
-      29,
-      49,
-      24
+      365,
+      73,
+      31,
+      51,
+      22
     ],
     [
       3,
@@ -83,7 +83,7 @@
       0,
       1,
       1,
-      31
+      50
     ]
   ],
   "val_recall_by_source": {
@@ -108,8 +108,12 @@
       "n": 6
     },
     "baby_cry/fsd50k": {
-      "recall": 0.4,
+      "recall": 0.6,
       "n": 5
+    },
+    "baby_cry/tut_rare": {
+      "recall": 0.947,
+      "n": 19
     },
     "door_knock/esc50": {
       "recall": 1.0,
