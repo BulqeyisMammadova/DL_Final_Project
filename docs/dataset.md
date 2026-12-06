@@ -120,3 +120,4 @@ Hamısı Creative Commons və ya public domain-dir. CC-BY səslər üçün müə
 
 Ümumi müddət: 9,66 saat. SHA-256 yoxlaması: eyni məzmunlu səs yoxdur.
 Audio hazırlamaq: `python src/data/prepare_audio.py` (manifest qurulandan sonra).
+
