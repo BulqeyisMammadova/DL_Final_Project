@@ -1,7 +1,7 @@
 {
-  "run_id": "B0_mfcc_logreg_20261206-191101",
-  "commit": "d3038c8",
-  "manifest_sha256_12": "73bc57dd46b4",
+  "run_id": "B0_mfcc_logreg_20261207-195927",
+  "commit": "bd13557",
+  "manifest_sha256_12": "2946fe838c45",
   "class_map": {
     "other": 0,
     "door_knock": 1,
@@ -13,7 +13,7 @@
   "model": "StandardScaler + LogisticRegression(max_iter=2000)",
   "class_weight": null,
   "seed": 42,
-  "n_train": 3821,
+  "n_train": 3842,
   "n_val": 687,
   "runtime_s": 0.2,
   "val_macro_f1": 0.646,
