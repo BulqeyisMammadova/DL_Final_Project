@@ -1,0 +1,152 @@
+fname,split,title,group
+259609,train,Baby Babble and crinkle.wav,baby
+390658,train,lugnie_charlotte_2016_2017_AliensAndBaby.wav,baby
+254473,train,marvie_screech3.flac,baby
+254474,train,marvie_screech2.flac,baby
+254475,train,marvie_screech1.flac,baby
+254476,train,marvie_screech06.flac,baby
+391181,train,newborn baby crying,baby
+254477,train,marvie_screech5.flac,baby
+254478,train,marvie_screech4.flac,baby
+390156,train,BELLET_Blandine_2016_2017_Berceuse.wav,baby
+259606,train,Baby Cry.wav,baby
+259608,train,Baby Cry 2.wav,baby
+71193,train,01014 baby girl crying 6.wav,baby
+259610,train,Baby Monitor Scream.wav,baby
+102431,train,mild_crying.aif,baby
+26147,train,kniknitwheeewa01.wav,baby
+246309,train,Sadness,adult
+346663,train,Baby Cry.wav,baby
+151081,train,01 baby crying winding down.wav,baby
+393769,train,baby cry.wav,baby
+319019,val,cry.wav,unknown
+425002,train,baby cry short 004 170829_1221.wav,baby
+151085,train,01 baby crying hard.wav,baby
+143919,val,Asher.aif,baby
+319537,val,woman crying,adult
+245300,train,05196 cartoon crying dramatic.wav,unknown
+34874,val,Fussy baby.wav,baby
+196156,val,Sobbing+Breathing.mp3,unknown
+179773,val,annie cry.wav,baby
+162880,train,3_audio_12082012_sound_of_child_2month.wav,baby
+197718,train,Neighbour's Baby Crying.flac,baby
+180314,train,Sad cry 7,adult
+180315,train,Sad cry 6,adult
+80477,train,bebe_27_Iz.aif,baby
+80478,train,bebe_28_Iz.aif,baby
+80479,train,bebe_29_Iz.aif,baby
+80480,train,bebe_30_Iz.aif,baby
+80481,train,bebe_31_Iz.aif,baby
+80482,train,bebe_32_Iz.aif,baby
+371303,train,C1_baby_crying.mp3,baby
+390256,train,KADDOURI_Laila_2016_2017_Babycry.wav,baby
+389774,train,"Vauva itkee / Baby, newborn, crying.",baby
+336538,train,"No no no, sorrow",unknown
+238250,val,women cry.wav,adult
+99499,val,Plors.mp3,adult
+179392,train,בכי בעגלה ברחוב. בת 3.5 חודשים.3gp.mp3,baby
+179393,train,בכי. בית. בת 3.5 חודשים.3gp.mp3,baby
+179403,train,מבכי לדיבור. בעגלה בחדר מדרגות. בת 3.5 חודשים.3gp.mp3,baby
+179411,train,תינוקת מדיבור לבכי.3gp.mp3,baby
+9428,train,women_cry.aiff,adult
+9429,train,women_scream_AAA.aiff,adult
+113364,train,cry.wav,adult
+398548,train,Baby Whines Cries Huf PE145601,baby
+242911,train,pathetic crying.wav,unknown
+86240,train,01420 rude baby girl 2.wav,baby
+326882,train,Scared/crying: I was so scared,adult
+326883,train,scared: I thought he was gonna kill me,adult
+240372,train,baby cry.mp3,baby
+368388,train,Female sobbing,adult
+263,train,childcries.aiff,baby
+168723,train,crying: don't please don't,adult
+168729,train,child/demonic/crying: They don't love me. they don't love me,both
+136480,val,kid crying.wav,baby
+393010,val,Laugh turns to cry.wav,unknown
+250679,train,GARCIA_Marleen_2014_2015_ScaryAtmosphere.wav,adult
+154427,train,Crying 3.wav,unknown
+154428,train,Crying 4.wav,unknown
+27451,train,Why.wav,unknown
+58178,train,00235 baby newborn first voice.wav,baby
+23880,train,kid crying.wav,baby
+387403,train,baby cry loop3.wav,baby
+387405,train,baby cry loop.wav,baby
+107351,train,baby-crying-1_(sounds-AT-ermfilm_pl).wav,baby
+18276,train,baby_whine.aif,baby
+386923,train,baby newborn cry2.wav,baby
+386924,train,baby newborn cry1.mp3,baby
+237419,val,kid crying,baby
+18284,train,in_crib_2.aif,baby
+343411,val,Crying Male,adult
+46963,train,baby_voice6.wav,baby
+18291,train,no_repeats_2.aif,baby
+46964,train,baby_voice7.wav,baby
+402814,train,baby cry short 001 170829_1221.wav,baby
+335233,val,NYC ambient subway journey crying baby.wav,baby
+33670,train,baby_crying_2.wav,baby
+33671,train,baby_crying_3.wav,baby
+33672,train,baby_crying_4.wav,baby
+33673,train,baby_crying_5.wav,baby
+351629,train,scream #1.wav,both
+351631,train,scream #7.wav,both
+351634,train,scream #4.wav,both
+402835,train,baby cry short 002 170829_1221.wav,baby
+254869,train,Male crying and weeping,adult
+343976,train,tantrum! okay then.wav,unknown
+14265,train,babycrygrunts.wav,baby
+14268,train,gurglecry01.wav,baby
+14269,train,gurglecry02.wav,baby
+364481,train,Mujer_Llorando_s.wav,adult
+243661,val,Plor directe.wav,adult
+45523,val,baby_cry1.wav,baby
+344030,train,crazy crying.wav,adult
+344039,train,whimpering oh god.wav,unknown
+13800,train,babycry01.wav,baby
+202730,val,moaning baby for freesound.wav,baby
+157163,val,Man Sniffling,adult
+13803,train,babycry04.wav,baby
+13802,train,babycry03.wav,baby
+39920,train,Pr airport ambience 2b.wav,baby
+207860,train,"scream, cry, emotional-where are you",adult
+240186,eval,Aplausos.wav,unknown
+264842,eval,Sad Family Trapped at Sea World,unknown
+207451,eval,Laments,unknown
+156098,eval,Child crying.wav,baby
+79598,eval,VladikKry.wav,baby
+41328,eval,cry.WAV,unknown
+217172,eval,Rotten Punks Ruin Fathers Day,unknown
+22693,eval,baby1.mp3,baby
+22694,eval,baby2.mp3,baby
+211528,eval,Crying newborn baby child 2.WAV,baby
+59586,eval,busridetoairportscream.mp3,baby
+146926,eval,Baby Noises3 (3 month old),baby
+251941,eval,family crying at nascar,unknown
+47874,eval,babycry.wav,baby
+332162,eval,babyshouting.wav,both
+189843,eval,Paseo Marítimo Barceloneta ,baby
+351770,eval,Fussy Baby FX.mp3,baby
+407587,eval,Cry.wav,unknown
+69155,eval,0100.wav,adult
+408740,eval,Crying.wav,unknown
+402729,eval,NYC subway INT - child crying.wav,baby
+408621,eval,16. Llorar.wav,unknown
+404142,eval,CryingGirl.mp3,unknown
+257711,eval,WHIMPERING.wav,unknown
+425776,eval,Girl Crying.wav,unknown
+59578,eval,babycrying.mp3,baby
+59579,eval,babycrying2.mp3,baby
+59453,eval,Lena-cry01.flac,baby
+59454,eval,Lena-cry02.flac,baby
+59455,eval,Lena-cry05.flac,baby
+59457,eval,Lena-cry07.flac,baby
+172738,eval,crying woman.wav,adult
+154834,eval,baby crying.wav,baby
+180180,eval,jok.wav,baby
+272093,eval,Sobbing - Young Lady,adult
+419421,eval,7-14-Crying.wav,baby
+244456,eval,coyote boi.mp3,baby
+50665,eval,toddler cry 1 0803xx.wav,baby
+50666,eval,toddler cry 2 0803xx.wav,baby
+271601,eval,namida1.wav,adult
+271602,eval,namida2.wav,adult
+359154,eval,Muffled Female Cry.wav,adult
