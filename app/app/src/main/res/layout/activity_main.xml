@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="HomeSound"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Hadisə yoxdur"
+        android:textSize="20sp" />
+
+    <Button
+        android:id="@+id/btnOther"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="other (hədəf olmayan səs)" />
+
+    <Button
+        android:id="@+id/btnKnock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="door_knock (qapı döyülməsi)" />
+
+    <Button
+        android:id="@+id/btnDoorbell"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="doorbell (qapı zəngi)" />
+
+    <Button
+        android:id="@+id/btnAlarm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="alarm" />
+
+    <Button
+        android:id="@+id/btnBaby"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="baby_cry (uşaq ağlaması)" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Tarixçə"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/historyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Hələ hadisə yoxdur" />
+    </ScrollView>
+
+</LinearLayout>
