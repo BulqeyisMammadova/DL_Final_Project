@@ -89,6 +89,29 @@ def make_patches(log_mel):
     return patches.contiguous()
 
 
+
+
+
+def batch_to_patches(waveforms, lengths):
+    if waveforms.ndim != 2 or waveforms.shape[0] == 0:
+        raise ValueError("Boş olmayan [batch, samples] ölçülü tensor lazımdır.")
+    mel_weights = mel_filterbank().to(waveforms)
+    all_patches = []
+    patch_counts = []
+    for waveform, length in zip(waveforms, lengths, strict=True):
+        length = int(length)
+        if not 0 < length <= waveform.numel():
+            raise ValueError("Səsin uzunluğu düzgün deyil.")
+        waveform = waveform[:length]
+        spectrogram = magnitude_spectrogram(waveform)
+        mel_spectrogram = spectrogram @ mel_weights
+        log_mel = to_log_mel(mel_spectrogram)
+        patches = make_patches(log_mel)
+        all_patches.append(patches)
+        patch_counts.append(patches.shape[0])
+    return torch.cat(all_patches, dim=0), patch_counts
+
+
 def main():
     root = Path(__file__).resolve().parents[2]
     manifest_path = root / "manifest" / "data_manifest.csv"
