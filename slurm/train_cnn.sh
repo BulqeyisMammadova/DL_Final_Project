@@ -14,7 +14,7 @@ source /data/teams/team13/venv/bin/activate
 python -u -m src.models.train_cnn \
     --epochs 50 \
     --batch-size 16 \
-    --learning-rate 0.001 \
+    --lr 0.001 \
     --patience 7 \
     --weighted \
     --device cuda \
