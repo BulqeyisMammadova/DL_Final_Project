@@ -1,0 +1,62 @@
+{
+  "run": "mfcc_logreg",
+  "features": "MFCC 40 (mean+std = 80), sr=16000, n_fft=400, hop=160",
+  "model": "StandardScaler + LogisticRegression",
+  "class_weight": null,
+  "seed": 42,
+  "n_train": 3559,
+  "n_val": 648,
+  "val_macro_f1": 0.6112,
+  "val_per_class": {
+    "other": {
+      "precision": 0.9035,
+      "recall": 0.9819,
+      "f1-score": 0.9411,
+      "support": 553.0
+    },
+    "door_knock": {
+      "precision": 0.7391,
+      "recall": 0.4146,
+      "f1-score": 0.5312,
+      "support": 41.0
+    },
+    "doorbell": {
+      "precision": 0.7059,
+      "recall": 0.375,
+      "f1-score": 0.4898,
+      "support": 32.0
+    },
+    "alarm": {
+      "precision": 1.0,
+      "recall": 0.3182,
+      "f1-score": 0.4828,
+      "support": 22.0
+    }
+  },
+  "val_confusion_matrix": [
+    [
+      543,
+      6,
+      4,
+      0
+    ],
+    [
+      24,
+      17,
+      0,
+      0
+    ],
+    [
+      20,
+      0,
+      12,
+      0
+    ],
+    [
+      14,
+      0,
+      1,
+      7
+    ]
+  ]
+}

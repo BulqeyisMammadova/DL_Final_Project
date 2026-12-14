@@ -1,0 +1,135 @@
+{
+  "run_id": "B0_mfcc_logreg_balanced_20261206-191103",
+  "commit": "d3038c8",
+  "manifest_sha256_12": "73bc57dd46b4",
+  "class_map": {
+    "other": 0,
+    "door_knock": 1,
+    "doorbell": 2,
+    "alarm": 3,
+    "baby_cry": 4
+  },
+  "features": "MFCC 40 (mean+std = 80), sr=16000, n_fft=400, hop=160",
+  "model": "StandardScaler + LogisticRegression(max_iter=2000)",
+  "class_weight": "balanced",
+  "seed": 42,
+  "n_train": 3821,
+  "n_val": 687,
+  "runtime_s": 0.3,
+  "val_macro_f1": 0.5421,
+  "val_per_class": {
+    "other": {
+      "precision": 0.9653,
+      "recall": 0.6679,
+      "f1-score": 0.7895,
+      "support": 542.0
+    },
+    "door_knock": {
+      "precision": 0.3153,
+      "recall": 0.8974,
+      "f1-score": 0.4667,
+      "support": 39.0
+    },
+    "doorbell": {
+      "precision": 0.36,
+      "recall": 0.5806,
+      "f1-score": 0.4444,
+      "support": 31.0
+    },
+    "alarm": {
+      "precision": 0.1667,
+      "recall": 0.5714,
+      "f1-score": 0.2581,
+      "support": 21.0
+    },
+    "baby_cry": {
+      "precision": 0.6329,
+      "recall": 0.9259,
+      "f1-score": 0.7519,
+      "support": 54.0
+    }
+  },
+  "val_confusion_matrix": [
+    [
+      362,
+      73,
+      27,
+      56,
+      24
+    ],
+    [
+      4,
+      35,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      3,
+      18,
+      3,
+      3
+    ],
+    [
+      3,
+      0,
+      4,
+      12,
+      2
+    ],
+    [
+      2,
+      0,
+      1,
+      1,
+      50
+    ]
+  ],
+  "val_recall_by_source": {
+    "alarm/esc50": {
+      "recall": 0.667,
+      "n": 3
+    },
+    "alarm/freesound": {
+      "recall": 0.533,
+      "n": 15
+    },
+    "alarm/fsd50k": {
+      "recall": 0.667,
+      "n": 3
+    },
+    "baby_cry/donateacry": {
+      "recall": 1.0,
+      "n": 24
+    },
+    "baby_cry/esc50": {
+      "recall": 0.833,
+      "n": 6
+    },
+    "baby_cry/fsd50k": {
+      "recall": 0.6,
+      "n": 5
+    },
+    "baby_cry/tut_rare": {
+      "recall": 0.947,
+      "n": 19
+    },
+    "door_knock/esc50": {
+      "recall": 1.0,
+      "n": 2
+    },
+    "door_knock/fsd50k": {
+      "recall": 0.892,
+      "n": 37
+    },
+    "doorbell/fsd50k": {
+      "recall": 0.588,
+      "n": 17
+    },
+    "doorbell/realdesed": {
+      "recall": 0.571,
+      "n": 14
+    }
+  }
+}
