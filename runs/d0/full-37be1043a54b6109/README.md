@@ -56,3 +56,13 @@ Qapı zənginin aşkarlanma faizi ən aşağıdır. Qapı döyülməsində isə 
 - Təlimin yerli Git versiyası `296c877`. [D0 təlim skripti](../../../src/models/train_d0.py) və [manifest](../../../manifest/data_manifest.csv) həmin versiya ilə eynidir.
 - [B0 proqnozları](../../baseline/B0_mfcc_logreg/predictions_val.csv) və [C0 nəticələri](https://github.com/BulqeyisMammadova/DL_Final_Project/tree/c18ab659e0747e21b00ee9257d5d32ee2ce235d8/runs/cnn) klip identifikatoru və həqiqi sinif üzrə tutuşdurulub.
 - CSV-də `source_hint_az` ilkin mənbə təsvirini, `manifest_label` layihənin sinfini göstərir. Təsvirlər [ESC-50](https://github.com/karolpiczak/ESC-50/blob/master/meta/esc50.csv), [FSD50K](https://huggingface.co/datasets/Fhrozen/FSD50k/blob/main/labels/dev.csv) və manifest əsasında verilib. Yeni dinləmə üçün `heard_label` və `review_note` sütunları boş saxlanıb.
+
+## Job 171 · Təlim faylları
+
+[İnteraktiv hesabat](./HomeSound_D0.html) · [Epoch üzrə loss və metriklər](./epochs.csv) · [Siniflər üzrə TP, FP və FN](./per_seed_class.csv) · [Bütün səhvlər](./validation_errors.csv)
+
+| Seed | 687 validation klipi | Matris | Epoch tarixçəsi | Parametrlər |
+| ---: | --- | --- | --- | --- |
+| 17 | [Proqnozlar](./seed-17-a6b69b4e2e/predictions_val.csv) | [Matris](./seed-17-a6b69b4e2e/confusion_matrix.csv) | [Metriklər](./seed-17-a6b69b4e2e/metrics.json) | [Konfiqurasiya](./seed-17-a6b69b4e2e/config.json) |
+| 42 | [Proqnozlar](./seed-42-a418f54854/predictions_val.csv) | [Matris](./seed-42-a418f54854/confusion_matrix.csv) | [Metriklər](./seed-42-a418f54854/metrics.json) | [Konfiqurasiya](./seed-42-a418f54854/config.json) |
+| 2026 | [Proqnozlar](./seed-2026-f27c558de6/predictions_val.csv) | [Matris](./seed-2026-f27c558de6/confusion_matrix.csv) | [Metriklər](./seed-2026-f27c558de6/metrics.json) | [Konfiqurasiya](./seed-2026-f27c558de6/config.json) |
