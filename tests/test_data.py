@@ -108,6 +108,9 @@ def test_noise_groups_not_split(noise):
 def test_noise_not_in_data_manifest(noise, manifest):
     # Fon səsi data manifestində də olmamalıdır (eyni klip həm "other", həm fon olmasın)
     used = set(manifest.loc[manifest["source"] == "fsd50k", "source_id"])
+    # ESC-50 klipləri də Freesound yazılarıdır: group_id = esc_src_<Freesound ID>
+    used |= set(manifest.loc[manifest["source"] == "esc50", "group_id"]
+                .str.replace("esc_src_", "", regex=False))
     overlap = set(noise.loc[noise["source"] == "fsd50k", "source_id"]) & used
     assert not overlap, f"Həm fonda, həm manifestdə olan kliplər: {list(overlap)[:5]}"
 
