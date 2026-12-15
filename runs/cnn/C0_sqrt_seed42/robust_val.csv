@@ -1,0 +1,6 @@
+condition,n,false_alerts,background_hours,fa_per_hour,macro_f1,event_recall,recall_door_knock,recall_doorbell,recall_alarm,recall_baby_cry
+clean,687,33,0.969,34.05,0.745,0.71,0.718,0.548,0.619,0.833
+snr20,687,14,0.969,14.45,0.585,0.455,0.179,0.323,0.333,0.778
+snr10,687,7,0.969,7.22,0.55,0.338,0.231,0.194,0.381,0.481
+snr0,687,2,0.969,2.06,0.328,0.11,0.026,0.0,0.238,0.185
+noise_only,83,3,0.326,9.2,,,,,,

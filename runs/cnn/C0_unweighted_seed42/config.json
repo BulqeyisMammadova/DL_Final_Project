@@ -1,0 +1,29 @@
+{
+    "model_id": "C0",
+    "run_id": "C0_unweighted_seed42",
+    "seed": 42,
+    "epochs": 50,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "weighted_loss": false,
+    "class_weights": null,
+    "patience": 7,
+    "device": "cuda",
+    "num_classes": 5,
+    "class_names": [
+        "other",
+        "door_knock",
+        "doorbell",
+        "alarm",
+        "baby_cry"
+    ],
+    "train_samples": 3842,
+    "val_samples": 687,
+    "manifest_sha256": "2946fe838c451d7d879ae15fe3e267e7d9219b63f512223bb371102df25d8f07",
+    "torch_version": "2.11.0+cu128",
+    "aggregation": "mean_logits",
+    "max_train_batches": null,
+    "max_val_batches": null,
+    "smoke_test": false
+}

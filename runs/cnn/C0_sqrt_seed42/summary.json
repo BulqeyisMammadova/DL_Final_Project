@@ -1,0 +1,9 @@
+{
+    "model_id": "C0",
+    "run_id": "C0_sqrt_seed42",
+    "best_epoch": 18,
+    "best_val_macro_f1": 0.7447526736889057,
+    "last_epoch": 25,
+    "early_stopped": true,
+    "smoke_test": false
+}
