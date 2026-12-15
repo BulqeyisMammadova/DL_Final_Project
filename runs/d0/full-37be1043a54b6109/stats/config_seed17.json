@@ -1,0 +1,29 @@
+{
+  "seed": 17,
+  "mode": "full",
+  "class_map": {
+    "other": 0,
+    "door_knock": 1,
+    "doorbell": 2,
+    "alarm": 3,
+    "baby_cry": 4
+  },
+  "counts": {
+    "train": 3842,
+    "val": 687
+  },
+  "cache": "full-37be1043a54b6109",
+  "version": "5class-v1",
+  "commit": "296c87767b54330e6ec95b763c53fb3f7b2b985b",
+  "torch": "2.11.0+cu128",
+  "device": "cuda",
+  "optimizer": "Adam",
+  "model": "MeanMLP",
+  "loss": "train-weighted CE",
+  "lr": 0.001,
+  "batch_size": 32,
+  "epochs": 30,
+  "patience": 5,
+  "trainer_sha256": "709c90ba3c899048152db28d27eede8ecd7596e45ea3b05c1989e7919b4a255a",
+  "mlp_sha256": "2790f73e245dd9c3a0d78a6a008afa8ff5406ef4513bcc7cec0257dd0452f46f"
+}
