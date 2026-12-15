@@ -112,6 +112,15 @@ def test_noise_not_in_data_manifest(noise, manifest):
     assert not overlap, f"Həm fonda, həm manifestdə olan kliplər: {list(overlap)[:5]}"
 
 
+def test_noise_split_matches_main(noise, manifest):
+    # Eyni müəllif (group_id) həm fonda, həm əsas manifestdə varsa, split eyni olmalıdır.
+    # Əks halda: əsas testdəki müəllifin fonu train augmentation-a düşür -> leakage.
+    main_split = manifest.groupby("group_id")["split"].first()
+    both = noise[noise["group_id"].isin(main_split.index)]
+    bad = both[both["split"] != both["group_id"].map(main_split)]
+    assert bad.empty, f"{bad['group_id'].nunique()} qrup fərqli split-dədir: {bad['group_id'].unique()[:5]}"
+
+
 # --- 4. MFCC (süni səslə) ---
 def test_mfcc_returns_80_numbers():
     from src.baseline.features import mfcc_80_from_audio, SR

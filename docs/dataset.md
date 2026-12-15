@@ -58,10 +58,11 @@ python src/data/add_bsb_alarm.py       # BigSoundBank (alarm, dinlənib qəbul e
 python src/data/prepare_audio.py       # 16 kHz mono, müddət, SHA-256
 python src/data/check_split.py         # leakage yoxlaması -> LEAKAGE YOXDUR
 python src/data/build_noise_manifest.py
+python src/data/align_noise_split.py    # fon split-i əsas manifestə uyğun (idempotent)
 python src/baseline/features.py
 python src/baseline/train_baseline.py
 python src/baseline/learning_curve.py
-pytest tests/ -v                       # 16 test (GitHub Actions-da da işləyir)
+pytest tests/ -v                       # 17 test (GitHub Actions-da da işləyir)
 ```
 
 Audit skriptləri: `audit_sources.py`, `audit_baby_cry.py`, `audit_alarm_unknown.py`.
@@ -145,14 +146,16 @@ alarm mənbə payı: FSD50K 143, Freesound 26, BigSoundBank 24, ESC-50 14.
 
 Mənbə: data manifestində istifadə olunmayan FSD50K klipləri, ≥ 3 s, hədəf/oxşar etiketlər çıxarılıb,
 hər mühitdən ən çox 150 (seed 42). Split müəllif üzrə (train fonları yalnız təlimdə).
+Müəllif əsas manifestdə də varsa, split **əsas manifestdən** götürülür (15 dek düzəlişi, W2-nin tapıntısı:
+103 qrup / 152 klip fərqli split-də idi → augmentation zamanı leakage riski). `align_noise_split.py`, test: `test_noise_split_matches_main`.
 
 | Mühit | FSD50K etiketləri | train | val | test | Cəmi |
 |---|---|---|---|---|---|
-| fan | Mechanical_fan | 88 | 14 | 14 | 116 |
-| kitchen | Dishes, Cutlery, Frying, Boiling, Water_tap | 98 | 26 | 26 | 150 |
-| street | Traffic_noise, Car_passing_by | 96 | 24 | 30 | 150 |
-| tv_speech | Speech, Conversation, Chatter | 114 | 19 | 17 | 150 |
-| **Cəmi** | | 396 | 83 | 87 | **566** (2,41 saat, 396 müəllif) |
+| fan | Mechanical_fan | 83 | 6 | 27 | 116 |
+| kitchen | Dishes, Cutlery, Frying, Boiling, Water_tap | 95 | 13 | 42 | 150 |
+| street | Traffic_noise, Car_passing_by | 96 | 8 | 46 | 150 |
+| tv_speech | Speech, Conversation, Chatter | 100 | 7 | 43 | 150 |
+| **Cəmi** | | 374 | 34 | 158 | **566** (2,41 saat, 396 müəllif; val 8 dəq, test 36 dəq) |
 
 Sütunlar: noise_id, path, source, source_id, group_id, environment, duration_s, license, split.
 
@@ -185,12 +188,13 @@ B0, validation (`runs/baseline/B0_mfcc_logreg/robust_val.csv`):
 | Şərt | Macro-F1 | Event recall | knock | doorbell | alarm | baby_cry | Yanlış bildiriş/saat |
 |---|---|---|---|---|---|---|---|
 | clean | 0,646 | 52,4% | 41,0% | 35,5% | 33,3% | 77,8% | 15,5 (other klipləri) |
-| SNR 20 dB | 0,448 | 28,3% | 0,0% | 22,6% | 19,0% | 55,6% | 8,3 |
-| SNR 10 dB | 0,373 | 18,6% | 5,1% | 9,7% | 9,5% | 37,0% | 2,1 |
-| SNR 0 dB | 0,268 | 6,2% | 0,0% | 0,0% | 14,3% | 11,1% | 0,0 |
-| noise_only | — | — | — | — | — | — | 6,1 (0,33 saat, 2 səhv) |
+| SNR 20 dB | 0,441 | 27,6% | 2,6% | 19,4% | 14,3% | 55,6% | 2,1 |
+| SNR 10 dB | 0,407 | 20,0% | 5,1% | 12,9% | 19,0% | 35,2% | 3,1 |
+| SNR 0 dB | 0,300 | 10,3% | 2,6% | 3,2% | 9,5% | 20,4% | 3,1 |
+| noise_only | — | — | — | — | — | — | 7,5 (0,13 saat, 1 səhv) |
 
-Nəticə: B0 səs-küydə çökür; yanlış bildirişin azalması yaxşılaşma deyil — model hər şeyə "other" deyir.
+Nəticə: B0 səs-küydə çökür (event recall 52% → 10%); səs-küydə yanlış bildirişin azalması yaxşılaşma deyil — model
+əsasən "other" deyir. (Noise split düzəlişindən sonrakı nəticələr; clean dəyişməyib.)
 Plan hədəfləri (event recall ≥ 85%, ≤ 2 yanlış bildiriş/saat) B0-da ödənmir.
 
 ## 13. Məhdudiyyətlər
@@ -199,7 +203,7 @@ Plan hədəfləri (event recall ≥ 85%, ≤ 2 yanlış bildiriş/saat) B0-da ö
   domain shift ölçülməyib. Əvəzində §12-dəki səs-küy testi edildi.
 - FSD50K etiketləri zəifdir (label smearing); dinləmə yoxlamaları 60–85% dəqiqlik göstərir, qalan səhvlər var.
 - Hədəf siniflər azdır (alarm 207, doorbell 191); val/testdə bəzi mənbələr 2–5 klipdir → mənbəyə görə recall qeyri-dəqiqdir.
-- `noise_only` cəmi ~20 dəqiqədir (val) → yanlış bildiriş/saat təxminidir.
+- `noise_only` val-da cəmi ~8 dəqiqədir (test-də 36 dəq) → val üzrə yanlış bildiriş/saat çox kobud təxmindir.
 
 ## 14. Lisenziyalar
 
