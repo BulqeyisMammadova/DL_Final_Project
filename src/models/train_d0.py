@@ -1,4 +1,5 @@
 import argparse
+import csv
 import hashlib
 import json
 import subprocess
@@ -244,6 +245,44 @@ def train(clips, config, device, folder, resume):
     print(f"Ən yaxşı epoch: {best_epoch} | Val macro-F1: {best_f1:.4f}")
     print("Model:", folder / "best.pt")
 
+@torch.inference_mode()
+def save_val_predictions(folder, clips, device):
+    best = torch.load(folder / "best.pt", map_location="cpu", weights_only=True)
+    config = best["config"]
+    class_map = config["class_map"]
+    names = sorted(class_map, key=class_map.get)
+    if not clips or len(clips) != config["counts"]["val"]:
+        raise ValueError("Validation səs sayı uyğun gəlmir.")
+    if any(c["split"] != "val" for c in clips):
+        raise ValueError("Yalnız validation səsləri qəbul edilir.")
+    if len({c["file_id"] for c in clips}) != len(clips):
+        raise ValueError("Təkrar file_id var.")
+
+    model = MeanMLP()
+    model.load_state_dict(best["model"])
+    model = model.to(device).eval()
+    size = config["batch_size"]
+    rows = []
+    for start in range(0, len(clips), size):
+        batch = clips[start:start + size]
+        x, mask, labels = collate_embeddings(batch)
+        logits = model(x.to(device), mask.to(device))
+        if not torch.isfinite(logits).all():
+            raise ValueError("Modelin çıxışında NaN və ya Inf var.")
+        probs = logits.softmax(dim=1).cpu().tolist()
+        preds = logits.argmax(dim=1).cpu().tolist()
+        for clip, label, pred, p in zip(batch, labels.tolist(), preds, probs, strict=True):
+            rows.append([clip["file_id"], "val", label, pred, *p])
+
+    path = folder / "predictions_val.csv"
+    temp = path.with_suffix(".csv.tmp")
+    with temp.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(["file_id", "split", "true_id", "pred_id"] + [f"p_{n}" for n in names])
+        writer.writerows(rows)
+    temp.replace(path)
+    print(f"Validation | Epoch {best['epoch']} | {len(rows)} səs | {path}")
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-pilot", action="store_true")
@@ -320,6 +359,7 @@ def main():
             raise SystemExit("Nəticə artıq var. Davam üçün --resume əlavə et.")
         save_json(folder / "config.json", config)
         train(clips, config, device, folder, resume)
+        save_val_predictions(folder, clips["val"], device)
 
 if __name__ == "__main__":
     main()
