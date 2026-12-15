@@ -19,28 +19,28 @@
     {
       "condition": "snr20",
       "n": 687,
-      "false_alerts": 8,
+      "false_alerts": 11,
       "background_hours": 0.969,
-      "fa_per_hour": 8.26,
+      "fa_per_hour": 11.35,
       "macro_f1": 0.553,
-      "event_recall": 0.421,
-      "recall_door_knock": 0.077,
+      "event_recall": 0.414,
+      "recall_door_knock": 0.103,
       "recall_doorbell": 0.226,
       "recall_alarm": 0.333,
-      "recall_baby_cry": 0.815
+      "recall_baby_cry": 0.778
     },
     {
       "condition": "snr10",
       "n": 687,
-      "false_alerts": 2,
+      "false_alerts": 3,
       "background_hours": 0.969,
-      "fa_per_hour": 2.06,
-      "macro_f1": 0.463,
-      "event_recall": 0.276,
+      "fa_per_hour": 3.1,
+      "macro_f1": 0.505,
+      "event_recall": 0.31,
       "recall_door_knock": 0.077,
-      "recall_doorbell": 0.161,
-      "recall_alarm": 0.19,
-      "recall_baby_cry": 0.519
+      "recall_doorbell": 0.258,
+      "recall_alarm": 0.238,
+      "recall_baby_cry": 0.537
     },
     {
       "condition": "snr0",
@@ -48,19 +48,19 @@
       "false_alerts": 1,
       "background_hours": 0.969,
       "fa_per_hour": 1.03,
-      "macro_f1": 0.304,
-      "event_recall": 0.097,
-      "recall_door_knock": 0.0,
-      "recall_doorbell": 0.0,
-      "recall_alarm": 0.19,
-      "recall_baby_cry": 0.185
+      "macro_f1": 0.286,
+      "event_recall": 0.083,
+      "recall_door_knock": 0.026,
+      "recall_doorbell": 0.032,
+      "recall_alarm": 0.095,
+      "recall_baby_cry": 0.148
     },
     {
       "condition": "noise_only",
-      "n": 83,
-      "false_alerts": 1,
-      "background_hours": 0.326,
-      "fa_per_hour": 3.07,
+      "n": 34,
+      "false_alerts": 0,
+      "background_hours": 0.134,
+      "fa_per_hour": 0.0,
       "macro_f1": null,
       "event_recall": null,
       "recall_door_knock": null,
@@ -72,35 +72,35 @@
   "noise_only_by_env": [
     {
       "environment": "fan",
-      "clips": 14,
-      "hours": 0.052,
+      "clips": 6,
+      "hours": 0.021,
       "false_alerts": 0,
       "fa_per_hour": 0.0,
       "most_common_false": ""
     },
     {
       "environment": "kitchen",
-      "clips": 26,
-      "hours": 0.089,
+      "clips": 13,
+      "hours": 0.049,
       "false_alerts": 0,
       "fa_per_hour": 0.0,
       "most_common_false": ""
     },
     {
       "environment": "street",
-      "clips": 24,
-      "hours": 0.114,
+      "clips": 8,
+      "hours": 0.044,
       "false_alerts": 0,
       "fa_per_hour": 0.0,
       "most_common_false": ""
     },
     {
       "environment": "tv_speech",
-      "clips": 19,
-      "hours": 0.07,
-      "false_alerts": 1,
-      "fa_per_hour": 14.22,
-      "most_common_false": "baby_cry:1"
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
     }
   ]
 }

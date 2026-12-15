@@ -42,11 +42,120 @@ def main():
 
     m = pd.read_csv(args.manifest)
     p = pd.read_csv(args.pred)
-    d = m.merge(p[["file_id", "pred_id"] + [c for c in p.columns if c.startswith("p_")]],
-                on="file_id", how="left")
-    missing = d["pred_id"].isna().sum()
-    if missing:
-        raise SystemExit(f"XƏTA: {missing} faylın təxmini yoxdur (file_id uyğun gəlmir?)")
+
+    # Validate required columns
+    required_m = {
+        "file_id", "label_id", "split",
+        "condition", "duration_s", "environment"
+    }
+    required_p = {"file_id", "pred_id"}
+
+    for name, df, required in [
+        ("manifest", m, required_m),
+        ("predictions", p, required_p),
+    ]:
+        missing_cols = required - set(df.columns)
+        if missing_cols:
+            raise SystemExit(
+                f"ERROR: {name} missing columns: {missing_cols}"
+            )
+
+        if df.empty:
+            raise SystemExit(f"ERROR: empty {name}")
+
+        if df["file_id"].isna().any():
+            raise SystemExit(f"ERROR: null file_id in {name}")
+
+        duplicates = df["file_id"].duplicated().sum()
+        if duplicates:
+            raise SystemExit(
+                f"ERROR: {duplicates} duplicate file_id in {name}"
+            )
+
+    # Require exact prediction coverage
+    manifest_ids = set(m["file_id"])
+    prediction_ids = set(p["file_id"])
+
+    missing = manifest_ids - prediction_ids
+    extra = prediction_ids - manifest_ids
+
+    if missing or extra:
+        raise SystemExit(
+            f"ERROR: missing predictions={len(missing)}, "
+            f"extra predictions={len(extra)}"
+        )
+
+    # Validate class IDs
+    for df, col in [(m, "label_id"), (p, "pred_id")]:
+        if not df[col].isin(labels).all():
+            raise SystemExit(f"ERROR: invalid class IDs in {col}")
+
+    # Validate split and duration
+    if m["split"].isna().any() or m["split"].nunique() != 1:
+        raise SystemExit("ERROR: manifest must contain one split")
+
+    duration = pd.to_numeric(
+        m["duration_s"], errors="coerce"
+    ).to_numpy()
+
+    if not np.isfinite(duration).all() or (duration <= 0).any():
+        raise SystemExit("ERROR: invalid audio duration")
+
+    # Check optional prediction metadata
+    aligned = p.set_index("file_id").loc[m["file_id"]]
+
+    if "true_id" in p.columns:
+        if not np.array_equal(
+            aligned["true_id"].to_numpy(),
+            m["label_id"].to_numpy()
+        ):
+            raise SystemExit("ERROR: true_id mismatch")
+
+    if "split" in p.columns:
+        if not np.array_equal(
+            aligned["split"].to_numpy(),
+            m["split"].to_numpy()
+        ):
+            raise SystemExit("ERROR: split mismatch")
+
+    # Validate probabilities when provided
+    prob_cols = [f"p_{c}" for c in class_names]
+    has_probs = any(c.startswith("p_") for c in p.columns)
+
+    if args.threshold is not None:
+        if not 0 <= args.threshold <= 1:
+            raise SystemExit("ERROR: threshold must be in [0, 1]")
+        has_probs = True
+
+    if has_probs:
+        if not set(prob_cols).issubset(p.columns):
+            raise SystemExit("ERROR: missing probability columns")
+
+        P = p[prob_cols].apply(
+            pd.to_numeric, errors="coerce"
+        ).to_numpy()
+
+        if not np.isfinite(P).all():
+            raise SystemExit("ERROR: non-finite probabilities")
+
+        if (P < 0).any() or (P > 1).any():
+            raise SystemExit("ERROR: probabilities outside [0, 1]")
+
+        if not np.allclose(
+            P.sum(axis=1), 1.0, atol=1e-4, rtol=0
+        ):
+            raise SystemExit("ERROR: probabilities do not sum to 1")
+
+    # Enforce one-to-one merge
+    d = m.merge(
+        p[["file_id", "pred_id"] +
+          [c for c in p.columns if c.startswith("p_")]],
+        on="file_id",
+        how="left",
+        validate="one_to_one"
+    )
+
+    print(f"Validation passed: {len(d)} unique predictions")
 
     # İstəyə görə hədd: ən güclü hədəf sinfin ehtimalı həddən azdırsa -> other (0)
     if args.threshold is not None:
