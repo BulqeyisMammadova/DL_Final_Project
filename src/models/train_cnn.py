@@ -407,9 +407,14 @@ def run_training(args):
         num_classes=NUM_CLASSES
     ).to(device)
 
+    if args.sqrt_weighted:
+        weights = weights.sqrt()
+
+    use_weights = args.weighted or args.sqrt_weighted
+
     criterion = nn.CrossEntropyLoss(
         weight=weights.to(device)
-        if args.weighted
+        if use_weights
         else None
     )
 
@@ -434,10 +439,10 @@ def run_training(args):
         "batch_size": args.batch_size,
         "learning_rate": args.lr,
         "optimizer": "Adam",
-        "weighted_loss": args.weighted,
+        "weighted_loss": use_weights,
         "class_weights": (
             weights.tolist()
-            if args.weighted else None
+            if use_weights else None
         ),
         "patience": args.patience,
         "device": str(device),
@@ -514,7 +519,10 @@ def run_training(args):
 
     print("\nDevice:", device)
     print("Run directory:", run_dir)
-    print("Weighted loss:", args.weighted)
+    print("Weighted loss:", use_weights)
+    print("Square-root weights:", args.sqrt_weighted)
+    print("Class weights:",
+          weights.tolist() if use_weights else None)
     print("Seed:", args.seed)
 
     for epoch in range(start_epoch, args.epochs + 1):
@@ -675,8 +683,14 @@ def parse_args():
         "--threads", type=int, default=2
     )
 
-    parser.add_argument(
+    weight_group = parser.add_mutually_exclusive_group()
+
+    weight_group.add_argument(
         "--weighted", action="store_true"
+    )
+
+    weight_group.add_argument(
+        "--sqrt-weighted", action="store_true"
     )
 
     parser.add_argument(
