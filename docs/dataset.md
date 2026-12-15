@@ -147,15 +147,17 @@ alarm mənbə payı: FSD50K 143, Freesound 26, BigSoundBank 24, ESC-50 14.
 Mənbə: data manifestində istifadə olunmayan FSD50K klipləri, ≥ 3 s, hədəf/oxşar etiketlər çıxarılıb,
 hər mühitdən ən çox 150 (seed 42). Split müəllif üzrə (train fonları yalnız təlimdə).
 Müəllif əsas manifestdə də varsa, split **əsas manifestdən** götürülür (15 dek düzəlişi, W2-nin tapıntısı:
-103 qrup / 152 klip fərqli split-də idi → augmentation zamanı leakage riski). `align_noise_split.py`, test: `test_noise_split_matches_main`.
+103 qrup / 152 klip fərqli split-də idi → augmentation zamanı leakage riski). Həmçinin ESC-50 klipi ilə **eyni Freesound
+yazısı** olan 5 fon klipi çıxarıldı (566 → 561). `align_noise_split.py`; testlər: `test_noise_split_matches_main`,
+`test_noise_not_in_data_manifest` (ESC-50 daxil).
 
 | Mühit | FSD50K etiketləri | train | val | test | Cəmi |
 |---|---|---|---|---|---|
 | fan | Mechanical_fan | 83 | 6 | 27 | 116 |
 | kitchen | Dishes, Cutlery, Frying, Boiling, Water_tap | 95 | 13 | 42 | 150 |
-| street | Traffic_noise, Car_passing_by | 96 | 8 | 46 | 150 |
-| tv_speech | Speech, Conversation, Chatter | 100 | 7 | 43 | 150 |
-| **Cəmi** | | 374 | 34 | 158 | **566** (2,41 saat, 396 müəllif; val 8 dəq, test 36 dəq) |
+| street | Traffic_noise, Car_passing_by | 95 | 8 | 45 | 148 |
+| tv_speech | Speech, Conversation, Chatter | 97 | 7 | 43 | 147 |
+| **Cəmi** | | 370 | 34 | 157 | **561** (2,38 saat, 392 müəllif; val 8 dəq, test 36 dəq) |
 
 Sütunlar: noise_id, path, source, source_id, group_id, environment, duration_s, license, split.
 
@@ -203,6 +205,8 @@ Plan hədəfləri (event recall ≥ 85%, ≤ 2 yanlış bildiriş/saat) B0-da ö
   domain shift ölçülməyib. Əvəzində §12-dəki səs-küy testi edildi.
 - FSD50K etiketləri zəifdir (label smearing); dinləmə yoxlamaları 60–85% dəqiqlik göstərir, qalan səhvlər var.
 - Hədəf siniflər azdır (alarm 207, doorbell 191); val/testdə bəzi mənbələr 2–5 klipdir → mənbəyə görə recall qeyri-dəqiqdir.
+- ESC-50 metadata-sında müəllif yoxdur → ESC kliplərinin müəllifi ilə fon müəllifinin üst-üstə düşməsi yoxlana bilmir
+  (eyni Freesound yazısı yoxlanılır və çıxarılıb).
 - `noise_only` val-da cəmi ~8 dəqiqədir (test-də 36 dəq) → val üzrə yanlış bildiriş/saat çox kobud təxmindir.
 
 ## 14. Lisenziyalar

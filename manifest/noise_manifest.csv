@@ -64,7 +64,6 @@ noise_fsd_138205,data/processed/noise16k/noise_fsd_138205.wav,fsd50k,138205,fsd_
 noise_fsd_138210,data/processed/noise16k/noise_fsd_138210.wav,fsd50k,138210,fsd_up_aesqe,fan,17.145,CC-BY,test
 noise_fsd_139041,data/processed/noise16k/noise_fsd_139041.wav,fsd50k,139041,fsd_up_keplar,tv_speech,14.274,CC-BY,train
 noise_fsd_140344,data/processed/noise16k/noise_fsd_140344.wav,fsd50k,140344,fsd_up_arnebuhmann,street,18.141,CC-BY,val
-noise_fsd_141684,data/processed/noise16k/noise_fsd_141684.wav,fsd50k,141684,fsd_up_thomasevd,tv_speech,6.327,CC-BY,train
 noise_fsd_146761,data/processed/noise16k/noise_fsd_146761.wav,fsd50k,146761,fsd_up_wichogarcia,kitchen,8.483,CC-BY,train
 noise_fsd_14833,data/processed/noise16k/noise_fsd_14833.wav,fsd50k,14833,fsd_up_Heigh-hoo,street,25.451,CC0,test
 noise_fsd_152991,data/processed/noise16k/noise_fsd_152991.wav,fsd50k,152991,fsd_up_victoriarey91,tv_speech,4.989,CC0,train
@@ -95,7 +94,6 @@ noise_fsd_167688,data/processed/noise16k/noise_fsd_167688.wav,fsd50k,167688,fsd_
 noise_fsd_168483,data/processed/noise16k/noise_fsd_168483.wav,fsd50k,168483,fsd_up_buddhabeats,kitchen,12.818,CC-BY,train
 noise_fsd_170022,data/processed/noise16k/noise_fsd_170022.wav,fsd50k,170022,fsd_up_Omar Alvarado,fan,16.144,CC-BY,train
 noise_fsd_171248,data/processed/noise16k/noise_fsd_171248.wav,fsd50k,171248,fsd_up_Oddworld,kitchen,13.56,CC0,train
-noise_fsd_172143,data/processed/noise16k/noise_fsd_172143.wav,fsd50k,172143,fsd_up_frus,street,14.896,CC-BY-NC,train
 noise_fsd_172364,data/processed/noise16k/noise_fsd_172364.wav,fsd50k,172364,fsd_up_avakas,street,26.166,CC-BY,test
 noise_fsd_172726,data/processed/noise16k/noise_fsd_172726.wav,fsd50k,172726,fsd_up_clare_wells,kitchen,12.043,CC-BY,train
 noise_fsd_17301,data/processed/noise16k/noise_fsd_17301.wav,fsd50k,17301,fsd_up_luffy,fan,20.258,CC-BY,train
@@ -167,7 +165,6 @@ noise_fsd_212611,data/processed/noise16k/noise_fsd_212611.wav,fsd50k,212611,fsd_
 noise_fsd_213281,data/processed/noise16k/noise_fsd_213281.wav,fsd50k,213281,fsd_up_S3I5M,kitchen,10.0,CC0,train
 noise_fsd_214343,data/processed/noise16k/noise_fsd_214343.wav,fsd50k,214343,fsd_up_edhutschek,kitchen,10.459,CC0,test
 noise_fsd_215178,data/processed/noise16k/noise_fsd_215178.wav,fsd50k,215178,fsd_up_john9,street,22.49,CC-BY,train
-noise_fsd_215447,data/processed/noise16k/noise_fsd_215447.wav,fsd50k,215447,fsd_up_laribum,tv_speech,25.531,CC0,train
 noise_fsd_216376,data/processed/noise16k/noise_fsd_216376.wav,fsd50k,216376,fsd_up_RSilveira_88,fan,12.008,CC-BY,train
 noise_fsd_21770,data/processed/noise16k/noise_fsd_21770.wav,fsd50k,21770,fsd_up_andriala,kitchen,16.53,CC-BY-NC,train
 noise_fsd_219247,data/processed/noise16k/noise_fsd_219247.wav,fsd50k,219247,fsd_up_edhutschek,fan,16.169,CC0,test
@@ -213,7 +210,6 @@ noise_fsd_237337,data/processed/noise16k/noise_fsd_237337.wav,fsd50k,237337,fsd_
 noise_fsd_237338,data/processed/noise16k/noise_fsd_237338.wav,fsd50k,237338,fsd_up_Donmann,street,25.817,CC0,train
 noise_fsd_23756,data/processed/noise16k/noise_fsd_23756.wav,fsd50k,23756,fsd_up_loofa,fan,15.037,CC-BY-NC,train
 noise_fsd_238204,data/processed/noise16k/noise_fsd_238204.wav,fsd50k,238204,fsd_up_IESPAUCLARIS,tv_speech,9.141,CC-BY,train
-noise_fsd_238926,data/processed/noise16k/noise_fsd_238926.wav,fsd50k,238926,fsd_up_flosicalcat59,street,19.357,CC-BY,test
 noise_fsd_241701,data/processed/noise16k/noise_fsd_241701.wav,fsd50k,241701,fsd_up_addiofbaddi,fan,29.12,CC0,train
 noise_fsd_241721,data/processed/noise16k/noise_fsd_241721.wav,fsd50k,241721,fsd_up_addiofbaddi,street,12.843,CC0,train
 noise_fsd_241722,data/processed/noise16k/noise_fsd_241722.wav,fsd50k,241722,fsd_up_addiofbaddi,street,8.309,CC0,train
@@ -244,7 +240,6 @@ noise_fsd_259582,data/processed/noise16k/noise_fsd_259582.wav,fsd50k,259582,fsd_
 noise_fsd_260121,data/processed/noise16k/noise_fsd_260121.wav,fsd50k,260121,fsd_up_SpliceSound,tv_speech,26.482,CC0,train
 noise_fsd_260122,data/processed/noise16k/noise_fsd_260122.wav,fsd50k,260122,fsd_up_SpliceSound,tv_speech,20.368,CC0,train
 noise_fsd_261013,data/processed/noise16k/noise_fsd_261013.wav,fsd50k,261013,fsd_up_VlatkoBlazek,street,29.142,CC-BY,train
-noise_fsd_261325,data/processed/noise16k/noise_fsd_261325.wav,fsd50k,261325,fsd_up_VlatkoBlazek,tv_speech,24.169,CC-BY,train
 noise_fsd_26275,data/processed/noise16k/noise_fsd_26275.wav,fsd50k,26275,fsd_up_Walter_Odington,street,15.627,CC0,test
 noise_fsd_262759,data/processed/noise16k/noise_fsd_262759.wav,fsd50k,262759,fsd_up_temawas,street,7.763,CC-BY,train
 noise_fsd_263079,data/processed/noise16k/noise_fsd_263079.wav,fsd50k,263079,fsd_up_SoundProject123456789,street,19.912,CC0,test
