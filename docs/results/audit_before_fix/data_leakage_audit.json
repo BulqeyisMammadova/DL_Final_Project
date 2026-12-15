@@ -1,0 +1,321 @@
+{
+  "manifest_sha256": "2946fe838c451d7d879ae15fe3e267e7d9219b63f512223bb371102df25d8f07",
+  "total_checks": 62,
+  "passed": 61,
+  "failed": 1,
+  "checks": [
+    {
+      "check": "Main file IDs unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main paths unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main hashes unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main group separation",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "check": "Main source separation",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "check": "Noise IDs unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Noise paths unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Noise group separation",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "check": "Noise source separation",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "check": "Main-noise source overlap",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Main-noise path overlap",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Combined group separation",
+      "passed": false,
+      "details": 103
+    },
+    {
+      "check": "Audio files exist",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Main manifest hashes match disk",
+      "passed": true,
+      "details": {
+        "mismatch_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "check": "Actual main hashes unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Actual noise hashes unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main-noise hash overlap",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "check": "Robust IDs unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Robust validation only",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Robust conditions valid",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "clean: exact validation coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "clean: labels match",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "snr20: exact validation coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "snr20: labels match",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "snr10: exact validation coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "snr10: labels match",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "snr0: exact validation coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "snr0: labels match",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Noisy samples use validation noise only",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Noise-only exact validation coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Noise-only labels are other",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Robust audio files exist",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "C0_weighted_seed42: manifest hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed42: training split sizes",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed17: manifest hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed17: training split sizes",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed2026: manifest hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed2026: training split sizes",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_extended_seed42: manifest hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_extended_seed42: training split sizes",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_unweighted_seed42: manifest hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_unweighted_seed42: training split sizes",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_sqrt_seed42: manifest hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_sqrt_seed42: training split sizes",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed42: prediction coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed42: labels and split",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed42: probabilities",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed17: prediction coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed17: labels and split",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed17: probabilities",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed2026: prediction coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed2026: labels and split",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_weighted_seed2026: probabilities",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_extended_seed42: prediction coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_extended_seed42: labels and split",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_extended_seed42: probabilities",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_unweighted_seed42: prediction coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_unweighted_seed42: labels and split",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_unweighted_seed42: probabilities",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_sqrt_seed42: prediction coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_sqrt_seed42: labels and split",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "C0_sqrt_seed42: probabilities",
+      "passed": true,
+      "details": null
+    }
+  ]
+}
