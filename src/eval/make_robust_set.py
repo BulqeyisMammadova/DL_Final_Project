@@ -103,9 +103,9 @@ def main():
             cand = noises[noises["environment"] == env]
             nrow = cand.iloc[rng.integers(len(cand))]
             out_path = f"{out_root}/snr{snr}/{r.file_id}.wav"
-            if not os.path.exists(out_path):
-                mix = mix_at_snr(load(r.path), get_noise(nrow["path"]), snr, rng)
-                sf.write(out_path, mix, SR, subtype="PCM_16")
+            # həmişə yenidən yaz: noise manifesti dəyişərsə, köhnə qarışıq qalmasın
+            mix = mix_at_snr(load(r.path), get_noise(nrow["path"]), snr, rng)
+            sf.write(out_path, mix, SR, subtype="PCM_16")
             rows.append(dict(file_id=f"{r.file_id}__snr{snr}", orig_file_id=r.file_id,
                              path=out_path, label=r.label, label_id=r.label_id,
                              split=args.split, condition=f"snr{snr}", snr_db=snr,
