@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -33,10 +34,14 @@ class MainActivity : AppCompatActivity() {
     private val channelId = "homesound_events"
     private var eventCounter = 1
     private var notificationCounter = 1
-    private val handledEventIds = mutableSetOf<String>()
+    private val handledEventIds = mutableSetOf<String>()   // əlavə olunma sırasını saxlayır
     private val historyLines = mutableListOf<String>()
+    private var lastEvent: HomeSoundEvent? = null           // YENİ: uzun basış üçün
 
-    // label -> bildiriş mətni (other üçün bildiriş yoxdur)
+    // YENİ: saxlanan id-lərin maksimum sayı (siyahı sonsuz böyüməsin)
+    private val maxStoredIds = 200
+    private val prefs by lazy { getSharedPreferences("homesound_state", MODE_PRIVATE) }
+
     private val labelTexts = mapOf(
         "door_knock" to "Qapı döyülür",
         "doorbell" to "Qapı zəngi",
@@ -54,14 +59,52 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        loadState()   // YENİ
         createNotificationChannel()
         requestNotificationPermissionIfNeeded()
 
-        findViewById<Button>(R.id.btnOther).setOnClickListener { fireMockEvent("other", 0) }
-        findViewById<Button>(R.id.btnKnock).setOnClickListener { fireMockEvent("door_knock", 1) }
-        findViewById<Button>(R.id.btnDoorbell).setOnClickListener { fireMockEvent("doorbell", 2) }
-        findViewById<Button>(R.id.btnAlarm).setOnClickListener { fireMockEvent("alarm", 3) }
-        findViewById<Button>(R.id.btnBaby).setOnClickListener { fireMockEvent("baby_cry", 4) }
+        bindButton(R.id.btnOther, "other", 0)
+        bindButton(R.id.btnKnock, "door_knock", 1)
+        bindButton(R.id.btnDoorbell, "doorbell", 2)
+        bindButton(R.id.btnAlarm, "alarm", 3)
+        bindButton(R.id.btnBaby, "baby_cry", 4)
+    }
+
+    // YENİ: qısa basış = yeni hadisə, uzun basış = son hadisənin eyni event_id ilə təkrarı
+    private fun bindButton(viewId: Int, label: String, labelId: Int) {
+        val button = findViewById<Button>(viewId)
+        button.setOnClickListener { fireMockEvent(label, labelId) }
+        button.setOnLongClickListener {
+            val last = lastEvent
+            if (last == null) {
+                Toast.makeText(this, "Hələ hadisə yoxdur", Toast.LENGTH_SHORT).show()
+            } else if (!handleEvent(last)) {
+                Toast.makeText(
+                    this, "Təkrar event_id (${last.eventId}): bildiriş yaradılmadı",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            true
+        }
+    }
+
+    // YENİ: saxlanmış id-ləri və sayğacı oxu
+    private fun loadState() {
+        eventCounter = prefs.getInt("event_counter", 1)
+        prefs.getString("handled_ids", "")
+            .orEmpty()
+            .split("\n")
+            .filter { it.isNotBlank() }
+            .forEach { handledEventIds.add(it) }
+    }
+
+    // YENİ: id-ləri və sayğacı yaz (yalnız son maxStoredIds qədəri)
+    private fun saveState() {
+        val recent = handledEventIds.toList().takeLast(maxStoredIds)
+        prefs.edit()
+            .putString("handled_ids", recent.joinToString("\n"))
+            .putInt("event_counter", eventCounter)
+            .apply()
     }
 
     private fun requestNotificationPermissionIfNeeded() {
@@ -88,7 +131,7 @@ class MainActivity : AppCompatActivity() {
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    // Sonradan MQTT-dən gələn hadisə də bu funksiyaya veriləcək
+    // Sonradan MQTT-dən gələn hadisə də handleEvent-ə veriləcək
     private fun fireMockEvent(label: String, labelId: Int) {
         val event = HomeSoundEvent(
             eventId = "demo-%04d".format(eventCounter++),
@@ -96,13 +139,15 @@ class MainActivity : AppCompatActivity() {
             labelId = labelId,
             score = 0.90
         )
+        lastEvent = event
         handleEvent(event)
     }
 
+    // DƏYİŞDİ: Boolean qaytarır. true = işlənib, false = təkrar event_id idi
     @SuppressLint("MissingPermission")
-    private fun handleEvent(event: HomeSoundEvent) {
-        // Hər event_id üçün yalnız bir bildiriş
-        if (!handledEventIds.add(event.eventId)) return
+    private fun handleEvent(event: HomeSoundEvent): Boolean {
+        if (!handledEventIds.add(event.eventId)) return false
+        saveState()
 
         val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
         val text = labelTexts[event.label]
@@ -111,7 +156,6 @@ class MainActivity : AppCompatActivity() {
         val historyView = findViewById<TextView>(R.id.historyText)
 
         if (text == null) {
-            // other: bildiriş və vibrasiya yoxdur
             statusView.text = "Hədəf olmayan səs"
             historyLines.add(0, "$time  ${event.eventId}  other  (bildiriş yoxdur)")
         } else {
@@ -129,5 +173,6 @@ class MainActivity : AppCompatActivity() {
             NotificationManagerCompat.from(this).notify(notificationCounter++, notification)
         }
         historyView.text = historyLines.joinToString("\n")
+        return true
     }
 }
