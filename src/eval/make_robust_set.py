@@ -14,6 +14,7 @@
 # İşə salma:
 #   python src/eval/make_robust_set.py --split val      # inkişaf üçün
 #   python src/eval/make_robust_set.py --split test     # YALNIZ final qiymətləndirmədə
+#     (test-də docs/data_audit/noise_excluded_from_test.csv-dəki 30 fon klipi avtomatik çıxarılır)
 # Nəticə:
 #   data/processed/robust/<split>/snr<X>/<file_id>.wav   (git-ə getmir)
 #   manifest/robust_<split>.csv                          (hansı fayl, hansı səs-küy, hansı SNR)
@@ -31,6 +32,9 @@ SR = 16000
 SNRS = [20, 10, 0]          # dB: 20 = zəif fon, 10 = orta, 0 = səs-küy siqnal qədər güclü
 MANIFEST = "manifest/data_manifest.csv"
 NOISE_MANIFEST = "manifest/noise_manifest.csv"
+# Test-də istifadə OLUNMAYAN fon klipləri: 15 dek split düzəlişindən əvvəl val-da idi və
+# threshold tənzimlənməsində istifadə olunub (W2-nin tapıntısı). Yalnız --split test-ə aiddir.
+EXCLUDE_FROM_TEST = "docs/data_audit/noise_excluded_from_test.csv"
 
 
 def rms(x):
@@ -74,6 +78,12 @@ def main():
     nz = pd.read_csv(NOISE_MANIFEST, dtype={"source_id": str})
     clips = m[m["split"] == args.split].reset_index(drop=True)
     noises = nz[nz["split"] == args.split].reset_index(drop=True)
+    if args.split == "test":
+        excl = set(pd.read_csv(EXCLUDE_FROM_TEST)["noise_id"])
+        before = len(noises)
+        noises = noises[~noises["noise_id"].isin(excl)].reset_index(drop=True)
+        print(f"Tənzimləmədə istifadə olunmuş fon çıxarıldı: {before - len(noises)} klip "
+              f"({EXCLUDE_FROM_TEST})")
     envs = sorted(noises["environment"].unique())
     print(f"{args.split}: {len(clips)} klip, {len(noises)} noise klipi, mühitlər: {envs}")
 
