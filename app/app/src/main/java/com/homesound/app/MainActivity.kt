@@ -1,5 +1,7 @@
 package com.homesound.app
 
+import android.content.Intent
+import android.provider.Settings
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
@@ -68,6 +70,14 @@ class MainActivity : AppCompatActivity() {
         bindButton(R.id.btnDoorbell, "doorbell", 2)
         bindButton(R.id.btnAlarm, "alarm", 3)
         bindButton(R.id.btnBaby, "baby_cry", 4)
+        findViewById<TextView>(R.id.connectionText).text =
+            "Bağlantı: mock rejim (MQTT hələ qoşulmayıb)"
+        findViewById<Button>(R.id.btnSettings).setOnClickListener {
+            startActivity(
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+            )
+        }
     }
 
     // YENİ: qısa basış = yeni hadisə, uzun basış = son hadisənin eyni event_id ilə təkrarı

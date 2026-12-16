@@ -4,73 +4,145 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="#F2F5F9"
     android:padding="16dp">
 
     <TextView
-        android:id="@+id/titleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="HomeSound"
-        android:textSize="28sp"
+        android:textColor="#0B3D91"
+        android:textSize="26sp"
         android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/statusText"
+        android:id="@+id/connectionText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Hadisə yoxdur"
-        android:textSize="20sp" />
+        android:layout_marginTop="2dp"
+        android:text="Bağlantı: -"
+        android:textColor="#5A6B7B"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="#FFFFFF"
+        android:elevation="2dp"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cari hadisə"
+            android:textColor="#5A6B7B"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Hələ hadisə yoxdur"
+            android:textColor="#10243E"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Test hadisələri (qısa bas: yeni, uzun bas: təkrar)"
+        android:textColor="#5A6B7B"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnKnock"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="Qapı döyülür"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnDoorbell"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="Qapı zəngi"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnAlarm"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="Alarm"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnBaby"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="Uşaq ağlaması"
+            android:textSize="12sp" />
+    </LinearLayout>
 
     <Button
         android:id="@+id/btnOther"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="other (hədəf olmayan səs)" />
-
-    <Button
-        android:id="@+id/btnKnock"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="door_knock (qapı döyülməsi)" />
-
-    <Button
-        android:id="@+id/btnDoorbell"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="doorbell (qapı zəngi)" />
-
-    <Button
-        android:id="@+id/btnAlarm"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="alarm" />
-
-    <Button
-        android:id="@+id/btnBaby"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="baby_cry (uşaq ağlaması)" />
+        android:text="Hədəf olmayan səs (other)"
+        android:textSize="12sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
         android:text="Tarixçə"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:textColor="#5A6B7B"
+        android:textSize="13sp" />
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:background="#FFFFFF"
+        android:padding="10dp">
 
         <TextView
             android:id="@+id/historyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Hələ hadisə yoxdur" />
+            android:textColor="#10243E"
+            android:textSize="13sp" />
     </ScrollView>
 
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Bildiriş ayarları" />
 </LinearLayout>
