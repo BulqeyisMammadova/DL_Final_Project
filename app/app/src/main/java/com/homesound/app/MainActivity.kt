@@ -144,7 +144,7 @@ class MainActivity : AppCompatActivity() {
     // Sonradan MQTT-dən gələn hadisə də handleEvent-ə veriləcək
     private fun fireMockEvent(label: String, labelId: Int) {
         val event = HomeSoundEvent(
-            eventId = "demo-%04d".format(eventCounter++),
+            eventId = "mock-%04d".format(eventCounter++),
             label = label,
             labelId = labelId,
             score = 0.90
