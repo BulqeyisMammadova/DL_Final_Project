@@ -1,0 +1,74 @@
+<!doctype html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HomeSound · D0 · 171</title><style>
+*{box-sizing:border-box}
+:root{--ink:#142d41;--accent:#066e66;--line:#dce5ea;--mute:#536878;--bg:#f3f6f8}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,-apple-system,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:35px 24px 56px}
+header{border-top:4px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding-top:13px;font-size:13px;letter-spacing:.08em;font-weight:700}
+header b{color:var(--accent)}
+h1,h2,p{margin:0}h1{margin-top:24px;font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:-.035em}h2{font-size:21px;letter-spacing:-.02em}
+p{color:var(--mute);margin:7px 0 11px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;overflow:hidden;border-radius:14px;background:#335367;margin:21px 0}
+.metrics div{background:#15354a;color:#fff;padding:18px 21px}
+.metrics span,.metrics small{display:block;color:#d5e5ec;font-size:13px}.metrics strong{font-size:32px;display:block;letter-spacing:-.025em}
+section,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:18px}
+.tbl{overflow:auto}table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;text-align:right}
+th,td{padding:10px 12px;border-bottom:1px solid #e6ebee}th{color:var(--mute);font-size:13px;font-weight:600}
+td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:none}
+.fav{background:#e6f6f2;color:#005951;font-weight:700}
+.bar{display:inline-block;width:105px;height:8px;vertical-align:middle;background:#e1e8ec;border-radius:3px;overflow:hidden;margin-right:14px}
+.bar i{height:100%;display:block;background:#7d9caf}.fav i{background:#088778}
+small{display:block;font-size:12px;color:var(--mute)}
+a{color:var(--accent);text-underline-offset:3px}nav{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;margin-top:14px}
+.details{margin-top:25px}.tab{position:absolute;opacity:0}.tab+label{display:inline-block;font-weight:630;padding:8px 16px;border:1px solid #b4c7d0;border-radius:8px;margin-right:6px;cursor:pointer}
+.tab:focus-visible+label{outline:3px solid #d09200}.tab:checked+label{background:var(--ink);color:white;border-color:var(--ink)}
+.panel{display:none;margin-top:12px}#s17:checked~#p17,#s42:checked~#p42,#s2026:checked~#p2026{display:block}
+.matrix{border-collapse:separate;border-spacing:4px;margin-top:6px}
+.matrix td,.matrix th{text-align:center}.matrix td:first-child,.matrix th:first-child{text-align:left}
+.matrix td{border:0;border-radius:6px;padding:9px}.matrix td:not(:first-child){min-width:87px;font-size:16px}
+.matrix td small{color:inherit;font-size:12px}.alert{border-left:3px solid #ce8134;background:#fff7ee;padding:10px 14px;color:#674422;margin:14px 0}
+footer{font-size:12px;color:var(--mute);margin:18px 0}
+@media(max-width:680px){main{padding:15px 10px}.metrics{grid-template-columns:1fr}.metrics div{padding:10px 15px}.metrics strong{font-size:24px}header{font-size:11px}section,.panel{padding:16px 11px}table{font-size:13px}td,th{padding:9px 8px}.bar{display:none}.tab+label{font-size:13px;padding:6px 8px}h2{font-size:18px}}
+@media print{@page{size:A4;margin:12mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:12px}main{padding:0}section,.panel{break-inside:avoid;padding:10px 14px}h1{font-size:26px}h2{font-size:17px}.metrics{margin:12px 0}.metrics div{padding:10px}.metrics strong{font-size:22px}.tab,label,nav{display:none!important}.panel{display:block!important;break-before:page}table,th,td{font-size:12px}td,th{padding:5px 7px}.tbl{overflow:visible}.matrix td:not(:first-child){min-width:65px}.bar{width:60px}}
+</style><body><main>
+<header><span>HOMESOUND &nbsp; / &nbsp; TEAM 13</span><b>W3 &nbsp; · &nbsp; D0 &nbsp; · &nbsp; JOB 171</b></header>
+<h1>D0 modelinin validation nəticələri</h1><p>YAMNet · Maskalı orta və MLP &nbsp; / &nbsp; 3 842 təlim və 687 validation klipi · 5 sinif</p>
+<div class="metrics"><div><span>Orta Macro-F1</span><strong>80.75%</strong><small>3 təlim · standart sapma 0.0047</small></div><div><span>Orta accuracy</span><strong>90.54%</strong><small>Hər təlimin çəkisi eynidir</small></div><div><span>Üç təlimdə də səhv</span><strong>44 / 687</strong><small>32 digər səs, 12 hədəf hadisə</small></div></div>
+<section><h2>Modellərin müqayisəsi</h2><p>Eyni 687 klip üzrə validation nəticələri. Test bölgüsü bu hesablamaya daxil edilməyib.</p><div class="tbl"><table><tr><th>Model</th><th>Təlim sayı</th><th>Macro-F1</th><th>Accuracy</th></tr>
+<tr class=""><td>B0 · MFCC və logistik reqressiya</td><td>1</td><td><span class="bar"><i style="width:64.6%"></i></span>64.60%</td><td>87.77%</td></tr>
+<tr class=""><td>C0 · Sinif çəkili CNN</td><td>3</td><td><span class="bar"><i style="width:70.6%"></i></span>70.64%</td><td>84.72%</td></tr>
+<tr class="fav"><td>D0 · YAMNet və MLP</td><td>3</td><td><span class="bar"><i style="width:80.7%"></i></span>80.75%</td><td>90.54%</td></tr>
+</table></div></section><div class="details"><h2>Siniflər üzrə nəticələr</h2><p>Seed seç. TP düzgün tanınan, FP səhvən bu sinfə aid edilən, FN isə həmin sinifdən qaçırılan kliplərin sayıdır.</p>
+<input class="tab" type="radio" id="s17" name="seed" checked><label for="s17">Seed 17</label>
+<input class="tab" type="radio" id="s42" name="seed" ><label for="s42">Seed 42</label>
+<input class="tab" type="radio" id="s2026" name="seed" ><label for="s2026">Seed 2026</label>
+<div class="panel" id="p17"><h2>Seed 17 &nbsp; · &nbsp; Macro-F1 80.23% &nbsp; · &nbsp; Accuracy 90.68%</h2><p>Ən yaxşı epoch 6 &nbsp; · &nbsp; 623 düzgün cavab &nbsp; · &nbsp; 64 səhv</p>
+<div class="tbl"><table><tr><th>Sinif</th><th>Səs</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+<tr><td>Digər</td><td>542</td><td>497</td><td>14</td><td>45</td><td>97.26%</td><td>91.70%</td><td>94.40%</td></tr>
+<tr><td>Qapı döyülməsi</td><td>39</td><td>34</td><td>22</td><td>5</td><td>60.71%</td><td>87.18%</td><td>71.58%</td></tr>
+<tr><td>Qapı zəngi</td><td>31</td><td>22</td><td>11</td><td>9</td><td>66.67%</td><td>70.97%</td><td>68.75%</td></tr>
+<tr><td>Siqnal</td><td>21</td><td>19</td><td>11</td><td>2</td><td>63.33%</td><td>90.48%</td><td>74.51%</td></tr>
+<tr><td>Körpə ağlaması</td><td>54</td><td>51</td><td>6</td><td>3</td><td>89.47%</td><td>94.44%</td><td>91.89%</td></tr>
+</table></div>
+<h2 style="margin-top:23px">Səhvlərin bölgüsü</h2><p>Sətirdə həqiqi sinif, sütunda modelin cavabı göstərilir. Faizlər hər sətir üzrə hesablanıb.</p><div class="tbl"><table class="matrix"><thead><tr><th>Həqiqi ↓ &nbsp; Proqnoz →</th><th>Digər</th><th>Döyülmə</th><th>Zəng</th><th>Siqnal</th><th>Ağlama</th></tr></thead><tbody><tr><td>Digər<small>542 səs</small></td><td style="background:rgb(13, 114, 106);color:#fff"><b>497</b><small>91.7%</small></td><td style="background:rgb(231, 222, 216);color:#102b40"><b>22</b><small>4.1%</small></td><td style="background:rgb(235, 232, 228);color:#102b40"><b>10</b><small>1.8%</small></td><td style="background:rgb(237, 235, 232);color:#102b40"><b>7</b><small>1.3%</small></td><td style="background:rgb(237, 236, 234);color:#102b40"><b>6</b><small>1.1%</small></td></tr><tr><td>Döyülmə<small>39 səs</small></td><td style="background:rgb(220, 197, 183);color:#102b40"><b>5</b><small>12.8%</small></td><td style="background:rgb(20, 118, 110);color:#fff"><b>34</b><small>87.2%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td></tr><tr><td>Zəng<small>31 səs</small></td><td style="background:rgb(217, 189, 173);color:#102b40"><b>5</b><small>16.1%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td><td style="background:rgb(46, 134, 127);color:#fff"><b>22</b><small>71.0%</small></td><td style="background:rgb(220, 196, 183);color:#102b40"><b>4</b><small>12.9%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td></tr><tr><td>Siqnal<small>21 səs</small></td><td style="background:rgb(230, 220, 213);color:#102b40"><b>1</b><small>4.8%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td><td style="background:rgb(230, 220, 213);color:#102b40"><b>1</b><small>4.8%</small></td><td style="background:rgb(15, 115, 107);color:#fff"><b>19</b><small>90.5%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td></tr><tr><td>Ağlama<small>54 səs</small></td><td style="background:rgb(229, 217, 209);color:#102b40"><b>3</b><small>5.6%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td><td style="background:rgb(242, 247, 248);color:#102b40"><b>0</b><small>0.0%</small></td><td style="background:rgb(8, 112, 103);color:#fff"><b>51</b><small>94.4%</small></td></tr></tbody></table></div>
+</div>
+<div class="panel" id="p42"><h2>Seed 42 &nbsp; · &nbsp; Macro-F1 80.89% &nbsp; · &nbsp; Accuracy 90.10%</h2><p>Ən yaxşı epoch 6 &nbsp; · &nbsp; 619 düzgün cavab &nbsp; · &nbsp; 68 səhv</p>
+<p class="alert">Bu saylar hesabatdakı yuvarlaqlaşdırılmış göstəricilərdən hesablanıb. Ayrı-ayrı kliplərin proqnozları və səhvlərin siniflər arasında bölgüsü üçün orijinal CSV lazımdır.</p>
+<div class="tbl"><table><tr><th>Sinif</th><th>Səs</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+<tr><td>Digər</td><td>542</td><td>489</td><td>12</td><td>53</td><td>97.60%</td><td>90.22%</td><td>93.77%</td></tr>
+<tr><td>Qapı döyülməsi</td><td>39</td><td>35</td><td>27</td><td>4</td><td>56.45%</td><td>89.74%</td><td>69.31%</td></tr>
+<tr><td>Qapı zəngi</td><td>31</td><td>24</td><td>9</td><td>7</td><td>72.73%</td><td>77.42%</td><td>75.00%</td></tr>
+<tr><td>Siqnal</td><td>21</td><td>20</td><td>11</td><td>1</td><td>64.52%</td><td>95.24%</td><td>76.92%</td></tr>
+<tr><td>Körpə ağlaması</td><td>54</td><td>51</td><td>9</td><td>3</td><td>85.00%</td><td>94.44%</td><td>89.47%</td></tr>
+</table></div>
+</div>
+<div class="panel" id="p2026"><h2>Seed 2026 &nbsp; · &nbsp; Macro-F1 81.13% &nbsp; · &nbsp; Accuracy 90.83%</h2><p>Ən yaxşı epoch 2 &nbsp; · &nbsp; 624 düzgün cavab &nbsp; · &nbsp; 63 səhv</p>
+<p class="alert">Bu saylar hesabatdakı yuvarlaqlaşdırılmış göstəricilərdən hesablanıb. Ayrı-ayrı kliplərin proqnozları və səhvlərin siniflər arasında bölgüsü üçün orijinal CSV lazımdır.</p>
+<div class="tbl"><table><tr><th>Sinif</th><th>Səs</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+<tr><td>Digər</td><td>542</td><td>498</td><td>16</td><td>44</td><td>96.89%</td><td>91.88%</td><td>94.32%</td></tr>
+<tr><td>Qapı döyülməsi</td><td>39</td><td>32</td><td>16</td><td>7</td><td>66.67%</td><td>82.05%</td><td>73.56%</td></tr>
+<tr><td>Qapı zəngi</td><td>31</td><td>23</td><td>12</td><td>8</td><td>65.71%</td><td>74.19%</td><td>69.70%</td></tr>
+<tr><td>Siqnal</td><td>21</td><td>19</td><td>8</td><td>2</td><td>70.37%</td><td>90.48%</td><td>79.17%</td></tr>
+<tr><td>Körpə ağlaması</td><td>54</td><td>52</td><td>11</td><td>2</td><td>82.54%</td><td>96.30%</td><td>88.89%</td></tr>
+</table></div>
+</div>
+</div><footer>Seed 17 üçün mənbə hesabatdakı matrisdir. Seed 42 və 2026 üçün hər sinif üzrə TP, FP və FN saylarının verilən göstəricilərə uyğun yalnız bir kombinasiyası var. Yoxlama qaydası verify_counts.py faylındadır.</footer></main></body></html>

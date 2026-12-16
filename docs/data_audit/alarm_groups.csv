@@ -1,0 +1,721 @@
+fname,split,title,group,license
+255850,train,parkingmeter.wav,unknown,CC-BY
+87315,val,Bus Money FS.wav,unknown,CC-BY
+22877,train,backup truck.flac,unknown,CC-BY
+332914,train,Front door opening and closing (with chime),unknown,CC-BY
+379916,val,Open & Close Car Door in Large Shed.wav,unknown,CC0
+100357,train,TAI_cay_saati.mp3,unknown,CC0
+403471,train,Alarm.wav,unknown,CC-BY
+403473,train,AlarmB.wav,unknown,CC-BY
+403474,train,Minialarm.wav,unknown,CC-BY
+104475,train,Alarm Clock- E.mp3,clock_alarm,Sampling+
+104476,train,Alarm Clock- T.mp3,clock_alarm,Sampling+
+327711,train,Interior Prius door open close with key minder.wav,unknown,CC0
+67616,train,alarm_1.flac,unknown,CC0
+69663,val,sfx nebelhorn.mp3,unknown,CC-BY
+102435,train,old alarm clock ringing,clock_alarm,CC0
+258089,train,steam-whistle-norm.wav,unknown,CC-BY-NC
+249931,train,pressing a light toggle switch,unknown,CC0
+182351,train,Alarm clock beep,clock_alarm,CC0
+223320,train,alarm,unknown,CC0
+71778,train,Steam Whistle.mp3,unknown,CC0
+22627,train,timer.flac,clock_alarm,CC-BY
+110692,train,20101205.07.morning.trucks.02.wav,unknown,CC-BY
+100459,train,TAI_cay_kasigi_ve_cay_saati_alarmi.wav,unknown,CC0
+100460,train,TAI_cay_saati_alarm_less_reverb.wav,unknown,CC0
+100461,train,TAI_cay_saati_alarm_normal_reverb.wav,unknown,CC0
+100462,train,TAI_cay_saati_alarm_uber_reverb.wav,unknown,CC0
+219244,train,alarm clock short.wav,clock_alarm,CC0
+321676,train,2-tone alarm #2 WAV,unknown,CC0
+321677,train,2-tone alarm #1 WAV,unknown,CC0
+321678,train,2-tone alarm #1 OGG,unknown,CC0
+258193,train,beep beep,unknown,CC0
+321684,train, 2-tone alarm #2 OGG,unknown,CC0
+211103,train,Time Running Out & Buzzer,clock_alarm,CC-BY
+422051,train,"Car Alarm, Distant, A.wav",unknown,CC-BY
+329893,train,"Herätyskello, pirisevä / Alarm clock, mechanical, wind up, ringing alarm (Peter)",clock_alarm,CC-BY
+329894,train,"Herätyskello, pirisevä / Alarm clock, mechanical, ringing alarm (Junghans)",clock_alarm,CC-BY
+329895,train,"Herätyskello, pirisevä / Alarm clock, mechanical, ringing alarm, a close sound (Junghans)",clock_alarm,CC-BY
+329896,train,"Herätyskello, piipittävä / Alarm clock, electronic, beeping alarm, shut off (Philips)",clock_alarm,CC-BY
+333993,train,enemy detected.wav,unknown,CC0
+164006,train,Steam Whistle.wav,unknown,CC-BY-NC
+233645,train,Alarm Clock Digital,clock_alarm,CC-BY-NC
+125102,train,SFX HIGH PITCH ALARM 1SHOT 01.wav,unknown,CC0
+270522,train,Alarm_Loop_01.wav,unknown,CC-BY
+428221,train,2-Alarm.wav,clock_alarm,CC-BY
+18632,train,watch_alarm.aif,clock_alarm,CC-BY
+196838,train,alarm_clock.wav,clock_alarm,CC-BY
+164089,train,buzzer2.wav,unknown,CC0
+164090,train,buzzer.wav,unknown,CC0
+325894,train,alarma_spark.wav,unknown,CC-BY
+327969,train,Emergency 3 (Long).wav,unknown,CC0
+327970,train,Emergency 2 (Medium).wav,unknown,CC0
+270643,train,alarm5.WAV,unknown,CC0
+393524,train,firealarm.wav,fire_alarm,CC-BY
+106831,train,02253 electric school bell ring break.wav,unknown,CC-BY-NC
+26960,train,Collisionalarm.WAV,unknown,Sampling+
+26961,train,Divingalarm.WAV,unknown,Sampling+
+26962,train,Power Plant alarm.WAV,unknown,Sampling+
+26963,train,general alarm.WAV,unknown,Sampling+
+26964,train,missile emergency.WAV,unknown,Sampling+
+26965,train,missile jettison.WAV,unknown,Sampling+
+221522,train,04949 buzzing alert analog - looping.wav,unknown,CC-BY-NC
+22876,train,alarm.flac,unknown,CC-BY
+274806,train,alarm timer watch countdown.mp3,clock_alarm,CC-BY
+389509,train,Digital Alarm or Siren Loop.wav,unknown,CC0
+348551,train,alarm_sequence.wav,unknown,CC0
+250261,train,Asda security alarm short.wav,unknown,CC-BY
+377249,train,2009 Silverado Horn Honk 15 feet.wav,unknown,CC-BY
+250285,train,Sensor Beeps,unknown,CC-BY
+129464,train,02832 heavy alarm.wav,unknown,CC-BY-NC
+135613,train,alert.wav,unknown,CC-BY-NC
+72125,train,SweetAlertSound1.wav,unknown,CC0
+72126,train,SweetAlertSound2.wav,unknown,CC0
+72127,train,SweetAlertSound3.wav,unknown,CC0
+72128,train,SweetAlertSound4.wav,unknown,CC0
+72129,train,SweetAlertSound5.wav,unknown,CC0
+428484,train,95-alarma.wav,unknown,CC-BY
+381382,train,alarm.wav,unknown,CC-BY
+25031,train,alarm_fatal.wav,unknown,CC0
+84423,train,alarm clock.wav,clock_alarm,CC-BY
+25032,train,extreme_alarm.wav,unknown,CC0
+387532,train,alarm reverb.wav,unknown,CC0
+344525,train,Alarm00.wav,unknown,CC0
+387534,train,corne.wav,unknown,CC0
+211408,train,Alarm Clock Bedside Clockwork.wav,clock_alarm,CC-BY
+387537,train,panorouge.wav,unknown,CC0
+166356,train,"""Warning"" (Male Voice through Speaker)",unknown,CC-BY
+121306,train,70s_office_call.wav,unknown,CC-BY
+147933,train,0111 Ambulance.wav,unknown,CC-BY
+379373,train,bus_door_opening and closing at bus stop .wav,unknown,CC0
+428526,train,Alarm_Warning.ogg,unknown,CC0
+379375,train,bus_door_alarm.wav,unknown,CC0
+238075,train,uncle.mp3,unknown,CC0
+379387,train,bus_warning for driver_2.wav,unknown,CC0
+379388,train,bus_warning for driver_1.wav,unknown,CC0
+94735,train,microwave alarm.wav,clock_alarm,Sampling+
+203287,val,car_alarm.wav,unknown,CC-BY-NC
+268823,train,alarm_clock.wav,clock_alarm,CC-BY
+270883,train,Alarm,unknown,CC0
+150052,train,Alarm sound 3.aif,unknown,CC-BY
+150053,train,Alarm sound 2.aif,unknown,CC-BY
+51747,train,Car Alarm in Parking Structure.wav,unknown,CC0
+350773,train,Electronic scoreboard horn.mp3,unknown,CC-BY-NC
+246328,train,alarm_system_door_chime.wav,unknown,CC-BY
+426559,train,Annoying Whistle,unknown,CC-BY-NC
+39514,train,alarm of d00m.wav,unknown,CC-BY-NC
+371292,train,B1_alarm.mp3,unknown,CC0
+266848,train,engine control room pump test.wav,unknown,CC-BY-NC
+35433,train,synth alarm 11.wav,unknown,CC0
+35436,train,synth alarm 14.wav,unknown,CC0
+35437,train,synth alarm 2.wav,unknown,CC0
+201325,train,warn_12.aif,unknown,CC-BY
+35439,train,synth alarm 4.wav,unknown,CC0
+35441,train,synth alarm 6.wav,unknown,CC0
+96890,train,Alarm Clock.mp3,clock_alarm,CC-BY
+342663,train,Alarm 10.wav,clock_alarm,CC-BY
+342664,train,Alarm 09 (loop).wav,clock_alarm,CC-BY
+389775,train,Alarms from hell,unknown,CC-BY
+70289,train,alarmes.wav,unknown,CC-BY-NC
+324248,train,Card Reject Alarm.wav,unknown,CC0
+98973,train,Outdoor Car Alarm.aif,unknown,CC-BY
+414366,train,Metal Detector Beeping,unknown,CC0
+266924,train,London Underground- train doors closing and announcements.wav,unknown,CC-BY
+139958,train,Clock.Windup.Bell.Antique.wav,clock_alarm,CC0
+404161,train,Fire alarm 15.09.2017 Summertown House - 2.wav,fire_alarm,CC-BY-NC
+262853,train,Distant Shop Alarm (can be looped),unknown,CC0
+96973,train,military_alarm.wav,unknown,CC0
+271063,train,Train Door Closing.wav,unknown,CC-BY
+33497,train,air-alarm_new.wav,unknown,CC-BY
+262878,train,son2-PERRIN.wav,unknown,CC-BY-NC
+92897,train,pulsed alarm w drop.wav,unknown,CC-BY-NC
+74471,train,Steam whistle.wav,unknown,CC-BY
+74474,train,Steam whistle 02.wav,unknown,CC-BY
+262897,train,Sweeping Alarm.flac,unknown,CC-BY
+262900,train,random alarm.flac,unknown,CC-BY
+250629,train,Alarm1.mp3,clock_alarm,CC-BY
+340750,train,05 Elevator Bing.wav,unknown,CC-BY-NC
+203539,train,Autopilot Disconnected Warn,unknown,CC0
+203540,train,Exited Altitude Warn,unknown,CC0
+250654,train,GARCIA_Marleen_2014_2015_WarningAlarm.wav,unknown,CC0
+273187,train,Alarm pips.wav,unknown,CC-BY-NC
+52004,train,door_buzzzzer.aif,unknown,CC0
+156453,train,alert.wav,unknown,CC-BY
+148266,val,Desiro Door Alert,unknown,CC-BY
+398123,train,Warble Alarm Mono.wav,unknown,CC-BY
+238390,train,AlarmClock.wav,clock_alarm,CC0
+265017,train,Tea kettle boiling whistling.wav,unknown,CC0
+324415,train,Vandierdonck_Joan_2015_2016_alarm_beep.wav,clock_alarm,CC0
+148297,train,Alarm beep.wav,clock_alarm,CC0
+93020,train,71.wav,unknown,CC-BY
+334684,train,Opening and closing entrance door to garage,unknown,CC-BY
+396137,train,Miscjdr_ Car Alarm remote clicks locks and beep medium distance.wav,unknown,CC0
+324459,train,CORDIER_Anaïs_2015_2016_alarm clock.wav,clock_alarm,CC0
+82797,train,fire alarm.wav,fire_alarm,CC0
+185199,train,Synth Alarm,unknown,CC-BY
+9077,train,alarm.aif,unknown,CC-BY-NC
+213890,val,London Underground: closing doors re-open due to blockage,unknown,CC0
+217989,train,CarAlarmArmedExternal02.wav,unknown,CC-BY
+207751,train,HOUSE ALARM SLOWED.mp3,unknown,CC0
+367500,train,Digital Watch Alarm.MP3,unknown,CC0
+418705,train,alarm bell.mp3,unknown,CC0
+423929,train,Severe Warning Alarm,unknown,CC0
+158622,train,Alarm.wav,unknown,CC0
+338853,train,Corruption Announcement,unknown,CC0
+103335,train,core breach imminent.wav,unknown,CC-BY
+273320,val,Fireworks,unknown,CC0
+54193,train,Siemens alarm.mp3,unknown,Sampling+
+33723,train,1 alarm long a.wav,unknown,CC-BY
+33724,train,1 alarm long b.wav,unknown,CC-BY
+33725,train,1 alarm long c.wav,unknown,CC-BY
+33726,train,1 alarm long d.wav,unknown,CC-BY
+33727,train,1 alarm long e.wav,unknown,CC-BY
+33728,train,1 alarm short a.wav,unknown,CC-BY
+33729,train,1 alarm short b.wav,unknown,CC-BY
+33730,train,1 alarm short c.wav,unknown,CC-BY
+33731,train,1 alarm short d.wav,unknown,CC-BY
+33732,train,1 alarm short e.wav,unknown,CC-BY
+33733,train,2 alarm long a.wav,unknown,CC-BY
+33734,train,2 alarm long b.wav,unknown,CC-BY
+33735,train,2 alarm long c.wav,unknown,CC-BY
+33736,train,2 alarm long d.wav,unknown,CC-BY
+33737,train,2 alarm long e.wav,unknown,CC-BY
+33738,train,2 alarm short a.wav,unknown,CC-BY
+216009,val,Elevator Interaction.wav,unknown,CC0
+33740,train,2 alarm short c.wav,unknown,CC-BY
+33741,train,2 alarm short d.wav,unknown,CC-BY
+33742,train,2 alarm short e.wav,unknown,CC-BY
+33739,train,2 alarm short b.wav,unknown,CC-BY
+340942,train,Square alarm,unknown,CC-BY
+33744,train,3 alarm long b.wav,unknown,CC-BY
+33743,train,3 alarm long a.wav,unknown,CC-BY
+99282,train,Alarma Museu Dalí.wav,unknown,CC-BY
+33748,train,3 alarm short a.wav,unknown,CC-BY
+33749,train,3 alarm short b.wav,unknown,CC-BY
+33745,train,3 alarm long c.wav,unknown,CC-BY
+33746,train,3 alarm long d.wav,unknown,CC-BY
+33747,train,3 alarm long e.wav,unknown,CC-BY
+33751,train,3 alarm short d.wav,unknown,CC-BY
+33750,train,3 alarm short c.wav,unknown,CC-BY
+33752,train,3 alarm short e.wav,unknown,CC-BY
+404456,train,Retro_Alarm_01.wav,unknown,CC-BY
+199657,train,R05_0648.mp3,unknown,CC-BY
+324586,train,MALFOY_Florian_2015_2016_Alarm.wav,unknown,CC0
+132074,train,intensive care ventilator alarm.wav,unknown,CC-BY
+156672,train,dive.wav,unknown,CC0
+336897,train,alarm-bonus.ogg,unknown,CC0
+336896,train,alarm-fire-hurt-clean.ogg,ambiguous,CC-BY
+58388,train,TC2000.08.Cabalen.TeChupasteTodo.wav,unknown,CC-BY
+128021,train,feueralarm_schule.wav,unknown,CC0
+322581,train,"Tehdas, pilli, sireeni / Steam whistle, old factory siren blowing",unknown,CC-BY
+48151,train,CBMod.aif,unknown,CC-BY
+322582,train,"Tehdas, pilli, sireeni / Steam whistle, old factory siren blowing",unknown,CC-BY
+216090,train,Bad Beep (Incorrect),unknown,CC-BY
+37915,train,fog horn sample(wet).wav,unknown,CC0
+271389,train,Operation Buzzer,unknown,CC-BY
+117793,train,Radio Alarm.wav,clock_alarm,CC0
+62502,train,bbbbb.wav,unknown,CC-BY
+121904,train,Tea Pot Whistle.wav,unknown,CC-BY
+121908,train,office_fire_alarm.wav,unknown,CC-BY
+361537,train,"Jääkiekko, summeri / Ice hockey, buzzer at the end of the period, audience shouting (WC-tournament 1997, Helsinki)",unknown,CC-BY
+76878,train,dogalarmintro.wav,clock_alarm,CC-BY
+197713,train,proximity.ogg,unknown,CC0
+418898,train,Alarm Clock Buzzer.wav,clock_alarm,CC0
+111707,train,industrial_plant_alarm.wav,unknown,Sampling+
+365667,train,WALTER_Pauline_2016_2017_ExplosionAlarm.wav,unknown,CC-BY
+78948,train,digital alarm.wav,unknown,CC-BY
+371836,train,J5_alarm sound.mp3,unknown,CC0
+205951,train,Alarm_01.wav,unknown,CC-BY
+201855,train,TASPINAR_Zeyneb_2013_2014_SOUND1.,unknown,CC-BY
+185474,train,Car Alarm.flac,unknown,CC0
+390278,train,KADDOURI_Laila_2016_2017_alarm.wav,clock_alarm,CC-BY-NC
+128138,train,Alarm Clock Loop,clock_alarm,CC0
+156831,train,AllarmeSalaBorsa.wav,unknown,CC-BY-NC
+369847,train,"Smoke detector alarm, distant neighboring room perspective.wav",fire_alarm,CC0
+201917,train,GELIS_Hugo_2013_2014_son4.wav,unknown,CC0
+244927,train,Asda security alarm.wav,unknown,CC-BY
+244932,train,short buzzer.wav,unknown,CC-BY
+400583,train,Science fiction console alarm,unknown,CC-BY
+419023,train,acess denied buzz,unknown,CC0
+34005,train,EAS beep.ogg,unknown,CC-BY
+369879,train,Alarm clock beep distant perspective.wav,clock_alarm,CC0
+185560,train,tickingbuzzer.mp3,clock_alarm,CC0
+369880,train,Alarm clock beep close perspective.wav,clock_alarm,CC0
+255193,train,Alarm 03.wav,clock_alarm,CC-BY
+255194,train,Alarm 02.wav,clock_alarm,CC-BY
+255195,train,Alarm 01.wav,clock_alarm,CC-BY
+367839,train,"Summeri, pärinä / Buzzer in a boxing training hall",unknown,CC-BY
+410851,train,MICHEL_Elisa_2017_2018_Alarm.wav,unknown,CC-BY
+269541,train,Flying saucer,unknown,CC-BY
+423141,train,Alarma_loop,unknown,CC0
+169209,train,Motion Detected,unknown,CC-BY
+154894,train,Beeping,unknown,CC-BY
+382236,train,1alarm.wav,clock_alarm,CC-BY
+245028,train,setting security alarm.wav,unknown,CC-BY
+13613,train,alarm clock.aif,clock_alarm,CC0
+99630,train,foghorn.wav,unknown,CC0
+249150,train,Alarms in space 140 BPM.wav,unknown,CC-BY
+36170,train,signal b.wav,unknown,CC-BY
+365903,train,FAUVRE_Lola_2016_2017_alarmCar.wav,clock_alarm,CC-BY
+83280,train,80s alarm.aiff,clock_alarm,CC-BY
+56671,train,inside flat-interieur appartement#8.wav,unknown,CC-BY-NC
+353635,train,ATM Machine Alarm.wav,unknown,CC-BY-NC
+337257,train,Alert! alert! alert!,unknown,CC-BY
+185708,train,Alarm Clock.wav,clock_alarm,CC0
+21871,train,sarahbuzzer.mp3,unknown,CC-BY
+372087,train,fire alarm beeping in the morning,fire_alarm,CC0
+361856,train,Timex Expedition watch alarm 1,clock_alarm,CC-BY-NC
+253313,train,the buzzer 01.wav,unknown,CC-BY
+253314,train,the buzzer 04.wav,unknown,CC-BY
+253315,train,the buzzer 03.wav,unknown,CC-BY
+253316,train,the buzzer 05.wav,unknown,CC-BY
+335248,train,#4 Pitstop,unknown,CC-BY
+341395,train,Alarm Sound - fast - high pitch.wav,unknown,CC-BY-NC
+400792,train,Distant Apocalyptic Alarm,unknown,CC-BY
+345497,train,smoke_alarm.wav,fire_alarm,CC-BY
+66973,train,fire alert.mp3,unknown,CC-BY
+167337,train,pup_alert.mp3,unknown,CC0
+316843,train,Alarm-03-Short.wav,fire_alarm,CC-BY
+318910,train,FX234.wav,unknown,CC0
+67010,train,inside tube alarm and shuting door.wav,unknown,CC-BY-NC
+347586,train,radio_alarm_distress_signal.mp3,unknown,CC-BY
+150981,train,caralarm.wav,unknown,CC0
+275910,train,buzzer.aiff,unknown,CC-BY-NC
+15813,train,alarmclockbeeps.aif,clock_alarm,CC0
+323016,train,640g_low_sg.wav,unknown,CC0
+9674,train,car.horn.flac,unknown,CC-BY
+323019,train,640g_alarm.wav,unknown,CC0
+251341,train,Alarm Door Chime 2.wav,unknown,CC-BY
+249304,train,floor-sweeper.wav,unknown,CC-BY
+318945,train,FX243.wav,unknown,CC0
+171493,train,alarm,unknown,CC0
+171496,train,alarm,unknown,CC0
+67048,train,Blanche Steam  Whistle.wav,unknown,CC-BY
+89589,train,Emergency_Classic Alarm Sound.mp3,unknown,CC-BY
+171515,train,evacuate.aif,unknown,CC-BY
+400894,train,Honk Alarm Repeat loop.mp3,unknown,CC0
+5635,train,granularm.wav,unknown,CC-BY
+392721,train,Alarma.wav,unknown,CC-BY
+202258,train,Cyril_Voignier_2013_Alarm.wav,unknown,CC-BY
+81432,val,yamanote-line.wav,unknown,CC-BY-NC
+265769,train,Alarmclock ,clock_alarm,CC0
+110133,train,Card Reader Alarm.wav,unknown,CC0
+126519,train,Alarm_Peep.wav,unknown,CC0
+126559,train,nnus_forklift_error_code2.wav,unknown,CC-BY-NC
+126560,train,nnus_forklift_error_code3.wav,unknown,CC-BY-NC
+126561,train,nnus_forklift_error_code4.wav,unknown,CC-BY-NC
+388709,train,Fire Alarm 01.wav,fire_alarm,CC0
+188012,train,JapaneseCellPhoneEarthquakeWarning.mp3,unknown,CC0
+155251,train,0210 Gil_Cordero_traffic_light.wav,unknown,CC-BY
+341621,train,High short alarm,unknown,CC-BY
+204423,train,Alarm 4,unknown,CC-BY
+204424,train,Alarm 3,unknown,CC-BY
+204425,train,Alarm 2,unknown,CC-BY
+204426,train,Alarm 1,unknown,CC-BY
+382614,train,Fire alarm,fire_alarm,CC0
+251542,val,R05_0024.mp3,unknown,CC-BY-NC
+165542,train,Firealarm (Feueralarm),fire_alarm,CC0
+24232,train,fan alarm loop 2.wav,unknown,CC0
+24233,train,fan alarm loop.wav,unknown,CC0
+24236,train,speed alarm.wav,unknown,CC0
+251564,train,R05_0404.wav,unknown,CC-BY
+202423,train,Alescouezec - Son01.wav,unknown,CC0
+184000,train,reverse alarm truck clean.wav,unknown,CC-BY
+184001,train,reverse alarm truck clean 2.wav,unknown,CC-BY
+407240,train,Alarms.wav,unknown,CC0
+413391,train,Jarring synth alarm,unknown,CC0
+177874,train,Front door buzzer,unknown,CC-BY
+42707,train,alarm.wav,unknown,CC0
+34524,train,20070504.FostexFR2LE.wav,unknown,CC-BY
+34525,train,20070504.ShureFP24.EdirolR09.wav,unknown,CC-BY
+202474,train,GuiruatonOmbeline_2013_S1.wav,unknown,CC-BY-NC
+401132,train,Elec alarm.wav,clock_alarm,CC-BY
+364270,train,AlarmaSeguridad.wav,unknown,CC0
+364271,train,Alarma.wav,unknown,CC0
+55031,train,Alarm.wav,unknown,CC0
+265977,train,air horn.wav,unknown,CC-BY-NC
+198408,train,Digital alarm 01,unknown,CC0
+198409,train,Digital alarm 02,unknown,CC0
+241419,train,Number Station The Buzzer (UVB-76),unknown,CC-BY
+202512,train,fourcadealice_2014_s2.wav,unknown,CC0
+157468,train,0270 Entrance_metro_machine_Yeoksam.wav,unknown,CC-BY
+134952,train,ovenalarm.WAV,clock_alarm,CC0
+40751,train,Multiple Whistle.wav,unknown,CC-BY-NC
+124734,train,Veloce Alarm.wav,unknown,CC0
+96063,train,alarm beep electronic.wav,clock_alarm,CC0
+368450,train,"Vankilan ulko-ovi / Electrical lock, front door of a prison, buzzer, door open and close, interior",unknown,CC-BY
+188240,train,steam-train-whistle.wav,unknown,CC0
+192343,train,NastyAlarmLoop.wav,unknown,CC-BY
+368471,train,CarAlarm_mixdown.mp3,unknown,CC-BY-NC
+198496,val,thunder.flac,unknown,CC0
+407394,train,Steam Whistle.wav,unknown,CC0
+178032,train,RedAlert_Klaxon_STTOS_recreated.wav,unknown,CC-BY
+434055,train,Digital Alarm Clock Sound Effect,clock_alarm,CC0
+204684,train,Alarm.wav,clock_alarm,CC-BY-NC
+128910,train,Alarm Clock.wav,clock_alarm,CC0
+173978,train,20130103_141218_oslofjord_colorfantasy_foghorn_stern.wav,unknown,CC-BY-NC
+221085,train,4000 Hz beeps,unknown,CC0
+221086,train,2000 Hz beeps,unknown,CC0
+221087,train,1500 Hz beeps,unknown,CC0
+221088,train,1000 Hz beeps,unknown,CC0
+55214,train,dubbyfx_4 1.mp3,unknown,CC0
+69552,train,Wine_Glass_Alarm.aiff,unknown,CC0
+368563,train,Pass Alarm.mp3,unknown,CC-BY
+202676,train,Digital alarm 04,unknown,CC0
+14262,train,alarm_clock.wav,clock_alarm,CC0
+14263,train,egg_timer.wav,clock_alarm,CC0
+432063,train,Alarm clock ring,clock_alarm,CC-BY
+223176,train,Generic Alarm Clock,clock_alarm,CC0
+395213,train,Door chime,unknown,CC-BY
+403430,train,Carr_alarm.wav,unknown,CC-BY
+417768,train,Fugue for Cathedral Bell and Car Alarm.wav,unknown,CC-BY
+403449,train,alarm_clo.wav,clock_alarm,CC-BY
+395415,val,heavy raindrops.wav,unknown,CC0
+132340,val,Old alarm clock (ticking and ringing),clock_alarm,CC0
+87316,val,Bus Step Lowering FS.wav,unknown,CC-BY
+408855,val,Alarm clock.wav,clock_alarm,CC-BY-NC
+135509,train,agitated alarm.wav,unknown,CC0
+135511,train,muted alarm.wav,unknown,CC0
+245888,val,Starting Car Interior,unknown,CC-BY
+154954,train,kitchen timer.wav,clock_alarm,CC-BY
+154956,train,electric toothbrush alarm.wav,unknown,CC-BY
+347658,val,Door  Metro No Effect.wav,unknown,CC-BY-NC
+34853,val,Alarm Clock.aif,clock_alarm,Sampling+
+344224,val,Various Scifi Elevator Door Sounds,unknown,CC-BY
+350642,val,madrid metro doors closed 6000.WAV,unknown,CC-BY-NC
+392742,train,alarma2,unknown,CC0
+392743,train,alarma1,unknown,CC0
+209698,train,Analog Timer,clock_alarm,CC0
+97758,val,bus.aif,unknown,Sampling+
+9218,val,timbre.wav,unknown,CC-BY
+383595,val,bicycle-bell_02.wav,unknown,CC0
+78970,train,Bikebell2.wav,unknown,CC0
+434818,val,Bike bell,unknown,CC-BY
+78984,train,bikebellsuccessive.wav,unknown,CC0
+383629,val,bicycle-bell_16.wav,unknown,CC0
+168709,train,Bell Ring,unknown,CC0
+364805,train,Japan_Matsudo_Bicycle_Bell.wav,unknown,CC0
+364806,train,Japan_Matsudo_Bicycle_Bell_2.wav,unknown,CC0
+158500,train,bell_002.wav,unknown,CC-BY
+158501,train,bell_001.wav,unknown,CC-BY
+158502,train,bell_009.wav,unknown,CC-BY
+158503,train,bell_008.wav,unknown,CC-BY
+158504,train,bell_007.wav,unknown,CC-BY
+158505,train,bell_006.wav,unknown,CC-BY
+158507,train,bell_010 metallic.wav,unknown,CC-BY
+158509,train,nervous bell.wav,unknown,CC-BY
+323122,train,Bicycle_Bell_from_BikeKitchen_Augsburg_02.wav,clock_alarm,CC0
+323123,train,Bicycle_Bell_from_BikeKitchen_Augsburg_03.wav,clock_alarm,CC0
+323125,train,Bicycle_Bell_from_BikeKitchen_Augsburg_05.wav,clock_alarm,CC0
+323126,train,Bicycle_Bell_from_BikeKitchen_Augsburg_06.wav,clock_alarm,CC0
+323127,train,Bicycle_Bell_from_BikeKitchen_Augsburg_07.wav,clock_alarm,CC0
+323128,train,Bicycle_Bell_from_BikeKitchen_Augsburg_08.wav,clock_alarm,CC0
+323129,train,Bicycle_Bell_from_BikeKitchen_Augsburg_09.wav,clock_alarm,CC0
+323130,train,Bicycle_Bell_from_BikeKitchen_Augsburg_10.wav,clock_alarm,CC0
+323131,train,Bicycle_Bell_from_BikeKitchen_Augsburg_01.wav,clock_alarm,CC0
+323132,train,Bicycle_Bell_from_BikeKitchen_Augsburg_11.wav,clock_alarm,CC0
+158517,train,canotto_001.wav,unknown,CC-BY
+158519,train,megaphone bell_002.wav,unknown,CC-BY
+383593,train,bicycle-bell_04.wav,unknown,CC0
+383594,train,bicycle-bell_03.wav,unknown,CC0
+383596,train,bicycle-bell_01.wav,unknown,CC0
+383597,train,bicycle-bell_08.wav,unknown,CC0
+383598,train,bicycle-bell_07.wav,unknown,CC0
+383599,train,bicycle-bell_06.wav,unknown,CC0
+383600,train,bicycle-bell_05.wav,unknown,CC0
+383601,train,bicycle-bell_10.wav,unknown,CC0
+383602,train,bicycle-bell_09.wav,unknown,CC0
+193395,train,BikeBellWhileRiding.flac,unknown,CC-BY
+328823,train,bicycle_bell_04.wav,unknown,CC-BY
+78968,train,BikeBell3.wav,unknown,CC0
+328825,train,bicycle_bell_02.wav,unknown,CC-BY
+328826,train,bicycle_bell_01.wav,unknown,CC-BY
+328824,train,bicycle_bell_03.wav,unknown,CC-BY
+78969,train,Bikebell1.wav,unknown,CC0
+328827,train,bicycle_bell_05.wav,unknown,CC-BY
+267900,val,bike_bell.wav,unknown,CC0
+267901,val,bike_bell 2.wav,unknown,CC0
+383623,train,bicycle-bell_14.wav,unknown,CC0
+383624,train,bicycle-bell_13.wav,unknown,CC0
+78985,train,bikeelblsuccessive2.wav,unknown,CC0
+383626,train,bicycle-bell_11.wav,unknown,CC0
+383627,train,bicycle-bell_18.wav,unknown,CC0
+383628,train,bicycle-bell_17.wav,unknown,CC0
+383630,train,bicycle-bell_15.wav,unknown,CC0
+383631,train,bicycle-bell_19.wav,unknown,CC0
+383625,train,bicycle-bell_12.wav,unknown,CC0
+265644,val,"Polkupyörä, tulo, jarrutus / An old bicycle approaching with the bell ringing, braking, stop, stand",unknown,CC-BY
+326353,train,bike bell.wav,unknown,CC-BY-NC
+156121,train,bike-bell_4-precussive.wav,unknown,CC0
+156122,train,bike-bell_3-percussive.wav,unknown,CC0
+156123,train,bike-bell_2.wav,unknown,CC0
+156124,train,bike-bell_1.wav,unknown,CC0
+156125,train,bike-bell_6.wav,unknown,CC0
+156126,train,bike-bell_5.wav,unknown,CC0
+318193,train,05969 common bicycle bell.wav,unknown,CC-BY-NC
+262648,val,PALANDJIAN_camille_2014_2015_bell.aiff,unknown,CC0
+404098,val,timbre fuerte y desesperante.wav,unknown,CC0
+404099,val,timbre debil.wav,unknown,CC0
+404100,val,timbre de bicicleta.wav,unknown,CC0
+173000,val,Bicycle bell 2.wav,unknown,CC-BY
+173001,val,Bicycle bell 1.wav,unknown,CC-BY
+360842,val,Bicycle Bell.wav,unknown,CC-BY
+9922,eval,steam_locomotive_close.aif,unknown,CC0
+9923,eval,steam_locomotive_distant.aif,unknown,CC0
+218843,eval,teakettle.mp3,unknown,CC0
+170847,eval,steam train horn 03,unknown,CC-BY
+170464,eval,steam train horn 01,unknown,CC-BY
+180174,eval,leaving subway,unknown,CC0
+234247,eval,Alarm,clock_alarm,CC-BY
+386734,eval,Alarm_Off.wav,unknown,CC0
+386733,eval,Alarm_On.wav,unknown,CC0
+200809,eval,F1 Crowd Air Horns.wav,unknown,CC-BY
+94194,eval,woop woop pull up natural.wav,unknown,CC-BY-NC
+78958,eval,Bike Bell.wav,unknown,Sampling+
+101851,eval,VOX_proxima_estacion_adt.WAV,unknown,Sampling+
+251496,eval,Parnas (terminal station) .WAV,unknown,CC-BY-NC
+52053,eval,sonyalarmclock.wav,clock_alarm,CC0
+411451,eval,truck.wav,unknown,CC0
+115074,eval,crshna failed.MP3,unknown,CC-BY-NC
+153170,eval,Elevator Doors opening.wav,unknown,CC0
+219355,eval,Bicycle Bell,unknown,CC0
+411014,eval,keyboard typing.mp3,unknown,CC0
+136522,eval,Stand clear of the closing doors please.mp3,unknown,CC-BY-NC
+96503,eval,Liverpool station London-customer_service.wav,unknown,CC-BY
+60163,eval,kids_soccer_practice_cheering.mp3,unknown,CC-BY
+68272,eval,subway-FR.mp3,unknown,CC-BY
+238209,eval,Yerlin sonido Edgar .wav,unknown,CC-BY
+198612,eval,vintage moped horn.wav,unknown,CC-BY
+115088,eval,plaza atahualpa.mp3,unknown,CC-BY-NC
+79356,eval,woop woop pool up.mp3,unknown,CC-BY-NC
+151150,eval,Subtrain arrives at a station in Berlin,unknown,CC-BY
+424295,eval,Fenway Ambience 1.m4a,unknown,CC0
+408417,eval,Soccer Game Start Whistle.wav,unknown,CC-BY-NC
+128013,eval,Subway to Osaka Buisness park St. .wav,unknown,CC0
+101746,eval,BikeBell2.WAV,unknown,CC-BY-NC
+205887,eval,Weather Advisory,unknown,CC-BY
+104420,eval,vienna.bus.2a.flac,unknown,CC-BY
+320234,eval,London Underground - East Putney,unknown,CC0
+385946,eval,Multiple Interior Explosions Grenade Toss Debris.mp3,fire_alarm,CC-BY
+99565,eval,elevator door open_close 2.wav,unknown,CC-BY
+339988,eval,Elevator Opening and Closing,unknown,CC-BY
+32653,eval,sanitation.wav,unknown,CC0
+232784,eval,lift.wav,unknown,CC0
+257430,eval,Front door.wav,unknown,CC0
+110106,eval,pneumatic train door close.aif,unknown,CC-BY
+207135,eval,Metro_Door-96k.wav,unknown,CC0
+330956,eval,Bicycle_Bell.wav,unknown,CC0
+315904,eval,Passanger train comming from the right and the sounds beep.wav,unknown,CC-BY-NC
+120832,eval,Museumship Friesland Horn.wav,unknown,CC0
+180737,eval,alarm_ringing.wav,unknown,CC0
+263680,eval,Football stadium fans are not happy with the referee,unknown,CC-BY
+137734,eval,ZOOM0077.aiff,unknown,CC0
+403981,eval,Bus horn long.wav,unknown,CC-BY
+403980,eval,Bus horn short.wav,unknown,CC-BY
+260627,eval,boom-fireworks-car-alarm.mp3,unknown,CC-BY
+86040,eval,Airplane.aif,unknown,Sampling+
+351257,eval,Computer Beeps and Signals,unknown,CC0
+233502,eval,Tanger_elevator_button_closedoor.wav,unknown,CC0
+162851,eval,Alarm.wav,clock_alarm,CC-BY-NC
+76325,eval,Seat Belt Sound Interior Passanger Plane (Modern).wav,unknown,Sampling+
+277032,eval,UI Completed Status Alert Notification SFX002.wav,unknown,CC-BY
+277033,eval,UI Completed Status Alert Notification SFX001.wav,unknown,CC-BY
+346108,eval,Boat Horn,unknown,CC0
+209969,eval,Opening and closing the train door.flac,unknown,CC0
+316977,eval,Fog Horn 1.wav,unknown,CC0
+376374,eval,13GVomackovaK_zelezničníprejezd.wav,unknown,CC0
+328758,eval,laser cutter.wav,unknown,CC0
+209977,eval,T-Bana jingle,unknown,CC0
+17468,eval,buzzer of car wash.wav,unknown,CC0
+405573,eval,Brighton Bus - Warning Chirp,unknown,CC0
+155717,eval,apartmentalert.aiff,unknown,CC0
+64073,eval,bell_school_ringing.wav,unknown,CC-BY
+398415,eval,Ferry Horn,unknown,CC0
+210513,eval,Fire Alarm.wav,fire_alarm,CC0
+340061,eval,Moving Bookshelf Activated and Moving,unknown,CC-BY
+376926,eval,Ticking_Explosion_Debris_Metal Groan.wav,unknown,CC-BY
+30303,eval,thunder1Long.mp3,unknown,CC-BY-NC
+186474,eval,elevator_open.wav,unknown,CC-BY
+219246,eval,Alarm of an egg boiler,clock_alarm,CC0
+209523,eval,20131202_Theft alarm at ComputerLab_ZoomH2nXY.wav,unknown,CC0
+181363,eval,Alarm clock ,clock_alarm,CC-BY
+352374,eval,"Cruise Ship Horn, 3x",unknown,CC0
+403575,eval,Clock_Ticking_Alarm.wav,clock_alarm,CC0
+117883,eval,Alarm Clock.WAV,clock_alarm,Sampling+
+182401,eval,Fire Alarm,fire_alarm,CC0
+209536,eval,alarm clock.wav,clock_alarm,CC0
+408709,eval,"Elevator, open and close.wav",unknown,CC-BY-NC
+372871,eval,Train Barrier Sound Alarm.wav,unknown,CC0
+234634,eval,idling train sparks.wav,unknown,CC0
+409230,eval,puerta del bus que se abre.wav,unknown,CC0
+408722,eval,Warning beep.wav,unknown,CC-BY-NC
+317075,eval,Alarm loop 1.wav,unknown,CC0
+191125,eval,metro.wav,unknown,CC-BY
+171674,eval,horn_edit,unknown,CC-BY
+105117,eval,Foghorny.wav,unknown,CC-BY-NC
+137886,eval,16.12.2011.004.wav,unknown,CC-BY
+109214,eval,aktarma.wav,unknown,CC0
+109216,eval,indirimli.wav,unknown,CC0
+109217,eval,tam.wav,unknown,CC0
+419491,eval,Subway Station Chime,unknown,CC0
+34979,eval,keys car door.wav,unknown,CC0
+115869,eval,DoorsClosing.wav,unknown,CC0
+264863,eval,Alarm Clock,clock_alarm,CC-BY
+323238,eval,Bell better mic  off axis2.wav,fire_alarm,CC0
+196259,eval,shinagawa station.mp3,unknown,CC-BY-NC
+201899,eval,Starship Rail Gun,unknown,CC0
+47276,eval,"Metro - doors closing, Bucharest, Romana Square.wav",unknown,CC-BY
+399536,eval,Polish train station annoucement - Ostrów Wielkopolski.wav,unknown,CC-BY-NC
+245940,eval,Alarm.wav,unknown,CC0
+398004,eval,At night cricket sound 2.wav,unknown,CC0
+58550,eval,traffic in vilnius III.mp3,unknown,CC-BY
+245943,eval,Changing Alarm.wav,unknown,CC0
+234681,eval,nash point foghorn,unknown,CC-BY
+210612,eval,Alarm Clock,clock_alarm,CC0
+198841,eval,Analog Alarm Clock,clock_alarm,CC-BY
+81085,eval,quito Mariscal sucre.WAV,unknown,CC-BY-NC
+81086,eval,quito mariscal sucre old.WAV,unknown,CC-BY-NC
+254146,eval,Car key inside the ingition.wav,unknown,CC-BY-NC
+125126,eval,tuerenschliessen.wav,unknown,CC-BY
+234697,eval,TF_Alarm-4-(I-hate-Mondays-more-and-more).flac,unknown,CC-BY
+349391,eval,Metro gate entrance alert.MP3,unknown,CC0
+178898,eval,Stand Clear Of Doors Train Announcement.wav,unknown,CC-BY
+88787,eval,Airplane Ding 1.aiff,unknown,CC0
+345815,eval,Alarm No.3,unknown,CC0
+388824,eval,Scifi Alarm x3.wav,unknown,CC-BY
+78562,eval,alarm_clock_ringing_01.wav,clock_alarm,CC-BY
+119523,eval,House_alarm clock_loud.aif,clock_alarm,CC0
+120557,eval,elevator door open.aif,unknown,CC-BY
+14577,eval,muni stairs going down.wav,unknown,CC-BY
+360692,eval,UnlockingCar-Sauer.wav,unknown,CC-BY
+274682,eval,sw_school_pa_alert.wav,unknown,CC-BY
+329978,eval,Very loud thunder clap.flac,unknown,CC-BY
+245500,eval,Metro L4 - Danny (idRfr003),unknown,CC-BY-NC
+241921,eval,metro_next_station_novogireevo.WAV,unknown,CC-BY
+236291,eval,Tempe Light Rail.wav,unknown,CC0
+81163,eval,san salvador comalapa.wav,unknown,CC-BY-NC
+391436,eval,surfliner.wav,unknown,CC-BY
+117518,eval,tram_osaka.aif,unknown,CC0
+81166,eval,tokyo narita.wav,unknown,CC-BY-NC
+419086,eval,Loud Buzzer.mp3,unknown,CC0
+26385,eval,rr_cross5.wav,unknown,CC-BY
+232210,eval,"Bing-bong ,  bong-bing  ( like peripheral plugged-unplugged).flac",unknown,CC-BY-NC
+167194,eval,Zippers: Jeans,unknown,CC-BY
+81179,eval,Trash Truck Reverse Beep.wav,unknown,CC-BY
+49310,eval,JetOrBoiler.wav,unknown,CC-BY
+54047,eval,buzzer.wav,unknown,CC0
+424739,eval,Airplane flying,unknown,CC0
+321832,eval,classic_alarm_clock_bell.wav,clock_alarm,CC-BY-NC
+141308,eval,alarma 5.aiff,unknown,CC0
+202029,eval,Notification Chime,unknown,CC-BY
+117041,eval,keys_in_ignition_warning.wav,unknown,CC-BY
+423217,eval,Quiz Show Buzzer 4 (Analog-ish),unknown,CC-BY
+82227,eval,doorsclosing-cleaned.wav,unknown,Sampling+
+390964,eval,Alarm02.wav,unknown,CC0
+82228,eval,doorsclosing-noisy.wav,unknown,Sampling+
+22847,eval,metro PA PRAGUES.wav,unknown,CC0
+367437,eval,bocin tren.wav,unknown,CC0
+380753,eval,metrouvnitr.wav,unknown,CC0
+337754,eval,train door closing signal.wav,unknown,CC0
+333659,eval,Berlin Metro Information SOS station.wav,unknown,CC0
+181597,eval,WHO THE CRUD KEEPS CALLING THE HOUSE!.wav,unknown,CC0
+328541,eval,Deep Horn,unknown,CC0
+104803,eval,switching the car alarm on and off.aif,unknown,CC-BY
+366440,eval,Comical Emergency Siren,unknown,CC0
+395629,eval,swifts.wav,unknown,CC0
+72558,eval,jackstrebor__Alarm_Clock_now_loopable.wav,clock_alarm,CC-BY-NC
+127857,eval,JM_AMB_INT_Alarm 01 - Office.wav,unknown,CC0
+168825,eval,Double Beep Twice.wav,unknown,CC-BY-NC
+88445,eval,Alarme.wav,unknown,CC0
+430983,eval,"metro, Warszawa, 2017, Centrum station ambience, ticket inspectors check people's travelcards with beeping, Poland.wav",unknown,CC0
+117126,eval,Before-after remix of 117041__joedeshon__keys_in_ignition_warning.flac,unknown,CC-BY-NC
+68999,eval,airhorn-short.wav,unknown,CC0
+157580,eval,parqueescatebord2-017.wav,unknown,CC0
+19853,eval,chimes.wav,unknown,Sampling+
+189327,eval,missile lock on sound,unknown,CC0
+189332,eval,Alarm.wav,clock_alarm,CC0
+411030,eval,bell.mp3,unknown,CC0
+91557,eval,rocky_mtns_train_crossing.wav,unknown,CC0
+434085,eval,Subway MTA Door Close Chime,unknown,CC0
+120229,eval,MetroJussieu_AmbianceVagon.mp3,unknown,CC0
+362918,eval,30s_colectivo314_002.wav,unknown,CC-BY-NC
+109483,eval,alarm deactivate door open.wav,unknown,CC-BY
+137134,eval,15 Beeps - High Pitched Alarm,clock_alarm,CC0
+22457,eval,fire_alarm_testing.flac,unknown,CC-BY
+210363,eval,20131113_Alarm_ZoomH2nXY.wav,unknown,CC0
+156100,eval,Car Alarm.wav,unknown,CC0
+19911,eval,beep.wav,unknown,CC-BY
+57806,eval,aircraftalarm.wav,unknown,CC0
+57809,eval,gpws.wav,unknown,CC0
+259537,eval,Alarm.wav,clock_alarm,CC0
+58325,eval,subway doors closing.mp3,unknown,CC-BY
+123349,eval,Digital Alarm.wav,unknown,CC0
+413657,eval,FM Alarm,unknown,CC0
+118234,eval,remix of 117883__ArcLegend05__Alarm_Clock.flac,clock_alarm,CC-BY-NC
+238561,eval,"Arming intruder alarm, with zome alert",unknown,CC-BY
+238562,eval,arming burglar alarm 2.wav,unknown,CC-BY
+371177,eval,ALERT,unknown,CC0
+257001,eval,Metro Flores - Eddy (idRfr008),unknown,CC-BY-NC
+108011,eval,klaxon4-wet.wav,unknown,CC-BY-NC
+249835,eval,R142/R142A Door Chime,unknown,CC0
+257002,eval,Metro Flores - Eddy (idRfr007),unknown,CC-BY-NC
+101354,eval,remix of 54047__guitarguy1985__buzzer_Variants.wav,unknown,CC-BY-NC
+175081,eval,JSB_Electrical hum SWITCH OFF buzz subway.aif,unknown,CC-BY-NC
+101355,eval,remix of 54047__guitarguy1985__buzzer_Variants#3.wav,unknown,CC-BY-NC
+345068,eval,BUZZER SAMPLER.WAV,unknown,CC0
+144883,eval,Cooking.wav,unknown,CC0
+394221,eval,Ship hooter twice.wav,unknown,CC0
+380398,eval,rally.wav,unknown,CC0
+326645,eval,Alarm Clock,ambiguous,CC-BY-NC
+155639,eval,Demonstration 2,unknown,CC0
+141309,eval,alarma 5 curta.aiff,unknown,CC0
+207871,eval,Despertador.wav,clock_alarm,CC-BY
+189755,eval,ring bikeA,unknown,CC-BY
+367744,eval,Bike Bell.wav,unknown,CC0
+275353,eval,cadenaFrankito.mp3,unknown,CC-BY
+232963,eval,BikeRinging.wav,unknown,CC0
+378354,eval,Ringing bicycle ring,unknown,CC0
+189764,eval,bell bike simple,unknown,CC-BY
+189765,eval,bell bike,unknown,CC-BY
+189754,eval,Ring bike B,unknown,CC-BY
+189766,eval,bell bike RE o SI,unknown,CC-BY
+152953,eval,Bicycle bell,unknown,CC-BY
+206080,eval,20131112_Bicycle_Bell_1,unknown,CC0
+152595,eval,Bike Bell(Edited).WAV,unknown,CC-BY
+89946,eval,Veloklingel001.mp3,unknown,CC-BY
+405627,eval,Bike bell 2.wav,unknown,CC0
+378911,eval,bell.wav,unknown,CC0
+138037,eval,bel.wav,unknown,CC0
+88528,eval,dzwonek.ogg,unknown,CC0
+378912,eval,bell.wav,unknown,CC0
+423626,eval,Bike bell.wav,unknown,CC0
+210270,eval,20131210_Small bike bell_ZoomH2nXY.wav,unknown,CC0
+124501,eval,st_bell_bike.aiff,unknown,CC-BY
+120010,eval,Bike Bell.wav,unknown,CC-BY
+32320,eval,bikebell.wav,unknown,CC0
+417076,eval,Field recording bicycle bell recording with zoom h2n,unknown,CC0
+81875,eval,Bike Bell.wav,unknown,CC0
+378908,eval,bike ride  with bell.wav,unknown,CC0
+431320,eval,Bicycle Bell Ringing,unknown,CC0
+210262,eval,20131210_Large bike bell_ZoomH2nXY.wav,unknown,CC0
+206081,eval,20131112_Bicycle_Bell_2,unknown,CC0
+188032,eval,Rotating Bicycle Bell,unknown,CC0
+185056,eval,Ring Bicycle.wav,unknown,CC0
+191901,eval,bell1.wav,unknown,CC-BY
+405572,eval,Bicycle ring bell,unknown,CC0
+415298,eval,Bike Bell.mp3,unknown,CC0
+156064,eval,bicycle bell.wav,unknown,CC0
+120493,eval,Bell10.aif,unknown,CC-BY-NC
+153054,eval,Bicycle-bell.wav,unknown,CC-BY
+206082,eval,20131112_Bicycle_Bell_3,unknown,CC0
+186096,eval,bicycle bell,unknown,CC-BY
+78957,eval,Bike Bell 2.wav,unknown,Sampling+
+372893,eval,Bicycle call.,unknown,CC-BY-NC
+134688,eval,Bike Bell.WAV,unknown,CC0
+210269,eval,20131210_Simple bike bell_ZoomH2nXY.wav,unknown,CC0
+29623,eval,bike bell 2 hits.wav,unknown,CC-BY-NC
+32321,eval,bikebell2.wav,unknown,CC0
+124502,eval,st_bell_bike1.aiff,unknown,CC-BY
+120501,eval,Bell6.aif,unknown,CC-BY-NC
+233062,eval,Ring.wav,unknown,CC0
+90649,eval,021023 bicycle.wav,unknown,CC-BY

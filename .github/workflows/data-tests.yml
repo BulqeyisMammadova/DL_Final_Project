@@ -1,0 +1,22 @@
+# W1 data testləri: hər push və pull request-də işə düşür.
+# Səs faylı lazım deyil: yalnız manifestlər, class_map və süni səs yoxlanılır.
+name: data-tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+      - name: Data tests
+        run: python -m pytest tests/ -v
