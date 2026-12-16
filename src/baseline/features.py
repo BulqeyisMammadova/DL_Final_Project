@@ -3,7 +3,9 @@
 #         80 rəqəmlik "barmaq izi" yaratmaq (baseline üçün).
 #
 # İşə salma: python src/baseline/features.py
-# Nəticə:    data/processed/mfcc_features.npz
+# Nəticə:    data/processed/mfcc_features.npz   (YALNIZ train + val)
+# Test səsləri burada AÇILMIR. Final testdə B0 test xüsusiyyətlərini özü çıxarır:
+#   python src/eval/predict_b0.py --manifest manifest/data_manifest.csv ...  (bax: --split)
 
 import os
 import numpy as np
@@ -39,6 +41,8 @@ def mfcc_80(path):
 
 def main():
     m = pd.read_csv(MANIFEST, dtype={"source_id": str})
+    # Test səsləri final qiymətləndirməyə qədər açılmır (W3 audit tövsiyəsi, 15 dek)
+    m = m[m["split"].isin(["train", "val"])]
     ready = m[m["path"].apply(os.path.exists)]
     print(f"Hazır səs: {len(ready)} / {len(m)} (qalanı hələ çevrilməyib)")
 

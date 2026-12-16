@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="runs/baseline/B0_mfcc_logreg/model.joblib")
+    ap.add_argument("--split", default=None,
+                    help="yalnız bu split (məs. test — YALNIZ final qiymətləndirmədə)")
     args = ap.parse_args()
 
     with open("configs/class_map.json") as f:
@@ -32,6 +34,8 @@ def main():
 
     model = joblib.load(args.model)
     m = pd.read_csv(args.manifest)
+    if args.split:
+        m = m[m["split"] == args.split].reset_index(drop=True)
     X = [mfcc_80(p) for p in tqdm(m["path"], desc="MFCC")]
     proba = model.predict_proba(X)
 
