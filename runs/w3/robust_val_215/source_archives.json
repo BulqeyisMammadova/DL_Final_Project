@@ -1,0 +1,72 @@
+{
+  "W3_Noise_Results.zip": "46be9eafbdb3475305cb1d9f9360db0f5a0634e00522cd2207a8324bf6194461",
+  "W3_Noise_Val.zip": "5a9ddbebc85f6bbd710bbb03c8cb8a9fcde6830cf62b46e096fc9ccc11980c06",
+  "W3_D0_D1_val.zip": "08603c0fac21c24c8396f34d08c7ce4edc859256c055f5825c3a67a2035a5d2e",
+  "D1_val.zip": "bc84fab6bdd1049978f4eaf347c6d93f11fdab7e7cf0e13395af1d54bb08c773",
+  "files_from_job_215": {
+    "C0_seed42/predictions_robust_val.csv": "8c93c2179e0bc3629da5d915ed0199db2cf1acd649a8d6fc6d2333049571a9d3",
+    "D0_ensemble/predictions_robust_val.csv": "027a31b97769e50e5307e27cb52b8faa214e98ba32edbff4d5e756fe0bc6824d",
+    "D0_seed17/predictions_robust_val.csv": "35e10d158dd233e18930cd715d3d4737296897b62324ca4a886ca80398d8037a",
+    "D0_seed2026/predictions_robust_val.csv": "3b66b38d5c74b590f0efe0416b9539740167059a2bf09a19d2c3b0a0b07c1cde",
+    "D0_seed42/predictions_robust_val.csv": "300eb8b9f5cd1bdc00e3e6eee7f3c2479155e445070965bed3edc89ea48972d5",
+    "D1_ensemble/predictions_robust_val.csv": "b06e5a0c3d464601ad48ea59d1a41826949ea15c2eab63b642ccbaeffddeb16f",
+    "D1_seed17/predictions_robust_val.csv": "fc8ad5f378a8a7236fd92a91bcd4a979d28f788fe9a5190148fd34c107980d09",
+    "D1_seed2026/predictions_robust_val.csv": "29c57c7e3d9a747f9006bcd5ab51b237896b97ac7d8e30305a2e94fe25367895",
+    "D1_seed42/predictions_robust_val.csv": "420dfd704f5df23b92b302ed94e06f23e8f4007e7ef37436987208651c80c9c7",
+    "blend/predictions_robust_val.csv": "bd217e15a195e6d6f372fdf9aae1b4b7e865de92ea5defdc73211f2d155f2e82",
+    "free/predictions_robust_val.csv": "69ec75913ff866fe1a58d5cbb80e7644a8ce1b364931349a2f3104a2f17087b9",
+    "input_sha256.csv": "f4fcc356e7050574ae5503245ce3a9e4e82fd55deb3aaa0e7a146dc66f50cc4a",
+    "knock/predictions_robust_val.csv": "1d08b58ecbb170985ef88b0504baf9eff00f64850d01bef01f51cbccc714a088",
+    "noise_by_environment.json": "e53a490683c363b36cac5c8fbcc3d379f5e978eb6eee5cf153a538db56875e93",
+    "paired_seed42.csv": "12e01fdc57ae4056955e080cc6795e28674d021f650f03cce8170315dd31518f",
+    "protocol.json": "ad6fce0bfb7e7813ce8b64fa2ae9b53cb442181dcee7ecf6c9fd52d5cbd1928a",
+    "robust_val.csv": "eb33e8cbc416fbca77aa47def73d887ee8fde3716bdc2679f918b578dc8d036e",
+    "summary.csv": "d3d97973632c23c2ebc105054016b26bafffa30304eb5a8d783471da2bd8c204"
+  },
+  "file_line_endings": {
+    "C0_seed42/predictions_robust_val.csv": "CRLF",
+    "D0_ensemble/predictions_robust_val.csv": "CRLF",
+    "D0_seed17/predictions_robust_val.csv": "CRLF",
+    "D0_seed2026/predictions_robust_val.csv": "CRLF",
+    "D0_seed42/predictions_robust_val.csv": "CRLF",
+    "D1_ensemble/predictions_robust_val.csv": "CRLF",
+    "D1_seed17/predictions_robust_val.csv": "CRLF",
+    "D1_seed2026/predictions_robust_val.csv": "CRLF",
+    "D1_seed42/predictions_robust_val.csv": "CRLF",
+    "blend/predictions_robust_val.csv": "CRLF",
+    "free/predictions_robust_val.csv": "CRLF",
+    "input_sha256.csv": "CRLF",
+    "knock/predictions_robust_val.csv": "CRLF",
+    "noise_by_environment.json": "LF",
+    "paired_seed42.csv": "CRLF",
+    "protocol.json": "LF",
+    "robust_val.csv": "LF",
+    "summary.csv": "CRLF"
+  },
+  "zip_dates": {
+    "__main__.py": [
+      2026,
+      12,
+      16,
+      20,
+      26,
+      58
+    ],
+    "C0_42.csv": [
+      2026,
+      12,
+      16,
+      19,
+      14,
+      48
+    ],
+    "score_robust.py": [
+      2026,
+      12,
+      16,
+      19,
+      14,
+      46
+    ]
+  }
+}

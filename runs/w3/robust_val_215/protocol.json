@@ -1,0 +1,91 @@
+{
+  "split": "val",
+  "n": 2782,
+  "seed_for_mixing": 42,
+  "conditions": [
+    "clean",
+    "snr20",
+    "snr10",
+    "snr0",
+    "noise_only"
+  ],
+  "C0_source": "b433c36453d1a1d97270b35c0f5b4129efbf743f",
+  "C0_seed": 42,
+  "C0_csv_sha256": "6f8a360c3ab8f152172342aae4c9d8d5f0b2ce19dd75844fb3cda1c6e64622c5",
+  "score_sha256": "e5eafcd009cc7b5bf242f8c1ed90615973e64c7a782eaa3dc71cdb9e5aff7ad0",
+  "W3_revision": "296c87767b54330e6ec95b763c53fb3f7b2b985b",
+  "source_sha256": {
+    "manifest/data_manifest.csv": "2946fe838c451d7d879ae15fe3e267e7d9219b63f512223bb371102df25d8f07",
+    "manifest/noise_manifest.csv": "d55a09c7bdf4dcc842516d997f49c4632bf5263c08a0fdea2b3ba9c26585219f",
+    "manifest/robust_val.csv": "eb33e8cbc416fbca77aa47def73d887ee8fde3716bdc2679f918b578dc8d036e",
+    "configs/class_map.json": "fb0cf799b6ca199746f40551e744dc46a2621f3419c849e3ec4f75e20ec2decd",
+    "src/eval/make_robust_set.py": "78326541fc4db3b9882441b1de37334455f4a1fdf639603b78dfeed6d188506a",
+    "src/models/audio_batch.py": "114962a3aaf1363d78b42b6e4a049ed3978bd043d9ddcef7e9560b0da7ee0397",
+    "src/models/homesound_dataset.py": "d792afb63b165b8099b7c21d6a2ba5659066afdba1d16e96f791f25bf95cf15f",
+    "src/models/train_d0.py": "709c90ba3c899048152db28d27eede8ecd7596e45ea3b05c1989e7919b4a255a",
+    "src/models/yamnet_encoder.py": "c6886f06aa7b66bd3076d41fc16d09ae004f06c0a63aff5d85753bc6ea5f1e81",
+    "src/models/yamnet_frontend.py": "f000d16191be1c3945808918f72e93bd0d1e8004333e673a399aa61fe96522ae",
+    "src/models/mean_mlp.py": "2790f73e245dd9c3a0d78a6a008afa8ff5406ef4513bcc7cec0257dd0452f46f"
+  },
+  "job": "215",
+  "training_jobs": {
+    "D0": 171,
+    "D1": 214
+  },
+  "checkpoint_sha256": {
+    "D0_seed17": "8c43266d2d6e8480c7982a338c067de0f14ef850ecf5ec8b7939b07ef25e19f2",
+    "D1_seed17": "ec3a0632c0d0be0ca4074e161500921e3e92eff23e11ca10471b3a52f7a80793",
+    "D0_seed42": "d1bca5c0452eeb01276c1c02d0df8b1f92cf915ca31f4814947d0d659232d753",
+    "D1_seed42": "ac6fe534963bfac824d4de685cd36ff360fdeb5063a2847078721e7926cb6937",
+    "D0_seed2026": "e05c4885de99dc7c4217111165364441ec26b1d82ccdb59bc729bfa791440144",
+    "D1_seed2026": "2c8af9f8d8fc335aab43c29d0237fb25c6d2aaf9cf4468390b4227fcd62b8b50"
+  },
+  "val_sha256": "9c4b3eea4d58573e43b401383ea1d8f9cf135ebcb10adb8ac9e9dfd3fc7120ed",
+  "yamnet_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "robust_manifest_sha256": "eb33e8cbc416fbca77aa47def73d887ee8fde3716bdc2679f918b578dc8d036e",
+  "package_sha256": "5a9ddbebc85f6bbd710bbb03c8cb8a9fcde6830cf62b46e096fc9ccc11980c06",
+  "numpy": "2.5.5",
+  "torch": "2.11.0+cu128",
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "ensemble": "mean of 3 softmax vectors per family",
+  "blend": {
+    "D0": 0.1,
+    "D1": 0.9
+  },
+  "rules": {
+    "knock": [
+      0,
+      0.7,
+      0,
+      0,
+      0
+    ],
+    "free": [
+      0,
+      0.7,
+      0,
+      0.8,
+      0.75
+    ]
+  },
+  "classes": [
+    "other",
+    "door_knock",
+    "doorbell",
+    "alarm",
+    "baby_cry"
+  ],
+  "fitted_on": "clean val only",
+  "decision": "if max(blend) < rule[argmax(blend)], emit other, else argmax(blend)",
+  "clean": "Original validation scores after checkpoint reproduction to 0.001, identical argmax.",
+  "false_alerts": "Other clips classified as any target. Clip counts, not device alert measurements.",
+  "paired_seeds": [
+    42
+  ],
+  "retraining": false,
+  "test_evaluated": false
+}
