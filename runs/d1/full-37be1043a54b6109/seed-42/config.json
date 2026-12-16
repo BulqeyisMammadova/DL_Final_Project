@@ -1,0 +1,36 @@
+{
+  "lr": 0.001,
+  "batch_size": 32,
+  "epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "loss": "train-weighted CE",
+  "model": "MeanMaxMLP",
+  "dropout": 0.3,
+  "dims": [
+    2048,
+    256,
+    5
+  ],
+  "seed": 42,
+  "counts": {
+    "train": 3842,
+    "val": 687
+  },
+  "cache": "full-37be1043a54b6109",
+  "version": "5class-v1",
+  "class_names": [
+    "other",
+    "door_knock",
+    "doorbell",
+    "alarm",
+    "baby_cry"
+  ],
+  "cache_sha256": {
+    "train": "eec53bfbbae968f54d49ca04f56155d6fc8a2b5745958556e24d1cc0db3ecb0f",
+    "val": "9c4b3eea4d58573e43b401383ea1d8f9cf135ebcb10adb8ac9e9dfd3fc7120ed"
+  },
+  "script_sha256": "a274d48c37abedee25b21c8a9e26396fa0fee52b50f1b868386c44ade0f9762a",
+  "torch": "2.11.0+cu128",
+  "device": "cuda"
+}
