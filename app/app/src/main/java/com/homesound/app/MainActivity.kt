@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
@@ -22,6 +23,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -31,7 +33,34 @@ data class HomeSoundEvent(
     val label: String,
     val labelId: Int,
     val score: Double
-)
+) {
+    companion object {
+        const val CLASS_MAP_VERSION = "5class-v1"
+
+        /**
+         * MQTT JSON-dan hadisə yaradır. Format səhvdirsə və ya class_map_version
+         * uyğun gəlmirsə null qaytarır (köhnə etiketli hadisə səssiz işləməsin).
+         */
+        fun fromJson(json: String): HomeSoundEvent? = try {
+            val o = JSONObject(json)
+            val version = o.optString("class_map_version", CLASS_MAP_VERSION)
+            if (version != CLASS_MAP_VERSION) {
+                Log.w("HomeSound", "class_map_version uyğun deyil: $version")
+                null
+            } else {
+                HomeSoundEvent(
+                    eventId = o.getString("event_id"),
+                    label = o.getString("label"),
+                    labelId = o.getInt("label_id"),
+                    score = o.optDouble("score", 0.0)
+                )
+            }
+        } catch (e: Exception) {
+            Log.w("HomeSound", "Yanlış hadisə formatı: $json", e)
+            null
+        }
+    }
+}
 
 class MainActivity : AppCompatActivity() {
 
@@ -110,7 +139,18 @@ class MainActivity : AppCompatActivity() {
         if (lastEvent == null) updateIdleStatus()
     }
 
-    // MQTT hissəsi bu funksiyanı çağırır
+    /**
+     * MQTT sinfi (W4) hadisəni buraya verir. İstənilən thread-dən çağırıla bilər.
+     * Bildiriş, tarixçə və təkrar event_id qoruması handleEvent-də işləyir.
+     */
+    fun receiveEvent(event: HomeSoundEvent) {
+        runOnUiThread {
+            lastEvent = event
+            handleEvent(event)
+        }
+    }
+
+    // MQTT hissəsi bağlantı vəziyyətini bu funksiya ilə bildirir
     fun setMqttConnected(connected: Boolean) {
         runOnUiThread {
             mqttConnected = connected
@@ -169,6 +209,7 @@ class MainActivity : AppCompatActivity() {
     // saxlanmış id-ləri, sayğacı və tarixçəni oxu
     private fun loadState() {
         eventCounter = prefs.getInt("event_counter", 1)
+        notificationCounter = prefs.getInt("notification_counter", 1)
         prefs.getString("handled_ids", "")
             .orEmpty()
             .split("\n")
@@ -187,6 +228,7 @@ class MainActivity : AppCompatActivity() {
         prefs.edit()
             .putString("handled_ids", recent.joinToString("\n"))
             .putInt("event_counter", eventCounter)
+            .putInt("notification_counter", notificationCounter)
             .putString("history", historyLines.take(maxHistory).joinToString("\n"))
             .apply()
     }
@@ -241,6 +283,8 @@ class MainActivity : AppCompatActivity() {
         val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
         val text = labelTexts[event.label]
         val statusView = findViewById<TextView>(R.id.statusText)
+        // bildiriş nömrəsi yenidən açılanda sıfırlanmasın deyə saxlanır
+        val notificationId = if (text != null) notificationCounter++ else -1
 
         if (text == null) {
             statusView.text = "Hədəf olmayan səs"
@@ -254,7 +298,6 @@ class MainActivity : AppCompatActivity() {
         renderHistory()
 
         if (text != null) {
-            val notificationId = notificationCounter++
             val tapIntent = Intent(this, EventActivity::class.java).apply {
                 putExtra(EventActivity.EXTRA_LABEL, event.label)
                 putExtra(EventActivity.EXTRA_EVENT_ID, event.eventId)
