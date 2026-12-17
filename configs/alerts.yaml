@@ -1,5 +1,5 @@
 # HomeSound alert davranışı (W5)
-# Status: telefon üçün tətbiq olunub; saat davranışı real cihazda hələ yoxlanmayıb.
+# Status: telefon və HONOR Watch 4 üzərində real cihazda yoxlanılıb (saat qolda olanda).
 
 class_map_version: "5class-v1"
 
@@ -32,7 +32,7 @@ events:
     notification: true
     text: "Uşaq ağlaması"
     vibration: true
-    separate_notification: true
+        separate_notification: true   # ayrıca hadisə və mətn kimi göstərilir (ayrıca kanal yoxdur)
 
 phone_vibration:
   pattern_ms: [0, 400, 200, 400]   # gözləmə, titrəmə, fasilə, titrəmə
@@ -43,10 +43,11 @@ phone_vibration:
 repeat_rules:
   one_notification_per_event_id: true   # eyni event_id ikinci dəfə bildiriş yaratmır
   cooldown_s: null                      # validation əsasında W2/W4/W5 ilə təyin ediləcək
-  show_old_events_after_reconnect: false
+  show_old_events_after_reconnect: false   # MQTT inteqrasiyasından sonra yoxlanacaq
 
 watch:
   device: "HONOR Watch 4"
   first_requirement: "mətn + real cihazda yoxlanmış standart vibrasiya"
   custom_rhythm: false                  # yalnız cihaz dəstəyi təsdiqlənərsə
-  verified_on_device: false
+  verified_on_device: true              # 4 hadisə: mətn + vibrasiya + ekran yanması
+  wear_detection_note: "Saat qolda olmayanda mətn gəlir, vibrasiya və ekran yanması olmur."
