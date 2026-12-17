@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
+import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -82,7 +83,7 @@ class MainActivity : AppCompatActivity() {
 
     // YENİ: qısa basış = yeni hadisə, uzun basış = son hadisənin eyni event_id ilə təkrarı
     private fun bindButton(viewId: Int, label: String, labelId: Int) {
-        val button = findViewById<Button>(viewId)
+        val button = findViewById<View>(viewId)
         button.setOnClickListener { fireMockEvent(label, labelId) }
         button.setOnLongClickListener {
             val last = lastEvent
