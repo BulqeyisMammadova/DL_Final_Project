@@ -32,8 +32,8 @@ events:
     notification: true
     text: "Uşaq ağlaması"
     vibration: true
-        separate_notification: true   # ayrıca hadisə və mətn kimi göstərilir (ayrıca kanal yoxdur)
-
+    separate_notification: true   # ayrıca hadisə və mətn kimi göstərilir (ayrıca kanal yoxdur)
+    
 phone_vibration:
   pattern_ms: [0, 400, 200, 400]   # gözləmə, titrəmə, fasilə, titrəmə
   pulses: 2

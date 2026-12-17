@@ -1,16 +1,16 @@
 package com.homesound.app
 
-import android.content.Intent
-import android.provider.Settings
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.widget.Button
+import android.provider.Settings
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -38,12 +38,15 @@ class MainActivity : AppCompatActivity() {
     private var eventCounter = 1
     private var notificationCounter = 1
     private val handledEventIds = mutableSetOf<String>()   // əlavə olunma sırasını saxlayır
-    private val historyLines = mutableListOf<String>()
-    private var lastEvent: HomeSoundEvent? = null           // YENİ: uzun basış üçün
+    private val historyLines = mutableListOf<String>()     // ən yenisi başda; yaddaşda saxlanır
+    private var lastEvent: HomeSoundEvent? = null          // uzun basış üçün
 
-    // YENİ: saxlanan id-lərin maksimum sayı (siyahı sonsuz böyüməsin)
     private val maxStoredIds = 200
+    private val maxHistory = 50
     private val prefs by lazy { getSharedPreferences("homesound_state", MODE_PRIVATE) }
+
+    // MQTT inteqrasiyasında (W4) bağlantı qurulanda setMqttConnected(true) çağırılır
+    private var mqttConnected = false
 
     private val labelTexts = mapOf(
         "door_knock" to "Qapı döyülür",
@@ -62,7 +65,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        loadState()   // YENİ
+        loadState()
         createNotificationChannel()
         requestNotificationPermissionIfNeeded()
 
@@ -71,17 +74,80 @@ class MainActivity : AppCompatActivity() {
         bindButton(R.id.btnDoorbell, "doorbell", 2)
         bindButton(R.id.btnAlarm, "alarm", 3)
         bindButton(R.id.btnBaby, "baby_cry", 4)
-        findViewById<TextView>(R.id.connectionText).text =
-            "Bağlantı: mock rejim (MQTT hələ qoşulmayıb)"
-        findViewById<Button>(R.id.btnSettings).setOnClickListener {
-            startActivity(
-                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-            )
+
+        findViewById<Button>(R.id.btnSettings).setOnClickListener { openNotificationSettings() }
+        findViewById<View>(R.id.permissionBanner).setOnClickListener { openNotificationSettings() }
+
+        val testSection = findViewById<View>(R.id.testSection)
+        val toggle = findViewById<Button>(R.id.btnToggleTest)
+        toggle.setOnClickListener {
+            val show = testSection.visibility != View.VISIBLE
+            testSection.visibility = if (show) View.VISIBLE else View.GONE
+            toggle.text = if (show) "Sınaq bölməsini gizlət" else "Sınaq bölməsini aç"
+        }
+
+        renderHistory()
+        updatePermissionBanner()
+        updateConnectionStatus()
+        updateIdleStatus()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updatePermissionBanner()
+        updateConnectionStatus()
+        if (lastEvent == null) updateIdleStatus()
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        updatePermissionBanner()
+        if (lastEvent == null) updateIdleStatus()
+    }
+
+    // MQTT hissəsi bu funksiyanı çağırır
+    fun setMqttConnected(connected: Boolean) {
+        runOnUiThread {
+            mqttConnected = connected
+            updateConnectionStatus()
+            if (lastEvent == null) updateIdleStatus()
         }
     }
 
-    // YENİ: qısa basış = yeni hadisə, uzun basış = son hadisənin eyni event_id ilə təkrarı
+    private fun notificationsAllowed(): Boolean =
+        NotificationManagerCompat.from(this).areNotificationsEnabled()
+
+    private fun updatePermissionBanner() {
+        findViewById<View>(R.id.permissionBanner).visibility =
+            if (notificationsAllowed()) View.GONE else View.VISIBLE
+    }
+
+    private fun updateConnectionStatus() {
+        findViewById<TextView>(R.id.connectionText).text =
+            if (mqttConnected) "Bağlantı: MQTT qoşuludur"
+            else "Demo rejimi: MQTT qoşulmayıb"
+    }
+
+    private fun updateIdleStatus() {
+        findViewById<TextView>(R.id.statusText).text = when {
+            !notificationsAllowed() -> "Bildirişlər bağlıdır"
+            mqttConnected -> "Dinləmə aktivdir"
+            else -> "Demo rejimi"
+        }
+    }
+
+    private fun openNotificationSettings() {
+        startActivity(
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        )
+    }
+
+    // qısa basış = yeni hadisə, uzun basış = son hadisənin eyni event_id ilə təkrarı
     private fun bindButton(viewId: Int, label: String, labelId: Int) {
         val button = findViewById<View>(viewId)
         button.setOnClickListener { fireMockEvent(label, labelId) }
@@ -99,7 +165,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // YENİ: saxlanmış id-ləri və sayğacı oxu
+    // saxlanmış id-ləri, sayğacı və tarixçəni oxu
     private fun loadState() {
         eventCounter = prefs.getInt("event_counter", 1)
         prefs.getString("handled_ids", "")
@@ -107,15 +173,27 @@ class MainActivity : AppCompatActivity() {
             .split("\n")
             .filter { it.isNotBlank() }
             .forEach { handledEventIds.add(it) }
+        prefs.getString("history", "")
+            .orEmpty()
+            .split("\n")
+            .filter { it.isNotBlank() }
+            .forEach { historyLines.add(it) }
     }
 
-    // YENİ: id-ləri və sayğacı yaz (yalnız son maxStoredIds qədəri)
+    // id-ləri, sayğacı və tarixçəni yaz
     private fun saveState() {
         val recent = handledEventIds.toList().takeLast(maxStoredIds)
         prefs.edit()
             .putString("handled_ids", recent.joinToString("\n"))
             .putInt("event_counter", eventCounter)
+            .putString("history", historyLines.take(maxHistory).joinToString("\n"))
             .apply()
+    }
+
+    private fun renderHistory() {
+        findViewById<TextView>(R.id.historyText).text =
+            if (historyLines.isEmpty()) "Hələ hadisə yoxdur"
+            else historyLines.take(maxHistory).joinToString("\n")
     }
 
     private fun requestNotificationPermissionIfNeeded() {
@@ -142,7 +220,7 @@ class MainActivity : AppCompatActivity() {
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    // Sonradan MQTT-dən gələn hadisə də handleEvent-ə veriləcək
+    // MQTT-dən gələn hadisə də handleEvent-ə veriləcək
     private fun fireMockEvent(label: String, labelId: Int) {
         val event = HomeSoundEvent(
             eventId = "mock-%04d".format(eventCounter++),
@@ -154,17 +232,14 @@ class MainActivity : AppCompatActivity() {
         handleEvent(event)
     }
 
-    // DƏYİŞDİ: Boolean qaytarır. true = işlənib, false = təkrar event_id idi
+    // true = işlənib, false = təkrar event_id idi
     @SuppressLint("MissingPermission")
     private fun handleEvent(event: HomeSoundEvent): Boolean {
         if (!handledEventIds.add(event.eventId)) return false
-        saveState()
 
         val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
         val text = labelTexts[event.label]
-
         val statusView = findViewById<TextView>(R.id.statusText)
-        val historyView = findViewById<TextView>(R.id.historyText)
 
         if (text == null) {
             statusView.text = "Hədəf olmayan səs"
@@ -172,7 +247,12 @@ class MainActivity : AppCompatActivity() {
         } else {
             statusView.text = text
             historyLines.add(0, "$time  ${event.eventId}  ${event.label}  $text")
+        }
+        while (historyLines.size > maxHistory) historyLines.removeAt(historyLines.size - 1)
+        saveState()
+        renderHistory()
 
+        if (text != null) {
             val notification = NotificationCompat.Builder(this, channelId)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("HomeSound")
@@ -183,7 +263,6 @@ class MainActivity : AppCompatActivity() {
                 .build()
             NotificationManagerCompat.from(this).notify(notificationCounter++, notification)
         }
-        historyView.text = historyLines.joinToString("\n")
         return true
     }
 }

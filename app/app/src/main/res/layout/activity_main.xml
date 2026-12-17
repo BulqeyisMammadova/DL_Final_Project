@@ -52,11 +52,67 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/permissionBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:backgroundTint="#FFE3DC"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="14dp"
+            android:text="Bildiriş icazəsi bağlıdır, hadisə bildirişləri gəlməyəcək. Açmaq üçün toxunun."
+            android:textColor="#8F1C1C"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="10dp"
-            android:text="Bildirişləri sına"
+            android:text="Son bildirişlər"
+            android:textColor="#121D30"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/historyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:backgroundTint="#FFFFFF"
+            android:lineSpacingExtra="6dp"
+            android:minHeight="80dp"
+            android:padding="16dp"
+            android:text="Hələ hadisə yoxdur"
+            android:textColor="#121D30"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnToggleTest"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Sınaq bölməsini aç"
+            android:textAllCaps="false"
+            android:textColor="#085BEA" />
+
+        <LinearLayout
+            android:id="@+id/testSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            android:text="Sınaq bölməsi"
             android:textColor="#121D30"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -237,35 +293,14 @@
         </LinearLayout>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="10dp"
-            android:text="Son bildirişlər"
-            android:textColor="#121D30"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/historyText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_card"
-            android:backgroundTint="#FFFFFF"
-            android:lineSpacingExtra="6dp"
-            android:minHeight="80dp"
-            android:padding="16dp"
-            android:text="Hələ hadisə yoxdur"
-            android:textColor="#121D30"
-            android:textSize="14sp" />
-
-        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="Uzun basış: eyni event_id ilə təkrar (bildiriş yaranmamalıdır)"
             android:textColor="#566479"
             android:textSize="12sp" />
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnSettings"
