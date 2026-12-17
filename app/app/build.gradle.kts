@@ -12,8 +12,8 @@ android {
         applicationId = "com.homesound.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -50,4 +50,31 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+}
+
+// Use the same tracked HTML as Web and Expo Go. Copy only the page, never node_modules.
+abstract class PackageFlowPage : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val page: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val target = outputDirectory.file("flow/index.html").get().asFile
+        target.parentFile.mkdirs()
+        page.get().asFile.copyTo(target, overwrite = true)
+    }
+}
+
+val flowPage = rootProject.layout.projectDirectory.file("../docs/ui/homesound/index.html")
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        val packagePage = tasks.register<PackageFlowPage>("packageHomeSoundUiFor" + variant.name.replaceFirstChar { it.uppercase() }) {
+            page.set(flowPage)
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(packagePage, PackageFlowPage::outputDirectory)
+    }
 }

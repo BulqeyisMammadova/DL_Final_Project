@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "HomeSound Flow",
+    "slug": "homesound-flow-iphone",
+    "platforms": ["ios"],
+    "version": "1.0.0",
+    "icon": "./icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#EFF3F8",
+    "ios": { "supportsTablet": false },
+    "plugins": ["expo-notifications"]
+  }
+}
