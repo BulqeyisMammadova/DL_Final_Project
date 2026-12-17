@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -253,15 +254,26 @@ class MainActivity : AppCompatActivity() {
         renderHistory()
 
         if (text != null) {
+            val notificationId = notificationCounter++
+            val tapIntent = Intent(this, EventActivity::class.java).apply {
+                putExtra(EventActivity.EXTRA_LABEL, event.label)
+                putExtra(EventActivity.EXTRA_EVENT_ID, event.eventId)
+                putExtra(EventActivity.EXTRA_TIME, time)
+            }
+            val tapPending = PendingIntent.getActivity(
+                this, notificationId, tapIntent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
             val notification = NotificationCompat.Builder(this, channelId)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("HomeSound")
                 .setContentText(text)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
+                .setContentIntent(tapPending)
                 .setAutoCancel(true)
                 .build()
-            NotificationManagerCompat.from(this).notify(notificationCounter++, notification)
+            NotificationManagerCompat.from(this).notify(notificationId, notification)
         }
         return true
     }
