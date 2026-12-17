@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HomeSound · USB səs sınağı</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142c36;--gray:#536b74;--green:#006d63;--stroke:#d4e1e2;margin:0;background:#f4f8f8;color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:940px;margin:auto;padding:28px 26px 50px}
+header,header>div,.line,nav,.acts,.toggle{display:flex;align-items:center;gap:12px}
+header,.line{justify-content:space-between}header{margin-bottom:36px;flex-wrap:wrap}header>div{font-weight:750;font-size:23px;letter-spacing:-.8px}
+.icon{background:#006e62;border-radius:12px;width:40px;height:40px;padding:7px}
+small,.dim,footer{font-size:14px;color:var(--gray)}
+nav{gap:0;margin-bottom:20px}nav span{flex:1;display:flex;align-items:center;gap:9px;color:var(--gray);padding-bottom:13px;font-size:14px;font-weight:600;border-bottom:3px solid var(--stroke)}
+nav b{font:bold 12px/26px 'Segoe UI',sans-serif;min-width:26px;text-align:center;background:#e4edec;border-radius:50%}
+nav span.active{color:var(--green);border-color:#008271}nav .active b{color:white;background:var(--green)}nav .done{color:var(--green);border-color:#85c6b7}nav .done b{background:#d4efe9}
+article{border-radius:20px;background:white;border:1px solid var(--stroke);padding:clamp(20px,4vw,38px);box-shadow:0 8px 32px #12384607}
+.line{margin-bottom:20px;flex-wrap:wrap}
+#status{display:inline-flex;align-items:center;gap:8px;background:#eef3f5;color:var(--gray);font-size:13px;border-radius:18px;font-weight:600;padding:6px 12px}
+#status:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+#status.ok{color:#007460;background:#e0f6ee}#status.bad{color:#9a4018;background:#fff0df}
+h1{font-size:clamp(27px,4vw,37px);line-height:1.16;letter-spacing:-1.1px;margin:0 0 14px}
+p{margin:0 0 18px;color:#405963;max-width:72ch}
+.acts{flex-wrap:wrap;margin-top:24px}
+button,select,a.save{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;border-radius:10px;padding:13px 20px;color:var(--green);background:#fff;border:1px solid #bad1d1;text-decoration:none}
+button.primary,a.save{background:var(--green);color:white;border:1px solid var(--green)}button:disabled{opacity:.5;cursor:default}button:hover:enabled,a.save:hover{box-shadow:0 3px 8px #002f3428}button.primary:hover:enabled,a.save:hover{background:#00594e}
+:focus-visible{outline:3px solid #eea038;outline-offset:3px}
+#note{padding:15px 18px;border:1px solid #d4e8e6;border-radius:12px;line-height:1.6;font-size:15px;background:#f1f9f7;color:#1e5954;overflow-wrap:anywhere}
+#note.warn{background:#fff7eb;border-color:#ffe2be;color:#753e0c}
+progress{accent-color:#008776;width:100%;height:16px;margin:20px 0 0}
+#detail{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--gray);margin:12px 0}
+[hidden]{display:none!important}#scope{width:100%;height:118px;display:block;background:#102d35;border-radius:10px;margin:14px 0}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 16px}
+#stats div{border:1px solid var(--stroke);padding:10px;border-radius:10px;font-size:13px;color:var(--gray)}
+#stats b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}
+audio{width:100%;height:44px;margin-top:8px}details{margin-top:20px;color:var(--gray);font-size:14px;overflow-wrap:anywhere}summary{color:#254954;cursor:pointer;font-weight:600}details p{margin:10px 0 0}
+footer{padding:5px 5px}#settings label{display:inline-block;margin:12px 12px 8px 0}select{padding:6px 10px;margin-left:4px}#license{max-height:240px;overflow:auto;font:12px/1.5 monospace;white-space:pre-wrap}.toggle{font-size:15px;max-width:69ch;margin-top:20px;align-items:flex-start}.toggle input{width:18px;height:18px;flex-shrink:0;accent-color:var(--green)}
+@media(max-width:600px){main{padding:18px 12px}header{margin-bottom:23px}nav span{font-size:12px;gap:4px}nav b{min-width:21px;line-height:21px}#stats{grid-template-columns:1fr 1fr}.acts>*{width:100%;text-align:center}}
+</style></head>
+<body><main>
+<header><div><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M3 16v2M9.5 11v12M16 4v24M22.5 8v16M29 14v4"/></svg>HomeSound</div><small>Team 13 &nbsp; / &nbsp; USB səs sınağı</small></header>
+<nav aria-label="Mərhələlər"><span class="active"><b>1</b>Qoşulma</span><span><b>2</b>Ehtiyat nüsxə</span><span><b>3</b>W4</span><span><b>4</b>Səs yazısı</span></nav>
+<article>
+<div class="line"><span id="status" role="status">Qoşulmayıb</span><small>NodeMCU ESP8266 · INMP441</small></div>
+<h1 id="title">Mikrofonu USB ilə qoş</h1>
+<p id="description">PowerShell-dəki qrafiki və Arduino IDE-ni bağla. USB kabelini qoşulu saxla. Aşağıdakı düyməyə basıb siyahıdan CP2102 (COM6) portunu seç.</p>
+<div id="note">İlk addım lövhədə hansı proqramın işlədiyini yoxlayır. W4 yalnız ehtiyat nüsxəni saxladıqdan və özün təsdiqlədikdən sonra yazılır.</div>
+<progress id="bar" max="1" hidden></progress><div id="detail"></div>
+<div id="recording" hidden><canvas id="scope" aria-label="Mikrofondan alınan səs səviyyələri"></canvas><div id="stats"></div></div>
+<div id="play" hidden><audio controls id="audio" preload="metadata"></audio></div>
+<details id="settings" hidden><summary>Yazı seçimləri</summary>
+<label>Gücləndirmə<select id="gain"><option>2</option><option>4</option><option selected>8</option><option>16</option></select></label>
+<label>Kanal<select id="lane"><option value="2">Avtomatik</option><option value="0">0</option><option value="1">1</option></select></label>
+<p>Yazıda xırıltı varsa gücləndirməni 2-yə endirib yenidən sına. Səs çox zəifdirsə hər kanalı ayrıca yoxla.</p></details>
+<label class="toggle" hidden id="confirm"><input type="checkbox" id="approve">Bu, mənim 4 MB-lıq ESP8266 lövhəmdir. Plotter proqramını HomeSound W4 ilə əvəz etmək istəyirəm.</label>
+<div class="acts"><button class="primary" id="main">COM portunu seç</button><a class="save" id="save" hidden>WAV-ı saxla</a><button id="back" hidden>Geri</button></div>
+</article>
+<footer>
+<details><summary>COM6 görünmürsə</summary><p>Faylı kompüterinə endir və birbaşa Google Chrome-da aç. Eyni portdan istifadə edən Arduino, Python və PowerShell qrafikini bağla. Yalnız bu lövhəni seç. Windows bəzən ona başqa COM nömrəsi verir.</p></details>
+<details><summary>Səs və ehtiyat nüsxə haqqında</summary><p>Bu səhifədə internetə məlumat göndərilmir. Səs yalnız seçdiyin USB portundan alınır. WAV-ı saxlamaq istəyirsənsə səhifəni bağlamazdan əvvəl endir. Ehtiyat nüsxədə şəxsi məlumatlar ola bilər, paylaşma. Bu nüsxə hazırkı Plotter vəziyyətinə aiddir. Əvvəlki orijinal nüsxəni ayrıca saxla.</p>
+<p>D7 → SCK, D5 → WS, D6 → SD. Standart W4 rejimində 48 takt nəzərdə tutulur. INMP441 64 takt tələb edir. Nitqin aydınlığını və sürətini dinləyərək yoxla. WAV sınağında model işləmir.</p></details>
+<details><summary>Proqram və lisenziyalar</summary><p>HomeSound8266 · 4 MB · 160 MHz · Arduino ESP8266 Core 3.1.2. Yalnız yoxlanmış W4 faylı yazılır.</p><pre id="license">__LICENSE__</pre></details>
+</footer></main>
+<script>__BUNDLE__</script>
+</body></html>

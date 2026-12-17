@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';worker-src blob:;media-src data: blob:;connect-src 'self';img-src 'self';base-uri 'none';form-action 'none'">
+<title>HomeSound · Wi-Fi və iPhone</title>
+<style>
+*{box-sizing:border-box}body{--teal:#006f65;--gray:#546b74;--line:#d6e2e3;--ink:#122f39;margin:0;background:#f3f8f8;color:var(--ink);font:15px/1.52 "Segoe UI",Arial,sans-serif}
+main{width:min(1050px,95%);margin:26px auto 48px}header,.row,.brand,.buttons,.tags,.actions,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}.brand{font-weight:720;font-size:24px;letter-spacing:-.85px}.brand svg{width:40px;height:40px;background:var(--teal);border-radius:12px;padding:7px}
+#state{background:#e0ebec;color:#385662;font-size:14px;font-weight:600;border-radius:22px;padding:6px 14px}
+#state:before{content:'';display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:8px}
+#state.ok{color:#006959;background:#d7efe6}#state.bad{color:#974500;background:#ffedd7}
+#hint{margin:20px 0 14px;color:#365761;min-height:23px}#hint.bad{color:#a0380b}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:17px}.box,.display{padding:26px;border-radius:20px;background:white;border:1px solid var(--line);min-width:0}
+.display{background:#0d343c;color:white;border-color:#0b343d;display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+.eyebrow{font-size:13px;font-weight:600;color:#a3d4cf;letter-spacing:.5px}.display small{color:#a6c5cc}
+h1{font:700 clamp(30px,3.2vw,40px)/1.22 'Segoe UI',sans-serif;letter-spacing:-1px;margin:14px 0 4px}h2{font-size:19px;line-height:1.25;letter-spacing:-.3px;margin:0}
+#sub{font-size:15px;color:#d4e9e9;min-height:24px}
+#wave{display:block;width:100%;height:110px;margin:6px 0 14px}
+small,.dim,details{font-size:13px;color:var(--gray)}.buttons{margin:17px 0}.buttons button{border-radius:11px;background:white;border:1px solid #aec7c6;color:#155951;padding:13px 18px;font:650 15px 'Segoe UI',sans-serif;cursor:pointer}
+button:disabled{opacity:.54;cursor:default}.buttons .primary{background:#007065;border-color:#007065;color:white}.buttons .stop{background:#983f2c;border-color:#983f2c}
+.buttons button:hover:enabled{box-shadow:0 3px 8px #073c4325}
+:focus-visible{outline:3px solid #eeb74c;outline-offset:3px}.tags{font-size:13px;color:var(--gray)}
+#scores{padding-top:4px}.meter{margin-top:16px}.meter b{font-weight:600}.meter .row{font-variant-numeric:tabular-nums;font-size:14px}
+.track{height:8px;border-radius:10px;background:#eaf0f2;overflow:hidden;margin-top:5px}.track i{display:block;background:#589597;height:100%;width:0;border-radius:10px;transition:width .18s}.meter.top .track i{background:#008678}.meter.top{color:var(--teal)}
+#trackLog{margin:15px 0 0;padding:0;list-style:none;max-height:230px;overflow:auto}
+#trackLog li{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:86px 1fr max-content;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+#trackLog time{font-size:14px;color:var(--gray)}#trackLog b{font-weight:600;color:var(--teal)}
+#empty{margin:12px 0 0;color:var(--gray)}#meta{color:#406068;margin:12px 0 0;font-size:14px;overflow-wrap:anywhere}
+footer{padding:0 8px;margin-top:18px}details{margin-top:12px;font-size:14px}summary{font-weight:600;color:#224d56;cursor:pointer}
+.settings{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
+input,select{accent-color:var(--teal)}select{padding:6px;border:1px solid #adc3c4;border-radius:6px;background:white;color:var(--ink)}
+#license{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 monospace}
+[hidden]{display:none!important}#alert{color:#ad4d0e;font-weight:600}h1.hot{color:#8bf7d2}
+#result{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}#pct{color:#c2f5eb;font-size:21px;font-variant-numeric:tabular-nums}
+@media(max-width:720px){main{width:93%;margin-top:16px}.grid{grid-template-columns:1fr}.buttons{gap:7px}.buttons button{flex:1 auto;padding:11px}.display,.box{padding:18px}.display{min-height:260px}#wave{height:76px}.brand{font-size:22px}.row{gap:6px}}
+.pair{display:flex;gap:23px;align-items:center;border:1px solid var(--line);border-radius:20px;background:#fff;padding:13px 24px 13px 14px;margin:15px 0 19px}
+#qr{width:183px;max-width:42%;height:auto;flex-shrink:0;border-radius:14px;border:1px solid #d4e4e3;aspect-ratio:1}
+.paircopy{min-width:0}
+.pair h2{font-size:23px;line-height:1.2;letter-spacing:-.6px;margin:10px 0 5px}
+.pair .flags{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flags span{font-size:13px;font-weight:650;background:#ecf1f5;color:#395964;border-radius:30px;padding:4px 10px}
+.flags span.ok{background:#def7ef;color:#006950}
+.flags span.off{background:#fff0d6;color:#965000}
+.pair p{font-size:15px;max-width:620px;margin:0;color:#304d53}
+#receipt{margin:9px 0 2px;color:#49676e;font-weight:650;font-size:15px}
+#receipt.ok{color:#006e56}.pair small{font-size:12px;color:#536871}
+@media(max-width:620px){.pair{flex-direction:column;gap:10px;align-items:center;padding:16px}.pair h2{font-size:20px}#qr{max-width:70%}}
+.test,.wifirow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.test{margin:10px 0;font-size:14px;font-weight:600;color:#006955}.test button{padding:8px 14px;font-size:14px}
+.test span.bad{color:#a0380b}
+.wifirow{justify-content:space-between;background:#e5f2ef;padding:13px 20px;border:1px solid #d0e4df;border-radius:15px;margin:0 0 15px}
+#wireHelp{font-size:14px;color:#365761}
+#configure{display:inline-block;background:white;border:1px solid #a9c8c7;color:#005f55;border-radius:10px;padding:9px 16px;font-weight:650;text-decoration:none}
+#configure:hover{border-color:var(--teal)}
+#configure[aria-disabled=true]{pointer-events:none;opacity:.5}
+#receipt{margin-bottom:10px;color:#39545d}
+#hint{margin:10px 0}
+</style>
+</head><body><main>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M3 16v2M9.5 11v12M16 4v24M22.5 8v16M29 14v4"/></svg>HomeSound</div><div class="tags">Team 13 · W3 Lite<span id="state" role="status">Model yüklənir…</span></div></header>
+<section class="pair" aria-label="iPhone bağlantısı">
+ <img id="qr" width="178" height="178" src="pair.svg" alt="iPhone kamerası ilə oxut">
+ <div class="paircopy">
+  <div class="flags"><span id="mq">MQTT yoxlanılır</span><span id="phoneState">Telefon gözlənilir</span></div>
+  <h2 id="step">iPhone kamerası ilə QR kodu oxut</h2>
+  <p id="instruction">Telefonu kompüterlə eyni Wi-Fi şəbəkəsinə qoş. Keçidi Safari-də açıq saxla.</p>
+  <div class="test"><button id="ping" disabled>MQTT-ni yoxla</button><span id="testResult" role="status"></span></div>
+  <small>Yerli şəbəkə · __LANADDR__ &nbsp; · &nbsp; Telefon yalnız hadisələri qəbul edir</small>
+ </div>
+</section>
+<div class="wifirow"><div><strong id="wireInfo">Mikrofon yoxlanılır…</strong><div id="wireHelp">İlk quraşdırma üçün USB kabelini qoş.</div></div><a id="configure" href="setup.html">Wi-Fi-ı qur</a></div>
+<div class="buttons">
+<button class="primary" id="wifi" disabled>Wi-Fi ilə başlat</button><button id="usb" disabled>USB sınağı</button>
+<button id="ring" disabled>Zəngi səsləndir</button>
+<button id="open" disabled>WAV faylı aç</button>
+<input type="file" id="file" hidden accept=".wav,audio/wav">
+</div>
+<div id="hint" aria-live="polite">Model bu faylın içindədir. Səhifəni kompüterdə Google Chrome ilə aç.</div>
+<div class="grid">
+<section class="display">
+<div class="row"><span id="source" class="eyebrow">SƏS MƏNBƏYİ</span><small id="clock">16 kHz · mono</small></div>
+<div><div id="result"><h1 id="label">Səs gözlənilir</h1><span id="pct"></span></div><div id="sub">ESP8266 + INMP441</div></div>
+<canvas id="wave" aria-label="Səsin dəyişən səviyyəsi"></canvas>
+<div class="row"><small id="rate">ESP8266 · W3</small><small id="count">0 qərar</small></div></section>
+<section class="box"><div class="row"><h2>Modelin qiymətləri</h2><small id="span">1,935 saniyə</small></div><div id="scores"></div></section></div>
+<section class="box" style="margin-top:17px"><div class="row"><h2>Tanıdığı səslər</h2><small id="suppress">Eyni səs üçün 5 saniyə fasilə</small></div>
+<div id="receipt" role="status">Canlı səs hadisəsi gözlənilir</div><p id="empty">Qapı döyülməsi, qapı zəngi, alarm və körpə ağlaması burada görünəcək.</p><ol id="trackLog"></ol><div id="meta"></div><div id="alert" role="alert"></div>
+</section>
+<footer>
+<details><summary>Canlı sınaq və səs ayarları</summary>
+<p>İlk quraşdırmada ESP8266-nı kompüterə USB ilə qoş və “Wi-Fi-ı qur” seç. Bir dəfə cütləşdirdikdən sonra lövhəni ayrıca qidalandır. “Wi-Fi ilə başlat” lövhənin mikrofonunu işə salır. “USB sınağı” ayrıca yoxlama üçündür. USB sınağından sonra Wi-Fi-a qayıtmaq üçün lövhəni yenidən işə sal. Qoşulduqdan sonra “Zəngi səsləndir” düyməsi qapı zəngini kompüterin dinamikindən səsləndirir. Səsi mikrofona ötürmək üçün qulaqlığı çıxar və orta səs səviyyəsi seç. Yazı birbaşa modelə verilmir. WAV rejimində isə seçdiyin fayl ayrıca təhlil edilir.</p>
+<div class="settings"><label><input id="fix" type="checkbox" checked> Təkrarlanan nümunələri avtomatik düzəlt</label>
+<label>Gücləndirmə <select id="gain"><option>2</option><option>4</option><option selected>8</option><option>16</option></select></label>
+<label>Kanal <select id="slot"><option value="2">Avtomatik</option><option value="1">1</option><option value="0">0</option></select></label></div>
+<p>Gücləndirmə və kanal yalnız USB üçün tətbiq olunur. Hər dördüncü nümunədə eyni təkrar ardıcıl görünəndə proqram həmin nümunələri çıxarır və siqnalı 16 kHz-ə uyğunlaşdırır. Bu üsul itmiş məlumatı bərpa etmir. Orijinal faylın dəyişmir. Müqayisə üçün düzəlişi söndürüb eyni WAV faylını yenidən aç.</p></details>
+<details><summary>Model, məxfilik və mənbə</summary><p>W3-215-D0D1-knock · 5class-v1. Lite versiyasında çəki dəyərləri 14 bitə yuvarlaqlaşdırılıb. YAMNet və hər biri üç təlimdən ibarət D0 (10%) və D1 (90%) modelləri. Qərar hər 0,48 saniyədən bir yenilənir. Ən yüksək nəticə qapı döyülməsidirsə və 70%-dən aşağıdırsa, qərar “Digər səs” olur. Faizlər modelin qiymətləridir. “Digər səs” ayrıca hadisə yaratmır.</p>
+<p>Səs kompüterdə işlənir. Bu səhifə lövhəyə proqram yazmır, internetə səs göndərmir. Wi-Fi rejimində səs lövhədən kompüterə şifrəli göndərilir. Telefona hadisələr və sınaq təsdiqi yerli HTTP vasitəsilə ötürülür. Səhifəni yalnız şəxsi ev şəbəkəndə işə sal. Canlı səs saxlanmır. Sınaq üçün istifadə et. Təhlükə xəbərdarlıqları üçün yalnız bu prototipə güvənmə.</p>
+<p>Qapı zəngi nümunəsi təlim dəstindəki Froey_ • Freesound 834128, CC0 1.0 səsidir. Bu, müstəqil dəqiqlik sınağı deyil. YAMNet kodu Google TensorFlow Models layihəsindən brauzerə uyğunlaşdırılıb. Copyright 2019 The TensorFlow Authors. Apache 2.0.</p><pre id="license">__LICENSE__</pre></details>
+</footer></main>
+<audio id="tone" preload="none" src="data:audio/wav;base64,__DOORBELL__"></audio>
+<script id="engine" type="text/plain">__WORKER__</script>
+<script id="weights" type="application/octet-stream">__WEIGHTS__</script>
+<script>__APP__</script></body></html>

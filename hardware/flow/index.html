@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="az"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#eff3f8">
+<title>HomeSound Flow</title>
+<link rel="stylesheet" href="flow.css">
+<script src="flow.js" defer></script>
+</head>
+<body>
+<main id="phone" aria-label="HomeSound">
+ <div id="base"><div class="page home">
+  <section id="card" class="idcard off">
+   <div class="blueSurface">
+    <svg class="silk" aria-hidden="true" viewBox="0 0 360 130" fill="none" stroke="white" stroke-width=".8" preserveAspectRatio="none"><path d="M-30 100.00C60 36.00 93 172.00 210 95.00S326 60.00 399 20.00"/><path d="M-30 101.16C60 37.96 93 171.12 210 93.32S326 61.68 399 18.32"/><path d="M-30 102.32C60 39.92 93 170.24 210 91.64S326 63.36 399 16.64"/><path d="M-30 103.48C60 41.88 93 169.36 210 89.96S326 65.04 399 14.96"/><path d="M-30 104.64C60 43.84 93 168.48 210 88.28S326 66.72 399 13.28"/><path d="M-30 105.80C60 45.80 93 167.60 210 86.60S326 68.40 399 11.60"/><path d="M-30 106.96C60 47.76 93 166.72 210 84.92S326 70.08 399 9.92"/><path d="M-30 108.12C60 49.72 93 165.84 210 83.24S326 71.76 399 8.24"/><path d="M-30 109.28C60 51.68 93 164.96 210 81.56S326 73.44 399 6.56"/><path d="M-30 110.44C60 53.64 93 164.08 210 79.88S326 75.12 399 4.88"/><path d="M-30 111.60C60 55.60 93 163.20 210 78.20S326 76.80 399 3.20"/><path d="M-30 112.76C60 57.56 93 162.32 210 76.52S326 78.48 399 1.52"/><path d="M-30 113.92C60 59.52 93 161.44 210 74.84S326 80.16 399 -0.16"/><path d="M-30 115.08C60 61.48 93 160.56 210 73.16S326 81.84 399 -1.84"/><path d="M-30 116.24C60 63.44 93 159.68 210 71.48S326 83.52 399 -3.52"/><path d="M-30 117.40C60 65.40 93 158.80 210 69.80S326 85.20 399 -5.20"/><path d="M-30 118.56C60 67.36 93 157.92 210 68.12S326 86.88 399 -6.88"/><path d="M-30 119.72C60 69.32 93 157.04 210 66.44S326 88.56 399 -8.56"/><path d="M-30 120.88C60 71.28 93 156.16 210 64.76S326 90.24 399 -10.24"/><path d="M-30 122.04C60 73.24 93 155.28 210 63.08S326 91.92 399 -11.92"/><path d="M-30 123.20C60 75.20 93 154.40 210 61.40S326 93.60 399 -13.60"/><path d="M-30 124.36C60 77.16 93 153.52 210 59.72S326 95.28 399 -15.28"/><path d="M-30 125.52C60 79.12 93 152.64 210 58.04S326 96.96 399 -16.96"/><path d="M-30 126.68C60 81.08 93 151.76 210 56.36S326 98.64 399 -18.64"/><path d="M-30 127.84C60 83.04 93 150.88 210 54.68S326 100.32 399 -20.32"/><path d="M-30 129.00C60 85.00 93 150.00 210 53.00S326 102.00 399 -22.00"/></svg>
+    <div class="bars" aria-hidden="true"><div><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+    <div class="cardtext">
+     <span class="brand"><svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.75" aria-hidden="true"><path d="M3 24V14.8q0-1.7 1.55-2.8L15 4.2Q18 2 21 4.2L31.45 12Q33 13.1 33 14.8V24M10.5 19.4v10.1M18 13.6v19M25.5 19.4v10.1"/></svg>HomeSound</span>
+     <h1 id="state" role="status">Qoşulur…</h1><p id="details">Kompüter yoxlanılır</p>
+    </div>
+   </div>
+   <div class="strip" id="link">Bağlantı gözlənilir</div>
+  </section>
+  <div id="pingResult" role="status" hidden></div><p class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5m0-9v.3"/></svg>Bildirişləri görmək üçün Safari-də bu səhifəni açıq saxla və ekranı kilidləmə.</p>
+  <div class="headline"><h2>Səs növləri</h2><span id="total"></span></div>
+  <div class="grid" id="sounds"></div>
+  <div class="headline"><h2>Son bildirişlər</h2><span id="unseen"></span></div>
+  <div id="history" class="empty">Hələ bildiriş yoxdur.</div>
+ </div></div>
+ <div id="alarm"></div>
+</main>
+</body></html>

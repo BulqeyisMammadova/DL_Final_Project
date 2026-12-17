@@ -1,0 +1,34 @@
+HomeSound · ESP8266 + INMP441 · Wi-Fi, MQTT və iPhone
+
+İlk dəfə
+1. Kompüter və iPhone eyni etibarlı ev şəbəkəsində olsun. ESP8266 üçün 2,4 GHz Wi-Fi seç. Qonaq şəbəkəsində cihazlar bir-birini görməyə bilər.
+2. Əvvəlki W3 və HomeSound pəncərələrini, Serial Monitor-u və köhnə qara terminalı bağla. Naqilləri olduğu kimi saxla.
+3. ZIP-i Extract All ilə ayrıca qovluğa çıxar. Bu qovluqdakı BASLA.cmd-ni aç. Windows-da Python 3.9+ və Chrome lazımdır. Yeni pip paketi quraşdırılmır. Windows soruşarsa yalnız öz ev şəbəkəndə Python üçün Private networks seç. Qara pəncərəni açıq saxla.
+4. iPhone kamerası ilə kompüterdəki QR kodu oxut. Safari açıq və ekran kilidsiz qalsın. Kompüterdə “MQTT-ni yoxla” düyməsinə bas. Telefonda “MQTT sınağı keçdi” və kompüterdə “MQTT sınağını telefon təsdiqlədi” yazılarını gözlə. Bunun üçün ESP8266-nı hələ qoşmaq lazım deyil.
+
+Bir dəfə USB ilə ayarların yazılması
+1. USB kabeli ilə NodeMCU-nu kompüterə qoş. Chrome-da “Wi-Fi-ı qur” düyməsinə bas, CP2102 portunu seç. Əvvəlki sınaqda COM6 idi.
+2. “Nüsxəni saxla” ilə 4 MB-lıq W4 nüsxəsinə yeni ad ver. Əvvəlki nüsxələri saxla. Yoxlama bir neçə dəqiqə çəkə bilər. Port bağlıdırsa əvvəl Arduino və başqa W3 pəncərələrini bağla.
+3. Nüsxə yoxlandıqdan sonra proqramı dəyişməyə razısansa, xananı seç və “Proqramı yaz” düyməsinə bas. Bu, W4 proqramını əvəz edir. Bundan sonra USB səs sınağı da işləyir. Lövhəyə yazarkən kabeli ayırma. Uyğunsuz lövhə və ya fərqli proqram xətası varsa yazmağa məcbur etmə.
+4. Yeni səhifədə ev şəbəkəsinin adını və parolunu yaz. “Wi-Fi-a qoş və saxla” düyməsinə bas. Wi-Fi adı və parolu USB ilə lövhəyə ötürülür, lövhənin yaddaşında şifrələnmədən qalır. Cihazı və nüsxələri şəxsi saxla. Sonradan “Wi-Fi ayarları” vasitəsilə USB ilə dəyişə və ya silə bilərsən.
+5. Yalnız “Ayarlar saxlandı” yazısı gələndən sonra USB-ni kompüterdən çıxar. Lövhəni micro-USB girişindən ayrıca telefon adapteri və ya powerbank ilə qidalandır. Mikrofona birbaşa enerji qoşma. “Əsas səhifəyə qayıt” düyməsinə bas.
+6. “Wi-Fi ilə başlat” seç. Bu rejimdə COM portu lazım olmur. Kompüterdə “Canlı Wi-Fi”, iPhone-da “Dinləyir” görünməlidir.
+7. Qulaqlığı çıxar, kompüterin səsini orta səviyyəyə gətir. “Zəngi səsləndir” seç. Dinamikdən çıxan səsi INMP441 qəbul edir. Model qapı zəngini tanısa, iPhone-da “Qapı zəngi çalır”, kompüterdə “Telefon ekranında göstərildi” görünəcək. Sonra həqiqi qapı zəngini də yoxla. Eyni hadisə üçün ən azı 5 saniyə gözlə. Danışıq və əl çalma hədəf səslər deyil.
+8. Bitirəndə “Dayandır” seç. Terminalda Ctrl+C bas. Lövhənin enerjisini də ayıra bilərsən.
+
+Sonrakı açılışlar
+Lövhəyə enerji ver. Kompüterdə BASLA.cmd aç, iPhone ilə yeni QR kodu oxut, “Wi-Fi ilə başlat” seç. Eyni kompüterdə Wi-Fi ayarları dəyişməyibsə USB kabeli ilə yenidən quraşdırma tələb olunmur. Kompüter və Chrome açıq qalmalıdır. Model kompüterdə işləyir.
+
+Bağlantı alınmasa
+• Terminalda birinci ünvan kompüterdə Chrome üçündür, ikinci ünvan iPhone üçün. QR kodunu və ünvanları paylaşma.
+• Telefon səhifəsi açılmırsa, kompüterin Wi-Fi ünvanı düzgün seçilibmi yoxla. Bir neçə şəbəkə varsa Ctrl+C ilə dayandır, SEBEKE.cmd ilə Wi-Fi IPv4 ünvanını seç və yeni QR oxut.
+• “MQTT” yazısı kompüterdə daxili brokerin hazır olduğunu göstərir. Əlaqəni ayrıca sınaq təsdiqləyir. Bu sınaq mikrofonu və modelin düzgünlüyünü ölçmür.
+• Telefonun əlaqəsi var, amma “Canlı Wi-Fi” gəlmirsə, lövhənin enerjisini, 2,4 GHz şəbəkəsini və Windows-un özəl şəbəkədə Python icazəsini yoxla. UDP 4210 boş olmalıdır. Routerdə cihazların bir-birinə çıxışı və lokal yayım mümkün olmalıdır. Şəbəkə dəyişibsə, USB ilə Wi-Fi ayarlarını yenilə. Yanlış parol saxlanmır.
+• USB sınağı Wi-Fi-ı müvəqqəti dayandırır. Wi-Fi-a qayıtmaq üçün sınağı dayandır, lövhəni yenidən işə sal və “Wi-Fi ilə başlat” seç.
+• W3 modelində “Digər səs” hadisə yaratmır. WAV seçimi yalnız kompüter sınağıdır. Çox paket itkisi varsa lövhəni müvəqqəti routerə yaxınlaşdır. Siqnal kəsiləndə natamam səs hissələri təhlil edilmir.
+
+Məxfilik və sərhədlər
+• Səs lövhədən Wi-Fi ilə yalnız cütləşdirilmiş kompüterə göndərilir. Kompüterdə şəbəkə parolu əvəzinə ayrıca təsadüfi açar %LOCALAPPDATA%\HomeSoundWiFi\pair.key faylında saxlanır. Açara, ehtiyat nüsxələrinə və parollara şəxsi məlumat kimi yanaş.
+• MQTT brokeri yalnız bu kompüterdə işləyir. HomeSound hadisələri daxili homesound/events mövzusundan keçir. iPhone səhifəsi həmin hadisələri yerli HTTP ilə götürür. Telefonun bağlantısı şifrələnməyib. Yalnız şəxsi, etibarlı şəbəkədən istifadə et. Portları internetə yönləndirmə.
+• Safari-də səhifə açıq olmalıdır. Kilid ekranı, iOS sistem bildirişi və saata ötürmə bu sınağa daxil deyil. Prototipə təhlükə siqnalları üçün təkbaşına güvənmə.
+• Nə Git əmri, nə də avtomatik paylaşma var. Mövcud DL_Final_Project qovluğundakı fayllar dəyişdirilmir.
