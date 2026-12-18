@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+
+# Metro derives this module from the shared page.
+/expo-go/ui.js

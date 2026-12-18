@@ -1,0 +1,73 @@
+# HomeSound alert davranışı (W5)
+# Əvvəlki cihaz nəticələri Android mock sınağına aiddir.
+
+class_map_version: "5class-v1"
+
+events:
+  other:
+    label_id: 0
+    notification: false
+    vibration: false
+
+  door_knock:
+    label_id: 1
+    notification: true
+    text: "Qapı döyülür"
+    vibration: true
+
+  doorbell:
+    label_id: 2
+    notification: true
+    text: "Qapı zəngi"
+    vibration: true
+
+  alarm:
+    label_id: 3
+    notification: true
+    text: "Alarm səsi"
+    vibration: true
+
+  baby_cry:
+    label_id: 4
+    notification: true
+    text: "Uşaq ağlaması"
+    vibration: true
+    separate_notification: true   # ayrıca hadisə və mətn kimi göstərilir (ayrıca kanal yoxdur)
+    
+phone_vibration:
+  pattern_ms: [0, 400, 200, 400]   # gözləmə, titrəmə, fasilə, titrəmə
+  pulses: 2
+  pulse_duration_ms: 400
+  pause_ms: 200
+
+repeat_rules:
+  one_notification_per_event_id: true   # eyni event_id ikinci dəfə bildiriş yaratmır
+  cooldown_s: 5
+  cooldown_scope: per_class
+  show_old_events_after_reconnect: false
+
+# Marşrut təsviri. Canlı modelin qərar qaydaları hardware/pc daxilindədir.
+routes:
+  safari:
+    transport: "private_loopback_mqtt_to_lan_http"
+    foreground_only: true
+    native_notification: false
+  iphone_watch:
+    transport: "opt_in_bark_to_iphone_to_honor_watch_4"
+    server_acceptance_confirms_device_delivery: false
+    verified_on_device: false
+  android_mock:
+    source: "local_test_buttons"
+    verified_on_device: true
+  android_mqtt:
+    topic: "homesound/events"
+    requires_separate_lan_broker: true
+    verified_on_device: false
+
+watch:
+  device: "HONOR Watch 4"
+  first_requirement: "mətn + real cihazda yoxlanmış standart vibrasiya"
+  custom_rhythm: false                  # yalnız cihaz dəstəyi təsdiqlənərsə
+  verified_on_device: true              # Yalnız əvvəlki Android mock sınağı
+  verification_scope: "android_mock"
+  wear_detection_note: "Saat qolda olmayanda mətn gəlir, vibrasiya və ekran yanması olmur."

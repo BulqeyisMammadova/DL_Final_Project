@@ -18,5 +18,6 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install pytest
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Data tests
         run: python -m pytest tests/ -v

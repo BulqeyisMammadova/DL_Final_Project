@@ -1,0 +1,73 @@
+﻿HomeSound 3.4.3  ·  Bark  ·  Balans+Fon  ·  Windows, iPhone və HONOR Watch 4
+
+Qoşulma
+1. iPhone-da Bark – Custom Notifications tətbiqini quraşdır, aç və bildirişlərə icazə ver.
+   https://apps.apple.com/az/app/bark-custom-notifications/id1403753865
+2. Əvvəlki HomeSound terminalını Ctrl+C ilə bağla. ZIP-i “Extract All” ilə ayrıca qovluğa çıxar və BASLA.cmd-ni aç. Wi-Fi işləyirsə, lövhə powerbankda qala bilər.
+3. Kompüterdə “Bark bildirişləri” bölməsini aç. Bark tətbiqindəki nümunə keçiddə api.day.app/ hissəsi ilə növbəti / arasında yazılan açarı böyük və kiçik hərfləri saxlayaraq daxil et. İstəsən, tam https://api.day.app/ keçidini də həmin xanaya yapışdıra bilərsən. “Göstər” ilə yazını özün yoxla. Açarı heç kimə göndərmə.
+4. Şəxsi kompüterindirsə və açarı növbəti dəfə yazmaq istəmirsənsə, “Açarı bu Windows hesabında saxla” seç. Göndərişə razısansa, razılıq xanasını işarələ, “Bark-ı aktiv et” və “Wi-Fi ilə başlat” düymələrinə bas. Hər yeni sessiyada göndərişi özün aktiv edirsən.
+5. HomeSound panelini və terminalı açıq saxla. Kompüter və telefon internetə çıxa bilməlidir. Bark üçün Safari açıq olmasa da olar. Saat üçün iPhone ilə Bluetooth bağlantısı lazımdır.
+
+Saatda bildirişlər
+• iPhone-da Settings → Notifications → Bark bölməsində Allow Notifications, Lock Screen və Notification Center açıq olsun. Bildiriş mətni saata ötürülmürsə, yalnız Bark üçün Show Previews → Always seçimini nəzərdən keçir. Bu zaman kilid ekranını görən adamlar da mətni oxuya bilərlər.
+• Settings → Bluetooth → HONOR Watch 4 ⓘ → Share System Notifications açıq olsun. HONOR Health-də Notifications və siyahıda Bark yoxdursa Others seçimini yoxla.
+• Saat bildirişi öz standart görünüşündə göstərir. Vibrasiya gəlsə də ekran avtomatik yanmaya bilər. Ulduz görünməsin deyə ilkin seçim “Yalnız mətn”dir. İstəsən, “Görünüş və bildiriş işarələri” bölməsində ayrı-ayrı səslər üçün işarələr seçə bilərsən.
+
+Paneldə iki QR var
+• “Bark bildirişləri” daxilindəki QR yalnız App Store səhifəsini açır. Bu kodda şəxsi məlumat yoxdur. Abunəlik və sınaq kodu lazım deyil.
+• Yuxarıdakı QR eyni şəbəkədə Safari ilə canlı animasiya üçündür. Bu QR və terminaldakı yerli ünvanları paylaşma. “Safari gözlənilir” yazısı Bark göndərişinə mane olmur.
+
+Statuslar
+• “Aktivdir” göndəriş üçün razılığın olduğunu bildirir. Açarın işləyib-işləmədiyi ilk real hadisə göndəriləndə bilinir. Hər səs sinfi üçün 5 saniyəlik fasilə var. WAV önizləməsi və yerli MQTT yoxlaması Bark-a bildiriş göndərmir.
+• “Bark qəbul etdi” serverin sorğunu qəbul etdiyini göstərir. Göstərilən vaxt server cavabına qədər olan müddətdir. Telefon və ya saatın bildirişi alması ayrıca təsdiqlənmir.
+• “Safari-də göstərildi” yerli telefon səhifəsindən cavab gəldiyini bildirir.
+• BK-KEY xətasında “Bark-ı söndür və açarı sil” seçimi ilə yadda saxladığın açarı silib hazırda Bark-da görünən açarı daxil et. BK-TIME serverdən cavab gecikəndə görünür. BK-DNS və BK-CONNECT kompüterin internet bağlantısı ilə bağlı ola bilər. Cavab itəndə eyni hadisə təkrar göndərilmir.
+• Bildiriş məqsədilə cihaz açarı, hadisənin adı və vaxtı HTTPS ilə api.day.app xidmətinə ötürülür. Bark iPhone-a bildiriş çatdırmaq üçün Apple xidmətindən istifadə edir. Bu versiyada bildiriş mətninə ayrıca uçdan uca şifrələmə tətbiq olunmur. Səs yazısı, modelin balı və Wi-Fi parolu Bark-a göndərilmir.
+• Açarı bilən şəxs telefonuna bildiriş göndərə bilər. “Yadda saxla” seçilərsə, Windows DPAPI ilə şifrəli nüsxə %LOCALAPPDATA%\HomeSoundWiFi\bark.dpapi faylında saxlanır. “Bark-ı söndür” göndərişi dayandırır. Saxlanmış açarı silmək üçün “Açarı sil” seç. Bu əməl Bark tətbiqində açarı dəyişmir. HomeSound prototipdir. Təhlükəyə qarşı yeganə xəbərdarlıq vasitəsi kimi istifadə etmə.
+
+Model
+“Canlı” rejimində qapı zəngi 90%, siqnal 85%, körpə ağlaması 75% həddini keçməli və ya həddə çatmalıdır. Qapı döyülməsi üçün 2,5 saniyə ərzində ən azı 3 zərbə və 50%-dən aşağı olmayan iki uyğun qərar lazımdır. “Model hədləri” rejimində qapı zəngi 60%-dir, körpə ağlaması üçün əlavə hədd yoxdur və tək zərbə kifayət edə bilər. Rejimi dəyişmək üçün əvvəlcə dinləməni dayandır.
+
+Windows və şəbəkə
+• Python 3.9+ tələb olunur. Kompüterdəki Python 3.11 birinci yoxlanılır. Yeni paket yüklənmir. Wi-Fi ünvanı, portlar və HomeSound üçün Windows Firewall icazəsi yoxlanır. Nəticə Chrome-da yuxarıda görünür.
+• Qaydalar yalnız Private profili üçün nəzərdə tutulub. Onlar seçilmiş şəbəkə adapteri, yerli IPv4 alt şəbəkəsi və həmin Python proqramı ilə məhdudlaşır. Bu Python-u eyni portlarda işlədən başqa skriptə də həmin qaydalar tətbiq oluna bilər. ESP8266-dan UDP 4211 → 4210, telefon üçün kompüterin seçilmiş TCP portu istifadə olunur. TCP 8765 məşğuldursa, proqram 8766–8774 aralığından boş port seçir. Hamısı tutulubsa, Windows-un seçdiyi portla QR göstərilir, avtomatik Firewall qaydası əlavə edilmir. MQTT və idarəetmə səhifəsi kompüterdə qalır.
+• Windows Firewall söndürülmür, şəbəkə profili dəyişdirilmir. Public və DomainAuthenticated profillərində proqram yeni icazə açmır. Mövcud bloklama qaydaları olduğu kimi qalır. İctimai şəbəkəni proqram üçün Private etmə. İşləyən Wi-Fi bağlantısı qonaq şəbəkəsindəki cihaz izolyasiyasını aradan qaldırmır.
+• Qaydalar sonrakı açılışlar üçün qalır. Şəbəkə, ünvan, Python və ya port dəyişəndə yenidən icazə istənə bilər. Yalnız bu versiyanın əlavə etdiyi qaydaları silmək üçün əvvəl HomeSound-u bağla. Sonra ICAZENI_SIL.cmd faylını açıb Y seç. Bu addım Wi-Fi və Bark məlumatlarını silmir. Növbəti açılışda proqram yenə icazə istəyə bilər.
+• “UDP 4210 məşğuldur” çıxsa, köhnə HomeSound terminalını bağla. Yeni pəncərə hər 3 saniyədən bir portu yoxlayır. Başqa proqramlar zorla bağlanmır. Səhv şəbəkə ünvanı seçilibsə, proqramı bağla və SEBEKE.cmd ilə doğru ünvanı seç.
+
+Əsas xəta kodları
+• HS-21 — Private profili təsdiqlənməyib. Etibarlı ev şəbəkəsini seç. İctimai Wi-Fi-ı Private etmə.
+• HS-24 — Windows icazəsi verilmədi.
+• HS-25 / HS-26 / HS-27 — Windows siyasəti və ya ayrıca bloklama qaydası mane ola bilər. Firewall-u söndürmə.
+• HS-39 / HS-40 — müvafiq olaraq telefon və ya mikrofon üçün qayda yaradıla bilmədi. Kodun sonundakı rəqəmləri də qeyd et.
+• HS-44 / HS-45 / HS-51 — icazə pəncərəsi və ya icazəli əmrin icrası ilə bağlı problem var.
+• HS-49 — qaydaların yenidən yoxlanması uğursuz oldu.
+• Ekranda “təsdiqlənmiş paket gözlənilir” yazısı davam edirsə, lövhənin enerjisini, saxlanmış 2,4 GHz Wi-Fi şəbəkəsini və routerin cihazları bir-birindən ayırıb-ayırmadığını yoxla. Bu mesaj təkbaşına səbəbi təsdiqləmir.
+
+Dizaynlar
+• ONIZLEME.html faylını Chrome-da ayrıca açıb dörd səsi yoxlaya bilərsən. İnternet lazım deyil. Bu görünüşdə telefonun və saatın təsvirləri nümunədir. “Konsept” saat üçün mümkün dizaynı nümayiş etdirir. Saatın özündə yalnız standart bildiriş sınanır.
+• Kompüterdə “Bark bildirişləri” → “Görünüş və bildiriş işarələri” → “Canlı önizləməni aç” real MQTT hadisəsi gələndə həmin görüntünü göstərir. Bu funksiya yalnız kompüterdə işləyir və saatın hadisəni aldığını göstərmir. “Konsept” rejimi yalnız kompüterdəki saat maketini dəyişir.
+• iPhone səhifəsinin aşağısında “HONOR Watch 4 və saat fonu” bölməsini aç. İstədiyin şəklə toxunub Photos-da saxla. HONOR Health → Watch face market → Me → Album və ya Gallery seçimi varsa, şəkli əlavə et və vaxtı yuxarı yerləşdir. Dörd dizayn flow qovluğundadır. Bəzi versiyalarda şəkillər ekran oyananda və ya toxunanda dəyişir. Bu şəkillər səs hadisəsinə bağlı deyil. Bu seçim görünmürsə, həmin addımı keç.
+
+Şəbəkəni dəyişmisənsə
+ESP hələ köhnə Wi-Fi şəbəkəsinə qoşulmağa çalışırsa, onu bir dəfə USB ilə kompüterə qoş. Aşağıdakı qayda ilə BASLA.cmd-ni aç. “Wi-Fi ayarları” bölməsində CP2102 portunu seç və 2,4 GHz şəbəkə məlumatlarını yenilə. “Ayarlar saxlandı” göründükdən sonra lövhəni powerbanka qoşa bilərsən. Təkcə bu yeniləməyə görə lövhəyə yeni proqram yazmaq lazım deyil.
+
+Bir dəfə USB ilə ayarların yazılması
+1. USB kabeli ilə NodeMCU-nu kompüterə qoş. Chrome-da “Wi-Fi-ı qur” düyməsinə bas, CP2102 portunu seç. Əvvəlki sınaqda COM6 idi.
+2. “Nüsxəni saxla” ilə 4 MB-lıq W4 nüsxəsinə yeni ad ver. Əvvəlki nüsxələri saxla. Yoxlama bir neçə dəqiqə çəkə bilər. Port bağlıdırsa əvvəl Arduino və başqa W3 pəncərələrini bağla.
+3. Nüsxə yoxlandıqdan sonra proqramı dəyişməyə razısansa, xananı seç və “Proqramı yaz” düyməsinə bas. Bu, W4 proqramını əvəz edir. Bundan sonra USB səs sınağı da işləyir. Lövhəyə yazarkən kabeli ayırma. Uyğunsuz lövhə və ya fərqli proqram xətası varsa yazmağa məcbur etmə.
+4. Yeni səhifədə ev şəbəkəsinin adını və parolunu yaz. “Wi-Fi-a qoş və saxla” düyməsinə bas. Wi-Fi adı və parolu USB ilə lövhəyə ötürülür, lövhənin yaddaşında şifrələnmədən qalır. Cihazı və nüsxələri şəxsi saxla. Sonradan “Wi-Fi ayarları” vasitəsilə USB ilə dəyişə və ya silə bilərsən.
+5. Yalnız “Ayarlar saxlandı” yazısı gələndən sonra USB-ni kompüterdən çıxar. Lövhəni micro-USB girişindən ayrıca telefon adapteri və ya powerbank ilə qidalandır. Mikrofona birbaşa enerji qoşma. “Əsas səhifəyə qayıt” düyməsinə bas.
+6. “Wi-Fi ilə başlat” seç. Bu rejimdə COM portu lazım olmur. Kompüterdə “Canlı Wi-Fi”, iPhone-da “Dinləyir” görünməlidir.
+
+Bağlantı alınmasa
+• Terminalda birinci ünvan kompüterdə Chrome üçündür, ikinci ünvan iPhone üçün. QR kodunu və ünvanları paylaşma.
+• Telefon səhifəsi açılmırsa, kompüterin Wi-Fi ünvanı düzgün seçilibmi yoxla. Bir neçə şəbəkə varsa Ctrl+C ilə dayandır, SEBEKE.cmd ilə Wi-Fi IPv4 ünvanını seç və yeni QR oxut.
+• “MQTT” yazısı kompüterdə daxili brokerin hazır olduğunu göstərir. Əlaqəni ayrıca sınaq təsdiqləyir. Bu sınaq mikrofonu və modelin düzgünlüyünü ölçmür.
+• Telefonun əlaqəsi var, amma “Canlı Wi-Fi” gəlmirsə, lövhənin enerjisini, 2,4 GHz şəbəkəsini və Windows-un özəl şəbəkədə Python icazəsini yoxla. UDP 4210 boş olmalıdır. Routerdə cihazların bir-birinə çıxışı və lokal yayım mümkün olmalıdır. Şəbəkə dəyişibsə, USB ilə Wi-Fi ayarlarını yenilə. Yanlış parol saxlanmır.
+• USB sınağı Wi-Fi-ı müvəqqəti dayandırır. Wi-Fi-a qayıtmaq üçün sınağı dayandır, lövhəni yenidən işə sal və “Wi-Fi ilə başlat” seç.
+• Balans+Fon modelində “Digər səs” hadisə yaratmır. WAV seçimi yalnız kompüter sınağıdır. Çox paket itkisi varsa lövhəni müvəqqəti routerə yaxınlaşdır. Siqnal kəsiləndə natamam səs hissələri təhlil edilmir.
+
+Məxfilik və sərhədlər
+• Səs lövhədən Wi-Fi ilə yalnız cütləşdirilmiş kompüterə göndərilir. Kompüterdə şəbəkə parolu əvəzinə ayrıca təsadüfi açar %LOCALAPPDATA%\HomeSoundWiFi\pair.key faylında saxlanır. Açara, ehtiyat nüsxələrinə və parollara şəxsi məlumat kimi yanaş.
+• MQTT brokeri yalnız bu kompüterdə işləyir. HomeSound hadisələri daxili homesound/events mövzusundan keçir. iPhone səhifəsi həmin hadisələri yerli HTTP ilə götürür. Telefonun bağlantısı şifrələnməyib. Yalnız şəxsi, etibarlı şəbəkədən istifadə et. Portları internetə yönləndirmə.

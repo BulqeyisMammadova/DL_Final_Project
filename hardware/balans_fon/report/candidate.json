@@ -1,0 +1,85 @@
+{
+  "model": "Hədlər",
+  "base": "Balans+Fon",
+  "seeds": [
+    {
+      "seed": 17,
+      "checkpoint": "../weights/BalansFon_seed17.pt",
+      "sha256": "90da5af8cffc6127bf4b236dbe48c2afb7d22ec47daf9c37e53776aa39ac036c"
+    },
+    {
+      "seed": 42,
+      "checkpoint": "../weights/BalansFon_seed42.pt",
+      "sha256": "ab27c186764824ac361a1ff7bec7012d29642023625d4a186171d8c9b01c8201"
+    },
+    {
+      "seed": 2026,
+      "checkpoint": "../weights/BalansFon_seed2026.pt",
+      "sha256": "7ad08210f81faf0f580c26ec40090dd8c4cc6932886db573b8f73416d04dad77"
+    }
+  ],
+  "classes": [
+    "other",
+    "door_knock",
+    "doorbell",
+    "alarm",
+    "baby_cry"
+  ],
+  "encoder": "frozen YAMNet, 16 kHz mono",
+  "pooling": "mean per unpadded clip",
+  "decision": "Average seed softmax vectors equally. Keep the winning class when its probability >= its threshold, otherwise use other. No second choice.",
+  "policy": {
+    "family": "Maximize mean validation macro-F1 across clean, snr20, snr10, snr0. Tie: higher clean macro-F1, fewer clean false alerts, then original order.",
+    "decision": "Average seed softmax vectors equally. Keep the winning class when its probability >= its threshold, otherwise use other. No second choice.",
+    "fit": "Winner only, clean validation only. Prefer meeting both event recall >= 85% and <= 2 false alerts per background hour. If infeasible, preserve 85% recall or all raw hits if already below 85%. Within the feasible set maximize 5-class macro-F1, then fewer false alerts, higher event recall, lower thresholds.",
+    "grid": [
+      0.0,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.975,
+      0.99,
+      0.995,
+      0.999,
+      1.0
+    ],
+    "test_used": false,
+    "single_clip_decisions": true,
+    "note": "Development metrics on validation reused for early stopping, model selection and threshold fitting. Not an independent test."
+  },
+  "calibration": {
+    "thresholds": {
+      "other": 0.0,
+      "door_knock": 0.5,
+      "doorbell": 0.6,
+      "alarm": 0.85,
+      "baby_cry": 0.0
+    },
+    "both_targets_met": false,
+    "macro_f1": 0.8728422837898192,
+    "event_recall": 0.8275862068965517,
+    "false_alerts": 14,
+    "fa_per_hour": 14.447375006557214,
+    "full_goal_states": 0,
+    "recall_floor_states": 50,
+    "minimum_hits": 120,
+    "events": 145
+  },
+  "original_D0_reproduction": {
+    "max_probability_delta": 0.0011786818504333496,
+    "argmax_differences": 0
+  },
+  "scope": "Validation candidate from job 243. Live notification filters are separate."
+}

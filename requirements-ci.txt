@@ -1,0 +1,13 @@
+# CPU wheels for torch are installed separately via the PyTorch CPU index.
+-r requirements-wireless.txt
+ruff==0.12.10
+pytest==9.2.0
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+scikit-learn==1.9.1
+soundfile==0.14.0
+librosa==0.11.0
+tqdm==4.70.2
+PyYAML==6.0.2
+h5py==3.16.0

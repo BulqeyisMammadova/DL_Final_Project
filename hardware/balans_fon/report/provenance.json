@@ -1,0 +1,63 @@
+{
+  "job": 243,
+  "split": "val",
+  "test_used": false,
+  "results_sha256": "8b654c069f4fb6ec3aa05219aab1e0cfc6ca652bc0af88da4f9cd51bcfbb42c4",
+  "training_package_sha256": "da08750759665492e7fc6291adfd23fd5d512ce80e03383dbf65c4926c036010",
+  "validation_rows": 2782,
+  "training_clips": 3842,
+  "yamnet_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "source_sha256": {
+    "manifest/data_manifest.csv": "2946fe838c451d7d879ae15fe3e267e7d9219b63f512223bb371102df25d8f07",
+    "manifest/noise_manifest.csv": "d55a09c7bdf4dcc842516d997f49c4632bf5263c08a0fdea2b3ba9c26585219f",
+    "manifest/robust_val.csv": "eb33e8cbc416fbca77aa47def73d887ee8fde3716bdc2679f918b578dc8d036e",
+    "src/eval/make_robust_set.py": "78326541fc4db3b9882441b1de37334455f4a1fdf639603b78dfeed6d188506a"
+  },
+  "hyperparameters": {
+    "epochs": 30,
+    "lr": 0.001,
+    "patience": 5,
+    "batch_size": 32,
+    "training_recipe": "Adam. Clean val macro-F1 early stopping. CE weight = (N / (5*n_class)) ** power.",
+    "noise": "Training only. Fixed view per clip at 20,10 or 0 dB. Equal environment probabilities. Use original or mixed with 50% probability per epoch. Paired seeds. W1 validation protocol unchanged.",
+    "train_mixing_seed": 1304,
+    "validation_mixing_seed": 42
+  },
+  "selected_variant": {
+    "power": 0.5,
+    "noise": true
+  },
+  "hashes": {
+    "protocol.json": "19491af20d6027e602ff873e2f347fd7dbd714f6518f411650b2b9cef8792e99",
+    "candidate.json": "8f110d32eb61a1b62e4b78c4e0c485de478e1d79d15c2b14506c261d58a5b16b",
+    "mix_plan.csv": "879c2da912eaa69772729f4d38d43b47cdff4e1235ca57dff26862ee7ced41b8",
+    "noise_sha256.json": "0e86d0484e5ab35cea9655dc3079a344dbf9faaea5e6549a188ee6014a4928c3",
+    "Orijinal_seed17/predictions_robust_val.csv": "c696ed32a74c4bf00e45f7d588a1aedf2ea2c81cd4d2e81ab8f50c06075be8fe",
+    "Orijinal_seed42/predictions_robust_val.csv": "a1b1cdda3f3886f5775f9ef39e3336544498104c2447279fe744812227ba49aa",
+    "Orijinal_seed2026/predictions_robust_val.csv": "98b6dd26c12c193f480ab7403f0a8b183869abece3107e1ab837d63370393448",
+    "Balans_seed17/predictions_robust_val.csv": "83ebab89754a82fff60a40a6f6e20c324a58119b41b3cb0f2f7746ce440157ca",
+    "Balans_seed42/predictions_robust_val.csv": "ff832aa1731d961e58ec441f2b8cb63a7ccad2a45c7d414884d8104602da9389",
+    "Balans_seed2026/predictions_robust_val.csv": "6e5599931735a061c1c93cc9bc014d54840d231bf620245824146398062ae885",
+    "Fon_seed17/predictions_robust_val.csv": "e0f5ed1572ddececc7cc08d3a304ab03bfa7c7f68de8d7c0c332ac8f590f2402",
+    "Fon_seed42/predictions_robust_val.csv": "213e62f1eda5171ab493e84f06fc74438348e0d71f3436df1ee3502409de2ec8",
+    "Fon_seed2026/predictions_robust_val.csv": "3379771b1c318b1d5fd6cb66b1de2163284c9c26e8778a4cbdc46b1fafba11b0",
+    "Balans+Fon_seed17/predictions_robust_val.csv": "dd5defb05594165ecc138121358ad004503346a081d6e74d38964c801e84c9ce",
+    "Balans+Fon_seed42/predictions_robust_val.csv": "c0fa24a30fa2bc27081aaa045ea600c573771fc31e1ef0dd30f718993d6ed633",
+    "Balans+Fon_seed2026/predictions_robust_val.csv": "3dfe870b029a509c3e70681cae8fc5d3d9bce6b5d0288809579ab6b0d986f55c",
+    "Orijinal/predictions_robust_val.csv": "7119e611506b17a247156f47e255852267e391c77cac482deda4598d70d42324",
+    "Balans/predictions_robust_val.csv": "95fef66b6fc1b5803c9a99897b637165b2fb2ce2b86e05112543a3b377186008",
+    "Fon/predictions_robust_val.csv": "aeee1ef2196bf7637d1463f8d8b913f293044cea642f2bac8d1cc6988f56bcfe",
+    "Balans+Fon/predictions_robust_val.csv": "33c2a47e773738fb6aa2b7924447ad62ecd8fc4470ad952e5d849d3dd3ebf707",
+    "Hədlər/predictions_robust_val.csv": "f51a167716196f06ca6e0183ce55f312529e313c92eb2e6aea1fb620f0a37177"
+  },
+  "artifacts": {
+    "weights/BalansFon_seed17.pt": "90da5af8cffc6127bf4b236dbe48c2afb7d22ec47daf9c37e53776aa39ac036c",
+    "weights/BalansFon_seed42.pt": "ab27c186764824ac361a1ff7bec7012d29642023625d4a186171d8c9b01c8201",
+    "weights/BalansFon_seed2026.pt": "7ad08210f81faf0f580c26ec40090dd8c4cc6932886db573b8f73416d04dad77",
+    "report/candidate.json": "cd649241c05c53af151b0ab54727788d51d5d64c3135ea74a38bcd80aabd03c1",
+    "report/comparison.csv": "af802e62ed0e5df5d1667eda5b3cede4c977976371f24b41d0a6d3050c92d663",
+    "report/metrics.csv": "7c54b2bd6fbc25bdbb9f0618d9b223e1b3ad69a095beeb6d6805ff0c7092b601",
+    "report/per_class.csv": "fe6427385e7cf1c9f79c6bb38bc16b23fa15446ad28062dc7d43d127a2720e0d"
+  },
+  "audit": "Recomputed from saved probabilities. No independent test, new inference or device measurement."
+}

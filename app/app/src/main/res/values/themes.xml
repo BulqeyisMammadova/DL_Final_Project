@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.HomeSound" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#EFF3F8</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowBackground">#EFF3F8</item>
+        <item name="android:colorAccent">#085BEA</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

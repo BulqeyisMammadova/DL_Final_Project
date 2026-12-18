@@ -1,0 +1,48 @@
+name: HomeSound CPU and transport
+
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements-ci.txt
+            requirements-wireless.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install -r requirements-ci.txt
+          python -m pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip check
+      - name: Lint
+        run: |
+          python -m ruff check --select E9,F63,F7,F82 src tests hardware tools
+          python -m ruff check tools/benchmark_w45.py tools/verify_final_w45.py tests/test_w45_cpu.py hardware/backend.py hardware/test_delivery.py hardware/conftest.py
+      - name: CPU, data, alerts, loopback MQTT and mocked ntfy
+        run: |
+          python -m pytest tests hardware -q -rs
+          python hardware/air_qa/check.py
+          node hardware/test_threshold.cjs
+          node hardware/test_knock.cjs
+      - name: Isolated Python backend
+        run: |
+          docker build -t homesound-bridge:ci .
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=8m --cap-drop ALL homesound-bridge:ci --smoke

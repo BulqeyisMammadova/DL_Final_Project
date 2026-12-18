@@ -1,0 +1,57 @@
+{
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "python": "3.11.5",
+  "logical_cpus": 16,
+  "simulation": true,
+  "heads": {
+    "torch": "2.15.0+cpu",
+    "threads": 1,
+    "warmup": 50,
+    "seed": 42,
+    "shape": [
+      1,
+      12,
+      1024
+    ],
+    "valid_patches": 9,
+    "weights": "random initialization, timing only",
+    "models": {
+      "MeanMLP": {
+        "n": 500,
+        "median_ms": 0.1264,
+        "p95_ms": 0.151,
+        "trainable": 263685,
+        "parameter_bytes": 1054740
+      },
+      "AttentionMLP": {
+        "n": 500,
+        "median_ms": 0.2704,
+        "p95_ms": 0.3107,
+        "trainable": 526342,
+        "parameter_bytes": 2105368
+      }
+    }
+  },
+  "device": {
+    "packet_loss_pct": null,
+    "audio_latency_ms": null,
+    "watch_latency_ms": null
+  },
+  "worker": {
+    "n": 60,
+    "median_ms": 31.3,
+    "p95_ms": 37.2,
+    "modelBytes": 16033596,
+    "compressedBytes": 14966334,
+    "model_sha256": "4da8993943a3522102d8f86d3ab700cec00e63d41b0ee15ea88adfe328ce3e19",
+    "browser": "headless_shell.exe",
+    "version": "141.0.7390.37",
+    "warmup": 10,
+    "profile": "live",
+    "input": "repeated synthetic PCM16 15600, seed 42",
+    "metric": "live worker step, one embedding + rolling three-patch classification",
+    "peak_browser_rss_bytes": 607948800,
+    "memory": "sum of isolated browser processes, sampled ~20 ms including load; shared pages can be counted twice"
+  }
+}

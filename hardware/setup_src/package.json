@@ -1,0 +1,14 @@
+{
+  "name": "homesound-wifi-builder",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "esbuild": "^0.25.12",
+    "esptool-js": "^0.7.1"
+  },
+  "private": true
+}
