@@ -1,0 +1,106 @@
+{
+  "pred_file": "runs/final/W3_Free/predictions_robust_test.csv",
+  "manifest": "manifest/robust_test.csv",
+  "threshold": null,
+  "by_condition": [
+    {
+      "condition": "clean",
+      "n": 1124,
+      "false_alerts": 34,
+      "background_hours": 2.087,
+      "fa_per_hour": 16.29,
+      "macro_f1": 0.803,
+      "event_recall": 0.77,
+      "recall_door_knock": 0.811,
+      "recall_doorbell": 0.541,
+      "recall_alarm": 0.742,
+      "recall_baby_cry": 0.873
+    },
+    {
+      "condition": "snr20",
+      "n": 1124,
+      "false_alerts": 31,
+      "background_hours": 2.087,
+      "fa_per_hour": 14.86,
+      "macro_f1": 0.753,
+      "event_recall": 0.643,
+      "recall_door_knock": 0.489,
+      "recall_doorbell": 0.459,
+      "recall_alarm": 0.871,
+      "recall_baby_cry": 0.891
+    },
+    {
+      "condition": "snr10",
+      "n": 1124,
+      "false_alerts": 24,
+      "background_hours": 2.087,
+      "fa_per_hour": 11.5,
+      "macro_f1": 0.669,
+      "event_recall": 0.465,
+      "recall_door_knock": 0.222,
+      "recall_doorbell": 0.432,
+      "recall_alarm": 0.839,
+      "recall_baby_cry": 0.673
+    },
+    {
+      "condition": "snr0",
+      "n": 1124,
+      "false_alerts": 20,
+      "background_hours": 2.087,
+      "fa_per_hour": 9.59,
+      "macro_f1": 0.5,
+      "event_recall": 0.244,
+      "recall_door_knock": 0.089,
+      "recall_doorbell": 0.297,
+      "recall_alarm": 0.548,
+      "recall_baby_cry": 0.291
+    },
+    {
+      "condition": "noise_only",
+      "n": 127,
+      "false_alerts": 2,
+      "background_hours": 0.49,
+      "fa_per_hour": 4.08,
+      "macro_f1": null,
+      "event_recall": null,
+      "recall_door_knock": null,
+      "recall_doorbell": null,
+      "recall_alarm": null,
+      "recall_baby_cry": null
+    }
+  ],
+  "noise_only_by_env": [
+    {
+      "environment": "fan",
+      "clips": 20,
+      "hours": 0.085,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 37,
+      "hours": 0.122,
+      "false_alerts": 2,
+      "fa_per_hour": 16.33,
+      "most_common_false": "doorbell:2"
+    },
+    {
+      "environment": "street",
+      "clips": 36,
+      "hours": 0.164,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 34,
+      "hours": 0.118,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    }
+  ]
+}
