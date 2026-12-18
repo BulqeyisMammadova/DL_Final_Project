@@ -1,0 +1,6 @@
+true/predicted,other,door_knock,doorbell,alarm,baby_cry
+other,489,27,8,9,9
+door_knock,4,35,0,0,0
+doorbell,5,0,24,2,0
+alarm,0,0,1,20,0
+baby_cry,3,0,0,0,51

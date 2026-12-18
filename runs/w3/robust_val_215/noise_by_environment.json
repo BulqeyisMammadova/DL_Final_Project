@@ -1,0 +1,410 @@
+{
+  "C0_seed42": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 4,
+      "fa_per_hour": 82.38,
+      "most_common_false": "doorbell:2, baby_cry:1, door_knock:1"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 1,
+      "fa_per_hour": 22.96,
+      "most_common_false": "baby_cry:1"
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 2,
+      "fa_per_hour": 97.18,
+      "most_common_false": "baby_cry:2"
+    }
+  ],
+  "D0_seed17": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 1,
+      "fa_per_hour": 20.59,
+      "most_common_false": "doorbell:1"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 1,
+      "fa_per_hour": 48.59,
+      "most_common_false": "door_knock:1"
+    }
+  ],
+  "D1_seed17": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 2,
+      "fa_per_hour": 41.19,
+      "most_common_false": "doorbell:2"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 1,
+      "fa_per_hour": 48.59,
+      "most_common_false": "door_knock:1"
+    }
+  ],
+  "D0_seed42": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 2,
+      "fa_per_hour": 41.19,
+      "most_common_false": "doorbell:2"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 1,
+      "fa_per_hour": 48.59,
+      "most_common_false": "door_knock:1"
+    }
+  ],
+  "D1_seed42": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 2,
+      "fa_per_hour": 41.19,
+      "most_common_false": "doorbell:2"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 1,
+      "fa_per_hour": 48.59,
+      "most_common_false": "door_knock:1"
+    }
+  ],
+  "D0_seed2026": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 1,
+      "fa_per_hour": 20.59,
+      "most_common_false": "doorbell:1"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 1,
+      "fa_per_hour": 48.59,
+      "most_common_false": "door_knock:1"
+    }
+  ],
+  "D1_seed2026": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 3,
+      "fa_per_hour": 61.78,
+      "most_common_false": "doorbell:2, alarm:1"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    }
+  ],
+  "D0_ensemble": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 1,
+      "fa_per_hour": 20.59,
+      "most_common_false": "doorbell:1"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 1,
+      "fa_per_hour": 48.59,
+      "most_common_false": "door_knock:1"
+    }
+  ],
+  "D1_ensemble": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 2,
+      "fa_per_hour": 41.19,
+      "most_common_false": "doorbell:2"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 1,
+      "fa_per_hour": 48.59,
+      "most_common_false": "door_knock:1"
+    }
+  ],
+  "blend": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 2,
+      "fa_per_hour": 41.19,
+      "most_common_false": "doorbell:2"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 1,
+      "fa_per_hour": 48.59,
+      "most_common_false": "door_knock:1"
+    }
+  ],
+  "knock": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 2,
+      "fa_per_hour": 41.19,
+      "most_common_false": "doorbell:2"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    }
+  ],
+  "free": [
+    {
+      "environment": "fan",
+      "clips": 6,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "kitchen",
+      "clips": 13,
+      "hours": 0.049,
+      "false_alerts": 2,
+      "fa_per_hour": 41.19,
+      "most_common_false": "doorbell:2"
+    },
+    {
+      "environment": "street",
+      "clips": 8,
+      "hours": 0.044,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    },
+    {
+      "environment": "tv_speech",
+      "clips": 7,
+      "hours": 0.021,
+      "false_alerts": 0,
+      "fa_per_hour": 0.0,
+      "most_common_false": ""
+    }
+  ]
+}
