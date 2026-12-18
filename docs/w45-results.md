@@ -26,7 +26,7 @@ A0 üçün 17, 42 və 2026 başlanğıc dəyərlərində təmiz macro-F1 müvafi
 
 [Slurm 243 nəticələri](../hardware/balans_fon/report/comparison.csv) üzrə təmiz validation-da 687 klipdən 648-i düzgün təsnif olunub. Macro-F1 87,28% olub. 145 hədəfdən 120-si aşkarlanıb. 0,969 saat fonda 14 yanlış bildiriş qeydə alınıb. **82,76% aşkarlama və saatda 14,45 yanlış bildiriş** layihənin ən azı 85% və saatda ən çox 2 yanlış bildiriş hədəflərinə çatmır. Bu ölçmə tam kliplərə və validation hədlərinə aiddir.
 
-Canlı profil qapı döyülməsində 2,5 saniyə ərzində ən azı üç zərbə və iki model qərarı tələb edir. Döyülmə həddi 50%, zəng 90%, alarm 85%, körpə ağlaması 75%-dir. Hər sinif üzrə fasilə 5 saniyədir. `other` bildiriş yaratmır. Eyni hadisənin təkrar qəbulu, fasilənin 4,999 və 5,000 saniyə sərhədləri, yeni sessiyada köhnə paketlərin və gecikmiş hadisələrin rəddi sınaqdan keçdi.
+Canlı profil qapı döyülməsində 2,5 saniyə ərzində ən azı üç zərbə və iki model qərarı tələb edir. Döyülmə həddi 50%, zəng 90%, alarm 85%, körpə ağlaması 90%-dir. Hər sinif üzrə fasilə 5 saniyədir. `other` bildiriş yaratmır. Eyni hadisənin təkrar qəbulu, fasilənin 4,999 və 5,000 saniyə sərhədləri, yeni sessiyada köhnə paketlərin və gecikmiş hadisələrin rəddi sınaqdan keçdi.
 
 ## CPU ölçməsi
 

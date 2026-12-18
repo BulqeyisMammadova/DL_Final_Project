@@ -75,7 +75,8 @@ def run(pc, phone, https):
             desk.wait_for_selector('#liveMode:enabled', state='attached')
             assert desk.is_checked('#liveMode')
             meters=desk.locator('#scores .meter')
-            assert 'Hədd 75%' in meters.nth(4).inner_text()
+            assert 'Hədd 90%' in meters.nth(4).inner_text()
+            assert 'Körpə ağlaması 90%' in desk.inner_text('#filterHint')
             assert 'Hədd 85%' in meters.nth(3).inner_text()
             assert 'Hədd 90%' in meters.nth(2).inner_text()
             assert '3+ zərbə' in meters.nth(1).inner_text()
@@ -89,7 +90,8 @@ def run(pc, phone, https):
             assert 'Hədd 85%' in meters.nth(3).inner_text()
             assert 'Hədd' not in meters.nth(4).inner_text()
             desk.click('#liveMode')
-            assert 'Hədd 75%' in meters.nth(4).inner_text()
+            assert 'Hədd 90%' in meters.nth(4).inner_text()
+            assert 'Körpə ağlaması 90%' in desk.inner_text('#filterHint')
             assert 'Hədd 90%' in meters.nth(2).inner_text()
             assert '3+ zərbə' in meters.nth(1).inner_text()
             screen = browser.new_page(viewport={'width': 1280, 'height': 800})
@@ -153,7 +155,7 @@ def run(pc, phone, https):
             before = json.loads(call(phone, 'events'))['cursor']
             state(label=1, score=.999)
             state(label=2, score=.89999)
-            state(label=4, score=.74999999, profile='live')
+            state(label=4, score=.89999999, profile='live')
             state(label=3, score=.84999999, profile='live')
             assert state()['last'] == 0
             https.assert_not_called()

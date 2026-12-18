@@ -7,11 +7,11 @@ Bu bölmə `hardware/` daxilindəki Balans+Fon versiyasına aiddir. Tələblər 
 Repo kökündə PowerShell əmrləri
 
 ```powershell
-py -3 hardware/import_release.py "$HOME\Downloads\HS_Bark.zip"
+py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_Bark_90.zip"
 .\hardware\BASLA.cmd
 ```
 
-İmport proqramı `pc/app.html`, `pc/setup.html` və `pc/doorbell.wav` fayllarının SHA-256 dəyərlərini yoxlayır. V3.4–V3.4.2 buraxılışlarının tanınan köhnə panelini yeniləməzdən əvvəl onun yerli ehtiyat nüsxəsini saxlayır. Dəyişdirilmiş fayl tanınmırsa, onu repodan kənara köçür və importu yenidən başlat. Hazır arxiv, telefon linkləri, cütləşmə məlumatları, Bark cihaz açarı, yaddaş nüsxələri və ev səsləri təhvilə daxil edilməməlidir.
+Arxivdə təsdiqlənmiş `results.html` varsa, qrafiklər yalnız kompüterdə “Nəticələr” düyməsindən açılır. Mövcud hesabatın üzərinə yazılmır. İmport proqramı `pc/app.html`, `pc/setup.html` və `pc/doorbell.wav` fayllarının SHA-256 dəyərlərini yoxlayır. V3.4–V3.4.3 buraxılışlarının tanınan köhnə panelini yeniləməzdən əvvəl onun yerli ehtiyat nüsxəsini saxlayır. Dəyişdirilmiş fayl tanınmırsa, onu repodan kənara köçür və importu yenidən başlat. Hazır arxiv, telefon linkləri, cütləşmə məlumatları, Bark cihaz açarı, yaddaş nüsxələri və ev səsləri təhvilə daxil edilməməlidir.
 
 1. NodeMCU üçün 2.4 GHz tələb olunur. Əvvəldən cütləşdirilmiş lövhəyə enerji ver. Safari üçün PC və telefon eyni lokal şəbəkədə olmalıdır. İlk qoşulma üçün [ayrıca qayda](../hardware/README.md) var. Bu yoxlamalar firmware yazmır.
 2. PC panelində düzgün Wi-Fi adapterini seç. Yerli animasiya üçün iPhone-da yeni sessiyanı Safari ilə aç və ekranı aktiv saxla. **MQTT-ni yoxla** vasitəsilə bağlantı cavabını yoxla. Sınaq hadisəsi tarixçəyə düşmür.

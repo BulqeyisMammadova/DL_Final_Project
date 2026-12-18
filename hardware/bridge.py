@@ -38,7 +38,7 @@ NAMES=('other','door_knock','doorbell','alarm','baby_cry')
 # Winning-class floors, checked again on the PC before MQTT and rounding.
 PROFILES={
     'validation': ((0,.50,.60,.85,0), 'D0-243-BalansFon-validation'),
-    'live': ((0,.50,.90,.85,.75), 'D0-243-BalansFon-live'),
+    'live': ((0,.50,.90,.85,.90), 'D0-243-BalansFon-live'),
 }
 TYPES={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'}
 FLOW_CSP="default-src 'none';connect-src 'self';img-src 'self';script-src 'self';style-src 'self';font-src 'self';base-uri 'none';form-action 'none';frame-ancestors 'none'"
@@ -441,6 +441,19 @@ def start(ip,configure=False):
         url=f'http://{ip}:{lan.server_port}{lan_base}'
         private={'setup.html':(HOME/'pc'/'setup.html').read_bytes(),'index.html':html.replace(b'__LANADDR__',f'{ip}:{lan.server_port}'.encode()),'pair.svg':qrsvg(url)}
         private['display.html']=(HOME/'ONIZLEME.html').read_bytes()
+        report = HOME / 'results.html'
+        if report.is_file() and not report.is_symlink() and report.stat().st_size <= 2_000_000:
+            from hashlib import sha256
+            from import_release import REPORTS
+            payload = report.read_bytes()
+            if sha256(payload).hexdigest() in REPORTS:
+                csp = (b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
+                       b'script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; '
+                       b'font-src data:; base-uri \'none\'; form-action \'none\'">')
+                private['results.html'] = payload.replace(b'<head>', b'<head>' + csp, 1)
+                anchor = b'<div class="tags">Balans+Fon'
+                button='''<a id="hsResults" href="results.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid #b0cfc9;background:#fff;color:#00695e;padding:8px 14px;border-radius:12px;font-weight:650;line-height:1.3" aria-label="Nəticələri yeni vərəqdə aç"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="none"><path d="M3 3v14h14M7 13v-3m4 3V5m4 8V8"/></svg>Nəticələr<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m3 13 10-10M4 3h9v9"/></svg></a>'''.encode()
+                private['index.html'] = private['index.html'].replace(anchor, button + anchor, 1)
         desk=LocalHTTP(('127.0.0.1',0),handler(link,desk_base,private,True))
         pc=f'http://127.0.0.1:{desk.server_port}{desk_base}'
         for srv in (lan,desk):threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -483,11 +496,12 @@ def check_dashboard():
     from bf_weights import MODEL_SHA
     dashboard=HOME/'pc'/'app.html'
     if not dashboard.is_file():
-        raise RuntimeError('HomeSound paneli tapılmadı. HS_Bark.zip faylını ayrıca qovluğa çıxar.')
+        raise RuntimeError('HomeSound paneli tapılmadı. HomeSound_Bark_90.zip faylını ayrıca qovluğa çıxar.')
     data=dashboard.read_bytes()
     if MODEL_SHA.encode('ascii') not in data:
-        raise RuntimeError('Balans+Fon modeli tapılmadı. HS_Bark.zip faylını ayrıca qovluğa çıxar.')
-    if b'id="wsKey"' not in data or b'id="wsEnable"' not in data:
+        raise RuntimeError('Balans+Fon modeli tapılmadı. HomeSound_Bark_90.zip faylını ayrıca qovluğa çıxar.')
+    if (b'id="wsKey"' not in data or b'id="wsEnable"' not in data
+            or b'live:[0,.5,.9,.85,.75]' in data):
         from import_release import upgrade_dashboard
         upgrade_dashboard(dashboard, data)
 

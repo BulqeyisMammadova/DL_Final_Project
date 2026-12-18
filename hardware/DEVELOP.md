@@ -11,7 +11,7 @@ This is a standalone Windows test package. The ESP8266 sources, Balans+Fon brows
 
 ## Rebuild notes
 
-The two prebuilt PC HTML pages are bundled in `HS_Bark.zip`. For a Git checkout, [import the release assets](README.md#windows-quick-start) first. The following commands are for developers. Build tools are unnecessary for an ordinary test.
+The two prebuilt PC HTML pages are bundled in `HomeSound_Bark_90.zip`. For a Git checkout, [import the release assets](README.md#windows-quick-start) first. The following commands are for developers. Build tools are unnecessary for an ordinary test.
 
 - Compile firmware/HomeSoundWiFi with ESP8266 Arduino core 3.1.2 and esp8266:esp8266:nodemcuv2:xtal=160,eesz=4M2M. The firmware SHA-256 in this version is a638274fafd798ba812670043cd68ee67179b22483d7b6ac379c734079c85644.
 - Use npm ci in setup_src. From the package root run python setup_src/build.py with the path to the trusted compiled .ino.bin as an argument. The output embeds the new digest and file size.

@@ -14,6 +14,7 @@ __pycache__/
 node_modules/
 *.wav
 pc/app.html
+/results.html
 pc/setup.html
 .DS_Store
 setup_src/qa_setup.html

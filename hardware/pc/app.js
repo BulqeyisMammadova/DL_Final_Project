@@ -21,7 +21,7 @@ function applyProfile(){
  profile=u.validationMode.checked?'validation':'live';
  u.profileTitle.textContent=profile==='live'?'Canlı':'Model hədləri';
  u.filterHint.textContent=profile==='live'
-  ?'Qapı zəngi 90% · Körpə ağlaması 75% · 2,5 saniyədə ən azı 3 zərbə'
+  ?`Qapı zəngi ${Math.round(gates.live[2]*100)}% · Körpə ağlaması ${Math.round(gates.live[4]*100)}% · 2,5 saniyədə ən azı 3 zərbə`
   :'Qapı zəngi 60% · Körpə ağlaması üçün əlavə hədd yoxdur · Tək zərbə də bildiriş yarada bilər';
  meters.forEach((m,i)=>{
   const badge=m.querySelector('small'),minimum=gates[profile][i];
