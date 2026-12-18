@@ -1,0 +1,64 @@
+{
+  "model": "W3-215-D0D1-free",
+  "rule": "free",
+  "version": "5class-v1",
+  "scope": "offline full-precision clip classification",
+  "encoder": "YAMNet",
+  "sample_rate_hz": 16000,
+  "channels": 1,
+  "classes": [
+    "other",
+    "door_knock",
+    "doorbell",
+    "alarm",
+    "baby_cry"
+  ],
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "heads": {
+    "D0": "MeanMLP",
+    "D1": "MeanMaxMLP"
+  },
+  "ensemble": "mean of 3 softmax vectors per family",
+  "blend": {
+    "D0": 0.1,
+    "D1": 0.9
+  },
+  "thresholds": {
+    "other": 0,
+    "door_knock": 0.7,
+    "doorbell": 0,
+    "alarm": 0.8,
+    "baby_cry": 0.75
+  },
+  "decision": "if max(blend) < rule[argmax(blend)], emit other, else argmax(blend)",
+  "fallback_class_id": 0,
+  "tie_break": "lowest class id",
+  "selection": {
+    "thresholds_fit_on": "clean val only",
+    "validation_protocol": "runs/w3/robust_val_215/protocol.json",
+    "test_used_for_selection": false
+  },
+  "test": {
+    "manifest": "manifest/robust_test.csv",
+    "manifest_sha256": "8b1af785e9f90eb5ac2162b5f2963e7a90a22a1fe4496acea45c83e60224eb81",
+    "data_revision": "e78fb5be1e8be635150fab0bc68416c302bcfe3f",
+    "rows": 4623,
+    "scorer": "runs/w3/robust_val_215/reproduce/score_robust.py",
+    "scorer_sha256": "e5eafcd009cc7b5bf242f8c1ed90615973e64c7a782eaa3dc71cdb9e5aff7ad0",
+    "apply_additional_threshold": false
+  },
+  "yamnet_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "checkpoint_sha256": {
+    "D0_seed17": "8c43266d2d6e8480c7982a338c067de0f14ef850ecf5ec8b7939b07ef25e19f2",
+    "D1_seed17": "ec3a0632c0d0be0ca4074e161500921e3e92eff23e11ca10471b3a52f7a80793",
+    "D0_seed42": "d1bca5c0452eeb01276c1c02d0df8b1f92cf915ca31f4814947d0d659232d753",
+    "D1_seed42": "ac6fe534963bfac824d4de685cd36ff360fdeb5063a2847078721e7926cb6937",
+    "D0_seed2026": "e05c4885de99dc7c4217111165364441ec26b1d82ccdb59bc729bfa791440144",
+    "D1_seed2026": "2c8af9f8d8fc335aab43c29d0237fb25c6d2aaf9cf4468390b4227fcd62b8b50"
+  },
+  "deployment_note": "V3.3 plus adds a 0.90 doorbell floor and a temporal knock filter. These live filters and the 14-bit browser weights are outside the offline Free test."
+}
