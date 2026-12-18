@@ -29,6 +29,7 @@ See [OXU.txt](OXU.txt) for Azerbaijani instructions, troubleshooting and privacy
 | firmware/HomeSound_Plotter | Microphone level diagnostics at 115200 baud |
 | diagnostics/HomeSound_Live.ps1 | Windows graph for Plotter on COM6 |
 | diagnostics/usb | Original W4 USB backup, provisioning and WAV recorder source |
+| [wifi_test](wifi_test/README.md) | Standalone Wi-Fi check, USB picker regression test and MQTT handoff |
 | air.py, bridge.py, mqt | UDP reception, PC controls, MQTT transport and phone event feed |
 | pc, setup_src, flow | Browser inference, USB setup and iPhone receiver |
 
@@ -38,4 +39,4 @@ For a fresh board, back up the original image and use Arduino IDE to compile the
 
 ## Validation
 
-From this folder run `python -m unittest mqt.test_tcp`. See [DEVELOP.md](DEVELOP.md) for the optional UDP and browser tests. The workflow has been exercised on a local test peer with recorded audio. Real wireless capture, Safari on the phone, and physical notification delivery need a device test.
+From this folder run `python -m unittest mqt.test_tcp`. See [DEVELOP.md](DEVELOP.md) for the optional UDP and browser tests. On 18 December 2026 the operator confirmed wireless discovery, the MQTT connection check and an iPhone alert matching a live sound. See the [Wi-Fi and MQTT test procedure](wifi_test/README.md) for the steps and limits of that check.
