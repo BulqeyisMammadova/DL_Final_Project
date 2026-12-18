@@ -1,0 +1,9 @@
+{
+    "model_id": "C0",
+    "run_id": "C0_weighted_seed2026",
+    "best_epoch": 14,
+    "best_val_macro_f1": 0.6630554188161778,
+    "last_epoch": 21,
+    "early_stopped": true,
+    "smoke_test": false
+}

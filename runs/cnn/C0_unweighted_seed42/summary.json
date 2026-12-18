@@ -1,0 +1,9 @@
+{
+    "model_id": "C0",
+    "run_id": "C0_unweighted_seed42",
+    "best_epoch": 23,
+    "best_val_macro_f1": 0.7430369036270961,
+    "last_epoch": 30,
+    "early_stopped": true,
+    "smoke_test": false
+}
