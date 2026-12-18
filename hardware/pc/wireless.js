@@ -13,7 +13,7 @@ export async function wireless({signal,onFrame,onGap,onWait}){
  const watch=setInterval(()=>{
    if(!last||performance.now()-last>420) {
     gap('Wi-Fi axınında fasilə');
-    if(performance.now()-(last||start)>4800)onWait(stats.invalid&&stats.frames===0?'Səsin doğruluğu təsdiqlənmədi. Wi-Fi ayarlarını yenilə.':'Lövhə gözlənilir. Enerjini, 2,4 GHz Wi-Fi-ı və kompüterin şəxsi şəbəkə icazəsini yoxla.');
+    if(performance.now()-(last||start)>4800)onWait(stats.invalid&&stats.frames===0?'Səsin doğruluğu təsdiqlənmədi. Wi-Fi ayarlarını yenilə.':'Səs axını gözlənilir. Yuxarıda ESP8266 sətrinə və şəbəkə yoxlamasının nəticəsinə bax.');
    }
  },600);
  try{

@@ -1,3 +1,4 @@
+import {KnockSequence} from './knock.js';
 import {melPatch} from './front.js';
 import {createModel} from './net/model.js';
 // Only apply the correction when one distinct phase of the stream matches
@@ -45,11 +46,21 @@ function makePatch(raw,use){
 function classify(q){
  const scores=Array.from(model.predict(q.map(v=>v.x)));
  if(scores.length!==5||scores.some(s=>!Number.isFinite(s)))throw Error('Model nəticəsi düzgün alınmadı.');
- let label=scores.indexOf(Math.max(...scores));
- if(label===1&&scores[1]<.7)label=0;
- return {scores,label,phase:q[2].phase};
+ const candidate=scores.indexOf(Math.max(...scores));
+ const minimum=candidate===2 ? 0.90 : (candidate===1||candidate===4) ? 0.70 : 0;
+ const blocked=scores[candidate]<minimum;
+ // Retain the raw scores for the meters. Never promote a runner-up.
+ return {scores,label:blocked ? 0 : candidate,blocked:blocked ? candidate : 0,phase:q[2].phase};
 }
-let epoch=-1,idx=-1,context=[];
+let epoch=-1,idx=-1,context=[], knocks;
+function examine(q,sequence,patch,use,final=false){
+ const fresh=q.length ? patch.subarray(15600-7680) : patch;
+ sequence.feed(fresh);
+ if(final)sequence.finishAttack();
+ const u=makePatch(patch,use);
+ q.push(u);if(q.length>3)q.shift();
+ return q.length===3 ? sequence.decide(classify(q)) : null;
+}
 self.onmessage=async ev=>{
  const m=ev.data;
  try{
@@ -60,21 +71,26 @@ self.onmessage=async ev=>{
    self.postMessage({type:'ready'});return;
   }
   if(m.type==='file'){
-   const all=[],q=[]; let slots=0,corrected=0;
+   const all=[],q=[], sequence=new KnockSequence(); let slots=0,corrected=0;
    for(let i=0;i+15600<=m.x.length;i+=7680){
-    const u=makePatch(m.x.subarray(i,i+15600),m.fix);
-    slots++;if(u.phase>=0)corrected++;
-    q.push(u);if(q.length>3)q.shift();
-    if(q.length===3)all.push({...classify(q),at:(i+15600)/16000});
+    const result=examine(q,sequence,m.x.subarray(i,i+15600),m.fix,i+15600+80>m.x.length);
+    slots++;if(q[q.length-1].phase>=0)corrected++;
+    if(result)all.push({...result,at:(i+15600)/16000});
     if(slots%4===0)self.postMessage({type:'progress',epoch:m.epoch,n:slots});
+   }
+   // Include a final partial hop so that a late strike in a short WAV is heard.
+   const end=Math.floor(m.x.length/80)*80, next=sequence.ms*16;
+   if(end>next && end>=30960){
+    sequence.feed(m.x.subarray(next,end));sequence.finishAttack();
+    const tail=[30960,23280,15600].map(offset=>makePatch(m.x.subarray(end-offset,end-offset+15600),m.fix));
+    all.push({...sequence.decide(classify(tail)),at:end/16000});
    }
    self.postMessage({type:'file',all,slots,corrected,epoch:m.epoch});return;
   }
-  if(epoch!==m.epoch||m.index!==idx+1)context=[];
+  if(!knocks||epoch!==m.epoch||m.index!==idx+1){context=[];knocks=new KnockSequence()}
   epoch=m.epoch;idx=m.index;
   const start=performance.now();
-  context.push(makePatch(m.x,m.fix));if(context.length>3)context.shift();
-  const result=context.length===3?classify(context):null;
+  const result=examine(context,knocks,m.x,m.fix);
   self.postMessage({type:'live',epoch,index:idx,result,sourceTime:m.sourceTime,ms:performance.now()-start,clock:m.clock});
  }catch(e){self.postMessage({type:'error',epoch:m.epoch,message:e.message})}
 }

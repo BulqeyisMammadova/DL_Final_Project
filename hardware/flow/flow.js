@@ -15,7 +15,7 @@ const art=(k,c='')=>'<img class="art '+c+'" src="'+k+'.webp" alt="">';
 let active=null,focusTarget=null,receipt=null,pingReceipt=null;
 $('sounds').innerHTML=[2,1,3,4].map(id=>{
  const [,k,name]=kinds[id];
- return '<div class="cell '+k+'"><span>'+name+'</span><em></em>'+art(k)+'<small id="n'+id+'">0 dəfə</small></div>';
+ return '<button type="button" data-preview="'+id+'" class="cell '+k+'" aria-label="'+name+' animasiyasına bax"><span>'+name+'</span><em></em>'+art(k)+'<small id="n'+id+'">0 dəfə</small></button>';
 }).join('');
 function historyView(){
  for(let id=1;id<=4;id++)$('n'+id).textContent=totals[id]+' dəfə';
@@ -36,10 +36,15 @@ function show(e,fresh){
  const [,k,,name]=kinds[e.id];
  $('base').inert=true;
  $('base').setAttribute('aria-hidden','true');
- $('alarm').innerHTML='<section class="alert '+k+'" role="alertdialog" aria-modal="true" aria-labelledby="heading"><div class="wash"></div><div class="alertBody"><div class="ahead">'+brand+'<span class="demo">'+(fresh?'Yeni bildiriş':'Tarixçə')+'</span></div><div class="illustration"><div class="pulse"><i></i><i></i><i></i></div>'+art(k,'liveIcon')+'</div><div class="event"><h1 id="heading">'+name+'</h1><p>'+e.when+'</p></div><div class="info"><div>'+icon('bars')+'W3 modelinin balı<small>'+e.confidence+'</small></div></div><button id="ack" class="cta ack">'+icon('check')+(e.read?'Bağla':'Gördüm')+'</button></div></section>';
+ const preview=!!e.preview;
+ const source=preview?'Önizləmə':fresh?'Yeni bildiriş':'Tarixçə';
+ const detail=preview?'Sınaq görüntüsü · Saata göndərilmir':e.when;
+ const meta=preview?'':'<div class="hs-meter">'+icon('bars')+'Modelin balı <b>'+e.confidence+'</b></div>';
+ const visual='<div class="hs-scene '+k+'"><i class="hs-orbit"></i>'+HSMotion.art(k)+'</div>';
+ $('alarm').innerHTML='<section class="alert '+k+'" role="alertdialog" aria-modal="true" aria-labelledby="heading"><div class="alertBody"><div class="ahead">'+brand+'<span class="demo">'+source+'</span></div><div class="hs-center">'+visual+'<div class="event"><h1 id="heading">'+name+'</h1><p>'+detail+'</p></div>'+meta+'</div><button id="ack" class="cta ack">'+icon('check')+(preview||e.read?'Bağla':'Gördüm')+'</button></div></section>';
  $('ack').focus({preventScroll:true});
  if(fresh)requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(!document.hidden&&active===e)receipt=e.seq;
+  if(!document.hidden&&active===e&&!$('setupWatch').open)receipt=e.seq;
  }));
 }
 function closeCard(read){
@@ -56,7 +61,12 @@ $('history').addEventListener('click',ev=>{
  if(e)show(e,false);
 });
 $('alarm').addEventListener('click',ev=>{if(ev.target.closest('#ack'))closeCard(true)});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeCard(false)});
+$('sounds').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-preview]');if(!b)return;
+ const id=Number(b.dataset.preview);
+ if(kinds[id])show({id,preview:true},false);
+});
+document.addEventListener('keydown' ,ev=>{if(ev.key==='Escape')closeCard(false)});
 const statuses={
  connecting:['Qoşulur…','Kompüter yoxlanılır','Bağlantı gözlənilir'],
  offline:['Əlaqə kəsildi','Wi-Fi bağlantısını yoxla','Yenidən qoşulur…'],
@@ -95,6 +105,7 @@ function accept(data,now){
   if(!latest||row.seq>latest.seq)latest=row;
  }
  if(latest){
+  if($('setupWatch').open)$('setupWatch').close();
   list.sort((a,b)=>b.seq-a.seq);if(list.length>50)list.length=50;
   historyView();show(latest,true);
  }
@@ -134,3 +145,34 @@ window.addEventListener('pageshow',e=>{if(e.persisted)reset(true)});
 window.addEventListener('online',()=>reset(true));
 window.addEventListener('offline',()=>{reset(false);status('offline')});
 reset(true);
+
+// This QR is generated only for the user at the Windows dashboard.
+// Its fragment stays on the phone and is immediately removed from the URL.
+const dialog=$('setupWatch'),field=$('watchCode');
+function openSetup(){
+ const data=location.hash.match(/^#watch=(hs-[0-9a-f]{32})$/);
+ if(!data)return;
+ history.replaceState(null,'',location.pathname);
+ field.value=data[1];
+ $('copyState').textContent='Kodu paylaşma. Kodu bilənlər bildirişləri oxuya və göndərə bilər.';
+ if(!dialog.open)dialog.showModal();
+}
+$('copyCode').onclick=async()=>{
+ const value=field.value;
+ if(!value)return;
+ let success=false;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(value);success=true;
+  }else{
+   field.focus();field.select();field.setSelectionRange(0,value.length);
+   success=document.execCommand('copy');
+  }
+ }catch{}
+ $('copyState').textContent=success?'Kopyalandı. İndi ntfy-ni aç.':'Kodun üzərinə basıb saxla. Hamısını seç və kopyala.';
+};
+field.onclick=()=>{field.select();field.setSelectionRange(0,field.value.length)};
+dialog.onclose=()=>{if(!dialog.open)field.value=''};
+$('watchDone').onclick=()=>dialog.close();
+window.addEventListener('hashchange',openSetup);
+openSetup();

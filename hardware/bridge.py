@@ -19,7 +19,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from mqt import Bus
-from air import Air
+from instance import Instance
+import win_access
+from air import Air, _default_keyfile, _write_key
+from watchpush import WatchPush, valid_choices
 from qrencoder import QRCode, QRErrorCorrectLevel
 
 HOME=Path(__file__).resolve().parent
@@ -27,6 +30,20 @@ PRIVATE=[ipaddress.ip_network(i) for i in ('192.168.0.0/16','172.16.0.0/12','10.
 NAMES=('other','door_knock','doorbell','alarm','baby_cry')
 TYPES={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'}
 FLOW_CSP="default-src 'none';connect-src 'self';img-src 'self';script-src 'self';style-src 'self';font-src 'self';base-uri 'none';form-action 'none';frame-ancestors 'none'"
+
+def confirmed_knock(evidence):
+    """Check the browser's local timing summary before creating an MQTT event."""
+    if type(evidence) is not dict or set(evidence) != {'hits', 'spanMs', 'maxGapMs', 'supportMs'}:
+        return False
+    if any(type(value) is not int for value in evidence.values()):
+        return False
+    gaps = evidence['hits'] - 1
+    span, longest, support = evidence['spanMs'], evidence['maxGapMs'], evidence['supportMs']
+    # One gap must actually equal the reported maximum. All others are >=150 ms.
+    return (gaps >= 2 and 150 <= longest <= 1500 and span <= 2500
+            and longest + (gaps - 1) * 150 <= span <= gaps * longest
+            and 480 <= support <= 1440)
+
 
 def local(ip):
     try: return any(ipaddress.IPv4Address(ip) in n for n in PRIVATE)
@@ -79,12 +96,65 @@ class Link:
         self.stream_lock=threading.Lock()
         self.stream_id=None
         self.air_error=''
+        self.net_note=''
+        self.net_ok=False
         self.air=None
         self.last_label=0
         self.last_check=-100.
         self.pending={}
         self.send_lock=threading.Lock()
+        self.watch=WatchPush()
+        self.symbol_file=_default_keyfile().with_name('watch-symbols.json')
+        choices=None
+        try:
+            with self.symbol_file.open('rb') as f:
+                choices=json.loads(f.read(200))
+        except (OSError,ValueError,RecursionError):
+            pass
+        self.watch.set_choices(choices if valid_choices(choices) else ['symbol']*4)
+        self.watch_lock=threading.Lock()
+        self.watch_topic=None
+        self.watch_url=None
         self.bus=Bus(self.receive)
+
+    def watch_action(self,msg):
+        # All configuration is restricted to the random loopback dashboard.
+        # The subscription name is never served over LAN, including /events.
+        with self.watch_lock:
+            if msg=={'action':'prepare'} or msg=={'action':'rotate'}:
+                if msg['action']=='rotate' and self.watch.status()['enabled']:
+                    raise ValueError()
+                path=_default_keyfile().with_name('watch-topic.txt')
+                topic=''
+                if msg['action']=='prepare' and path.exists():
+                    with path.open('rb') as f:
+                        topic=f.read(40).decode('ascii','ignore').strip()
+                if not re.fullmatch('hs-[a-f0-9]{32}',topic):
+                    topic='hs-'+secrets.token_hex(16)
+                    _write_key(path,topic.encode('ascii'))
+                self.watch_topic=topic
+                return dict(topic=topic,**self.watch.layout(),**self.watch.status())
+            if set(msg)=={'action','topic','consent'} and msg['action']=='enable' and msg['consent'] is True and self.watch_topic and msg['topic']==self.watch_topic:
+                self.watch.enable(self.watch_topic)
+            elif msg=={'action':'disable'}:
+                self.watch.disable()
+            elif ((set(msg)=={'action','style'} and msg['action']=='style') or
+                  (set(msg)=={'action','choices'} and msg['action']=='symbols')):
+                choices=[msg['style']]*4 if 'style' in msg else msg['choices']
+                if not valid_choices(choices):
+                    raise ValueError()
+                _write_key(self.symbol_file,compact(choices))
+                self.watch.set_choices(choices)
+            elif msg=={'action':'health'}:
+                return dict(started=self.watch.check_server(),**self.watch.layout(),**self.watch.status())
+            elif msg=={'action':'probe'} and self.watch.status()['enabled']:
+                return dict(enqueued=self.watch.probe(),**self.watch.layout(),**self.watch.status())
+            elif msg.get('action')=='test' and set(msg)<={'action','sample'} and self.watch.status()['enabled']:
+                return dict(enqueued=self.watch.test(msg.get('sample',0)),**self.watch.layout(),**self.watch.status())
+            else:
+                raise ValueError()
+            return dict(**self.watch.layout(),**self.watch.status())
+
 
     def receive(self,event):
         # Only an event returned by the MQTT subscription reaches the phone.
@@ -96,6 +166,9 @@ class Link:
             else:self.last=self.cursor;self.last_label=event['label_id']
             self.queue.append((old[0],event))
             print('MQTT  homesound/events  '+event.get('label','connection_check')+'  '+str(event['seq']),flush=True)
+
+        if not event.get('test'):
+            self.watch.send(event)
 
     def ping(self):
         with self.send_lock:
@@ -121,10 +194,15 @@ class Link:
                 self.stream_id=None
                 if self.air:self.air.end()
 
-    def publish(self,label,score):
+    def publish(self,label,score,knock=None):
         if type(label) is not int or not 1<=label<=4:raise ValueError()
         if type(score) not in (int,float) or not math.isfinite(score) or not 0<=score<=1:raise ValueError()
         if label==1 and score<.70:raise ValueError()
+        # An older dashboard can submit a single strong prediction with no timing.
+        if label==1 and not confirmed_knock(knock):return
+        # Drop weak doorbell predictions before rounding or consuming the cooldown.
+        if label==2 and score<.90:return
+        if label==4 and score<.70:return
         with self.send_lock:
             now=time.monotonic()
             with self.lock:
@@ -146,13 +224,15 @@ class Link:
         if type(msg)!=dict or type(msg.get('live'))!=bool:raise ValueError()
         if set(msg)=={'live','label','score'} and msg['live']:
             self.publish(msg['label'],msg['score'])
+        elif set(msg)=={'live','label','score','knock'} and msg['live'] and msg['label']==1:
+            self.publish(msg['label'],msg['score'],msg['knock'])
         elif set(msg)=={'live'}:
             with self.lock:self.usb=time.monotonic() if msg['live'] else -100
         else:raise ValueError()
         mqtt=self.bus.ready
         with self.lock:
             return dict(mqtt=mqtt,phone=time.monotonic()-self.phone<3,seen=self.seen,last=self.last,
-                        label=self.last_label,ping=self.ping_sent,checked=self.ping_seen,air=self.air_state())
+                        label=self.last_label,ping=self.ping_sent,checked=self.ping_seen,air=self.air_state(),access=dict(note=self.net_note,ok=self.net_ok),watch=self.watch.status(),watchLayout=self.watch.layout())
 
     def snapshot(self,after=None,seen=None,checked=None):
         now=time.monotonic()
@@ -206,6 +286,19 @@ def handler(link,base,files,pc=False):
             route=self.route()
             if route is None:return self.send(404)
             name,query=route
+            if pc and name=='screen' and not query:
+                with link.lock:
+                    active=time.monotonic()-link.usb < 2.5
+                    opts=link.watch.layout()
+                    data={'last':link.last,'label':link.last_label,'online':active,
+                          'titles':opts['titles'],'texts':opts['texts']}
+                return self.send(200,compact(data),'application/json')
+            if pc and name=='watch.svg':
+                with link.watch_lock:
+                    if not link.watch_topic or not link.watch_url:return self.send(404)
+                    # Fragment is handled client-side, never sent to the phone server.
+                    body=qrsvg(link.watch_url+'#watch='+link.watch_topic)
+                return self.send(200,body,'image/svg+xml')
             if not pc and name=='events':
                 try:
                     args=parse_qs(query,keep_blank_values=True,max_num_fields=3)
@@ -240,7 +333,7 @@ def handler(link,base,files,pc=False):
             finally:link.stop(ident)
         def do_POST(self):
             route=self.route()
-            if not pc or not route or route[1] or route[0] not in ('state','pair','forget','stream','stop','ping'):return self.send(404)
+            if not pc or not route or route[1] or route[0] not in ('state','pair','forget','stream','stop','ping','watch'):return self.send(404)
             op=route[0]
             origin='http://'+self.headers['Host']
             if self.headers.get('Origin')!=origin or self.headers.get('Content-Type')!='application/json' or self.headers.get('Transfer-Encoding'):return self.send(403)
@@ -251,6 +344,7 @@ def handler(link,base,files,pc=False):
                 if type(msg)!=dict:raise ValueError()
                 if op=='state':data=link.pc(msg)
                 elif op=='ping' and not msg:data=link.ping()
+                elif op=='watch':data=link.watch_action(msg)
                 elif op in ('stream','stop') and re.fullmatch('[0-9a-f]{32}',str(msg.get('id',''))):
                     if op=='stream':return self.stream(msg['id'])
                     link.stop(msg['id']);data={'ok':True}
@@ -268,7 +362,40 @@ def handler(link,base,files,pc=False):
             except (RuntimeError,OSError):return self.send(503)
     return Handler
 
-def start(ip):
+def reserve_phone(ip,handler_class):
+    # Bind first to avoid a race with another program taking the QR port.
+    # Never open a firewall rule for an unbound fallback port.
+    for port in (*win_access.PHONE_PORTS,0):
+        server=LocalHTTP((ip,port),handler_class,bind_and_activate=False)
+        try:
+            server.server_bind()
+            return server
+        except OSError:
+            server.server_close()
+            if port==0:raise
+
+def check_access(link,ip,port,udp):
+    if port not in win_access.PHONE_PORTS:
+        link.net_note='Standart telefon portları məşğuldur. Yeni QR kodu sına. Firewall dəyişmədi.'
+        link.net_ok=False
+        return
+    print(f'Windows Firewall yoxlanılır • telefon TCP {port}',flush=True)
+    link.net_note,link.net_ok=win_access.check(ip,port,udp)
+    if link.net_note:print(link.net_note,flush=True)
+
+PORT_BUSY='UDP 4210 məşğuldur. Əvvəlki HomeSound terminalını bağla. Bağlantı avtomatik yoxlanacaq.'
+
+def retry_receiver(link,ip,port):
+    if not link.air or link.air_error!=PORT_BUSY:return
+    try:link.air.reserve()
+    except OSError:return
+    # Do not prompt again after cancellation, a policy failure or a public network.
+    if link.net_ok:check_access(link,ip,port,True)
+    link.air.start()
+    link.air_error=''
+    print('UDP 4210 hazırdır. Wi-Fi ilə başlaya bilərsən.',flush=True)
+
+def start(ip,configure=False):
     if not local(ip):raise ValueError('Ev şəbəkəsinin IPv4 ünvanı lazımdır.')
     link=Link()
     lan_base='/p/'+secrets.token_urlsafe(16)+'/'
@@ -276,24 +403,37 @@ def start(ip):
     public={p.name:p.read_bytes() for p in (HOME/'flow').iterdir() if p.is_file() and p.suffix in TYPES}
     assert 'index.html' in public
     html=(HOME/'pc'/'app.html').read_bytes()
-    link.bus.start()
+    lan=desk=None
     try:
-        link.air=Air(ip)
-        link.air.start()
-    except (RuntimeError,OSError,ValueError):
-        link.air_error='Wi-Fi qəbuledicisi açılmadı. 4210 UDP portunu və proqramın başqa pəncərəsini yoxla.'
-        print(link.air_error)
-    try:
-        try:lan=LocalHTTP((ip,8765),handler(link,lan_base,public))
-        except OSError:lan=LocalHTTP((ip,0),handler(link,lan_base,public))
+        link.bus.start()
+        lan=reserve_phone(ip,handler(link,lan_base,public))
+        if configure:print(f'Kompüter {ip} • iPhone TCP {lan.server_port}',flush=True)
+        try:
+            link.air=Air(ip)
+        except (RuntimeError,OSError,ValueError):
+            link.air_error='Wi-Fi açarı oxunmadı. Eyni Windows hesabında proqramı aç.'
+        if configure and link.air:
+            try:link.air.reserve()
+            except OSError:link.air_error=PORT_BUSY
+        if configure:check_access(link,ip,lan.server_port,not link.air_error)
+        if link.air and not link.air_error:
+            try:link.air.start()
+            except OSError:link.air_error=PORT_BUSY
+        if link.air_error:print(link.air_error,flush=True)
+        lan.server_activate()
         url=f'http://{ip}:{lan.server_port}{lan_base}'
+        link.watch_url=url
         private={'setup.html':(HOME/'pc'/'setup.html').read_bytes(),'index.html':html.replace(b'__LANADDR__',f'{ip}:{lan.server_port}'.encode()),'pair.svg':qrsvg(url)}
+        private['display.html']=(HOME/'ONIZLEME.html').read_bytes()
         desk=LocalHTTP(('127.0.0.1',0),handler(link,desk_base,private,True))
         pc=f'http://127.0.0.1:{desk.server_port}{desk_base}'
         for srv in (lan,desk):threading.Thread(target=srv.serve_forever,daemon=True).start()
         return link,lan,desk,pc,url
     except BaseException:
+        for srv in (desk,lan):
+            if srv is not None:srv.server_close()
         if link.air:link.air.close()
+        link.watch.close()
         link.bus.close()
         raise
 
@@ -308,24 +448,50 @@ def chrome(url):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--choose',action='store_true')
+    p.add_argument('--remove-access',action='store_true')
     args=p.parse_args()
+    with Instance() as app:
+        if app.secondary:
+            if args.remove_access:
+                raise RuntimeError('İcazələri silməzdən əvvəl HomeSound terminalını bağla.')
+            print('HomeSound artıq işləyir. Mövcud səhifə açılır.')
+            return
+        if args.remove_access:
+            message,ok=win_access.check('192.168.0.1',8765,False,remove=True)
+            print(message,flush=True)
+            if not ok:sys.exit(1)
+            return
+        launch(app,args.choose)
+
+def launch(app,choose):
     print('HomeSound   /   Wi-Fi + MQTT + iPhone\nŞəbəkə yoxlanılır…',flush=True)
     ips=addresses()
     if not ips:raise RuntimeError('Wi-Fi tapılmadı. Kompüteri və iPhone-u eyni ev Wi-Fi şəbəkəsinə qoş və yenidən başlat.')
     ip=ips[0]
-    if args.choose and len(ips)>1:
+    if choose and len(ips)>1:
         for i,v in enumerate(ips,1):print(str(i)+'. '+v)
-        ip=ips[int(input('Wi-Fi ünvanının nömrəsini yaz  '))-1]
-    link,lan,desk,pc,url=start(ip)
+        choice=input('Wi-Fi ünvanının nömrəsini yaz  ').strip()
+        if choice not in [str(i) for i in range(1,len(ips)+1)]:
+            raise ValueError('Siyahıdan düzgün nömrəni seç.')
+        ip=ips[int(choice)-1]
+    link,lan,desk,pc,url=start(ip,configure=(os.name=='nt'))
     try:
         print('\nKompüterdə Chrome ilə aç\n'+pc+'\n\niPhone-da Safari üçün ünvan\n'+url+'\n')
         print('Bu pəncərəni bağlama. Bitirəndə Ctrl+C bas. Ünvanları yalnız öz cihazlarında aç.',flush=True)
         if len(ips)>1:print('Yanlış şəbəkə seçilibsə, Ctrl+C bas və SEBEKE.cmd ilə IP seç.')
+        app.requested()
         chrome(pc)
-        while True:time.sleep(.5)
+        retry_at=time.monotonic()+3
+        while True:
+            time.sleep(.5)
+            if app.requested():chrome(pc)
+            if link.air_error==PORT_BUSY and time.monotonic()>=retry_at:
+                retry_receiver(link,ip,lan.server_port)
+                retry_at=time.monotonic()+3
     finally:
         for srv in [desk,lan]:srv.shutdown();srv.server_close()
         if link.air:link.air.close()
+        link.watch.close()
         link.bus.close()
 
 if __name__=='__main__':

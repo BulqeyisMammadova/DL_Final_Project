@@ -62,6 +62,7 @@ class Air:
         self._frames = deque(maxlen=16)
         self._recent = {}
         self._board, self._last = '', None
+        self._unverified_at = self._route_at = float('-inf')
         self._reset()
 
     def _reset(self):
@@ -92,12 +93,14 @@ class Air:
         self._reset()
         self._recent.clear()
         self._board, self._last = '', None
+        self._unverified_at = self._route_at = float('-inf')
         self._condition.notify_all()
 
-    def start(self):
+    def reserve(self):
+        """Reserve the broadcast port before starting the Windows access check."""
         with self._condition:
-            if self._running:
-                return self
+            if self._socket is not None:
+                return self._socket
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             try:
                 if os.name == 'nt':
@@ -110,6 +113,13 @@ class Air:
                 sock.close()
                 raise OSError('UDP 4210 açılmadı. Əvvəlki HomeSound pəncərəsini bağla.') from exc
             self._socket = sock
+            return sock
+
+    def start(self):
+        with self._condition:
+            if self._running:
+                return self
+            sock = self.reserve()
             self._running = True
             self._thread = threading.Thread(target=self._run, args=(sock,),
                                             name='HomeSound-WiFi', daemon=True)
@@ -145,9 +155,17 @@ class Air:
 
     def status(self):
         with self._condition:
-            age = -1 if self._last is None else int((time.monotonic() - self._last) * 1000)
+            now = time.monotonic()
+            age = -1 if self._last is None else int((now - self._last) * 1000)
+            board = self._board if 0 <= age < 5000 else ''
+            diagnosis = ''
+            if not board:
+                if now - self._route_at < 5:
+                    diagnosis = 'route'
+                elif now - self._unverified_at < 5:
+                    diagnosis = 'unverified'
             return dict(paired=self._key is not None, active=self._nonce is not None,
-                        board=self._board if 0 <= age < 5000 else '',
+                        board=board, diagnosis=diagnosis,
                         last_ms=age, packets=self._packets, session=self._sessions,
                         discarded=self._discarded)
 
@@ -193,16 +211,19 @@ class Air:
         if challenge in self._recent or not _private(peer[0]):
             return
         if not hmac.compare_digest(hmac.digest(self._key, packet[:20], 'sha256'), packet[20:]):
+            self._unverified_at = now
             return
         # Ask the OS which local interface would actually reply. No probe is sent.
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as route:
             route.connect(peer)
             if route.getsockname()[0] != self.ip:
+                self._route_at = now
                 return
         if len(self._recent) >= 4096:
             self._recent.pop(next(iter(self._recent)))
         self._recent[challenge] = None
         self._board, self._last = peer[0], now
+        self._unverified_at = self._route_at = float('-inf')
         if self._nonce is None:
             return
         head = b'HSR1' + challenge + self._nonce

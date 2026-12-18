@@ -5,7 +5,7 @@ from zipfile import ZipFile
 import sys
 
 ASSETS = {
-    "pc/app.html": "813172f1f233fbea122582271dfe61b1878fe5a35d42d455e57c45a2b8545977",
+    "pc/app.html": "647da269d85d3078bae614bf4a66dcc4ae4290818220987446f8a245cfad859f",
     "pc/setup.html": "ea11730bf4057369f9a90dfb1ce03717c097790aaa100bf57c4e2cdfeacea51c",
     "pc/doorbell.wav": "b699ca23d0acce702d690b16dd0534e67fa5cc6b3403c5cff5f4702828558517"
 }
@@ -30,10 +30,10 @@ def install(archive, root):
     for target, data in pending.items():
         with target.open("xb") as f:
             f.write(data)
-    print("HomeSound Wi-Fi assets verified. Open BASLA.cmd.")
+    print("HomeSound V3.2 assets verified. Open BASLA.cmd.")
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        raise SystemExit("python import_release.py <path to HomeSound_WiFi_MQTT.zip>")
+        raise SystemExit("python import_release.py <path to HomeSound_Avto_V32.zip>")
     install(Path(sys.argv[1]), Path(__file__).resolve().parent)

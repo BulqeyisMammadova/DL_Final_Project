@@ -1,21 +1,23 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
-title HomeSound - iPhone
+title HomeSound V3.2 - Wi-Fi - iPhone + HONOR Watch 4
 pushd "%~dp0" || exit /b 1
-if not exist "pc\app.html" goto build
-if not exist "pc\setup.html" goto build
+if not exist "pc\app.html" goto extract
 if not exist "flow\index.html" goto extract
-if not exist "bridge.py" goto extract
+for %%F in (bridge.py air.py win_access.py instance.py watchpush.py qrencoder.py mqt\__init__.py pc\setup.html ONIZLEME.html) do if not exist "%%F" goto extract
 set "PYTHONUTF8=1"
 set "PYTHONDONTWRITEBYTECODE=1"
 set "PYTHONPATH="
 set "MODE="
 if /i "%~1"=="--choose" set "MODE=--choose"
-py -3 -c "import sys;sys.exit(sys.version_info < (3,9))" >nul 2>&1
-if not errorlevel 1 goto launcher
+if /i "%~1"=="--remove-access" set "MODE=--remove-access"
+echo HomeSound V3.2 - Windows + Wi-Fi
+echo Python yoxlanilir...
 if exist "%LocalAppData%\Programs\Python\Python311\python.exe" goto local311
-python -c "import sys;sys.exit(sys.version_info < (3,9))" >nul 2>&1
+py -3 -I -B -c "import sys;sys.exit(sys.version_info < (3,9))" >nul 2>&1
+if not errorlevel 1 goto launcher
+python -I -B -c "import sys;sys.exit(sys.version_info < (3,9))" >nul 2>&1
 if not errorlevel 1 goto normal
 if exist "%USERPROFILE%\Downloads\DL_Final_Project\.venv\Scripts\python.exe" goto venv
 echo Python 3 tapilmadi. Python 3.11 qurasdir ve yeniden ac.
@@ -34,11 +36,9 @@ goto done
 "%USERPROFILE%\Downloads\DL_Final_Project\.venv\Scripts\python.exe" -E -B -X utf8 bridge.py %MODE%
 :done
 if errorlevel 1 goto failed
+if "%MODE%"=="--remove-access" pause
 popd
 exit /b 0
-:build
-echo Read hardware/README.md to prepare the PC pages or run BASLA.cmd from the extracted release ZIP.
-goto failed
 :extract
 echo Evvel ZIP faylini Extract All ile tam cixar.
 :failed

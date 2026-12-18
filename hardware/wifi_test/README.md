@@ -7,7 +7,7 @@ The standalone check pairs the ESP8266 and watches for authenticated Wi-Fi annou
 From the repository root with Python 3.9 or newer, import the verified release assets and build the standalone ZIP. Use a new output filename with `--out` if a ZIP already exists.
 
 ```powershell
-py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_WiFi_MQTT.zip"
+py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_Avto_V32.zip"
 py -3 hardware/wifi_test/build.py
 Expand-Archive .\HomeSound_WiFi_Test.zip .\wifi-check
 .\wifi-check\BASLA.cmd
@@ -23,7 +23,7 @@ The builder checks the original setup page digest, keeps the existing USB picker
 4. Select **MQTT-ni yoxla**. Check that the phone receives the connection check. This leaves sound history unchanged.
 5. Select **Wi-Fi ilə başlat**. Ring the doorbell and check for a matching event on the PC and the iPhone. After a pause, try a table tap as a negative control. Record any false alert separately.
 
-The operator confirmed Wi-Fi discovery, the iPhone connection check and a matching live sound alert on 18 December 2026. This is one device smoke test. Accuracy, latency, lock-screen delivery and watch notifications remain unverified.
+The operator confirmed Wi-Fi discovery, the iPhone connection check and a matching live sound alert on 18 December 2026. This is one device smoke test. The operator separately confirmed V3.2 notifications on iPhone and HONOR Watch 4. The standalone Wi-Fi check sends no notifications. These checks do not measure accuracy or latency.
 
 ## Automated checks
 

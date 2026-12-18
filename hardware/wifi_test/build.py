@@ -12,7 +12,7 @@ SETUP_SHA = "ea11730bf4057369f9a90dfb1ce03717c097790aaa100bf57c4e2cdfeacea51c"
 def setup_page():
     source = HARDWARE / "pc" / "setup.html"
     if not source.is_file():
-        raise FileNotFoundError("Run hardware/import_release.py with HomeSound_WiFi_MQTT.zip first.")
+        raise FileNotFoundError("Run hardware/import_release.py with HomeSound_Avto_V32.zip first.")
     html = source.read_text(encoding="utf-8")
     if sha256(html.encode()).hexdigest() != SETUP_SHA:
         raise ValueError("Unexpected setup page. Check the Wi-Fi release before packaging.")

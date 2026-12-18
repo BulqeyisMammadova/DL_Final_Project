@@ -1,12 +1,22 @@
+import {watchPanel} from './watch.js';
 import {wireless} from './wireless.js';
 let network='usb', paired=false,airError='';
 import {live} from './read.js';
 const u=Object.fromEntries([...document.querySelectorAll('[id]')].map(el=>[el.id,el]));
+const watchStatus=watchPanel(u);
 const names=['Digər səs','Qapı döyülməsi','Qapı zəngi','Alarm','Körpə ağlaması'];
 const map=['other','door_knock','doorbell','alarm','baby_cry'];
 const sec=n=>n.toFixed(2).replace('.',',')+' s';
 const pct=n=>(100*n).toFixed(1).replace('.',',')+'%';
-const meters=names.map(s=>{
+function scoreText(score,id){
+ // Show scores below a threshold honestly even if the meter rounds them up.
+ const min=id===2 ? .90 : (id===1||id===4) ? .70 : 0;
+ return score<min && pct(score)===pct(min) ? '<'+pct(min) : pct(score);
+}
+const meters=names.map((s,i)=>{
+ if(i===1)s+=' <small class="gate">2,5 s · 3+ zərbə</small>';
+ if(i===2)s+=' <small class="gate">Hədd 90%</small>';
+ if(i===4)s+=' <small class="gate">Hədd 70%</small>';
  const d=document.createElement('div');d.className='meter';
  d.innerHTML='<div class="row"><span>'+s+'</span><b>—</b></div><div class="track"><i></i></div>';
  u.scores.append(d);return d;
@@ -50,18 +60,26 @@ function reset(source){
  clearScore('Səs gözlənilir','W3 · 5 səs sinfi');
 }
 function show(result,sub){
- const {label,scores}=result;
- u.label.textContent=names[label];u.label.className=label?'hot':'';
- u.sub.textContent=sub;u.pct.textContent=pct(scores[label]);
+ const {label,scores,blocked,pending}=result;
+ u.label.textContent=blocked?'Həddən aşağı':names[label];u.label.className=label?'hot':'';
+ u.sub.textContent=blocked?names[blocked]+' · hadisə qeydə alınmadı':sub;
+ u.pct.textContent=scoreText(scores[blocked||label],blocked||label);
+ if(pending&&mode==='file'){
+  u.label.textContent='Təsdiqlənmədi';u.pct.textContent='';u.sub.textContent='Döyüntü şərtləri ödənmədi';
+ }else if(pending){
+  u.label.textContent='Dinləyir…';u.pct.textContent='';
+  u.sub.textContent=pending.sent?'Bu seriya artıq qeydə alınıb':
+   pending.hits?pending.hits+' zərbə · '+sec(pending.spanMs/1000)+(pending.hits>=3?' · səs yoxlanır':' · təkrar gözlənilir'):'Ardıcıl zərbələr gözlənilir';
+ }
  meters.forEach((m,i)=>{
-  m.querySelector('i').style.width=(100*scores[i])+'%';m.querySelector('b').textContent=pct(scores[i]);
-  m.classList.toggle('top',i===label);
+  m.querySelector('i').style.width=(100*scores[i])+'%';m.querySelector('b').textContent=scoreText(scores[i],i);
+  m.classList.toggle('top',!pending&&!blocked&&i===label);
  });
  u.count.textContent=decisions+' qərar';
 }
 function addEvent(r,t){
  const id=r.label;
- if(!id||t-last[id]<5)return;
+ if(!id||(id===1&&!r.knock)||t-last[id]<5)return;
  last[id]=t;events++; if(mode==='live')syncPhone(r);u.empty.hidden=true;
  const li=document.createElement('li');
  const ts=document.createElement('time'),text=document.createElement('b'),prob=document.createElement('span');
@@ -110,7 +128,7 @@ function onMessage({data:m}){
   u.meta.textContent=decisions+' qərar · '+events+' hadisə · '+adjustText(m.corrected>0);
   u.count.textContent=decisions+' qərar';
   state('Təhlil bitdi');setMode('idle');
-  hint(events?'Ən yüksək qiymət alan hədəf səs göstərilir. Hadisə vaxtları qərar anını bildirir.':'Bütün hissələr “Digər səs” kimi tanındı. Hədəf səs qeydə alınmadı.');
+  hint(events?'Ən yüksək qiymət alan hədəf səs göstərilir. Hadisə vaxtları qərar anını bildirir.':'Hədəf səs qeydə alınmadı.');
  }
 }
 function frame(x,s){const resume=performance.now()-pairBeat>1100;pairBeat=performance.now();
@@ -245,11 +263,19 @@ async function syncPhone(ev){
  const n=++nextUpdate;
  try{
   const msg={live:active};
-  if(active&&ev){msg.label=ev.label;msg.score=ev.scores[ev.label]}
+  if(active&&ev){
+   msg.label=ev.label;msg.score=ev.scores[ev.label];
+   if(ev.label===1)msg.knock=ev.knock;
+  }
   const res=await fetch('state',{method:'POST',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(msg),signal:AbortSignal.timeout(2300)});
   if(!res.ok)throw Error();
   const st=await res.json();
   if(n<lastUpdate)return;lastUpdate=n;
+  watchStatus(st.watch,st.watchLayout);
+  const access=st.access;
+  u.networkCheck.hidden=!access?.note;
+  u.networkCheck.textContent=access?.note||'';
+  u.networkCheck.className=access?.ok?'ok':'';
   paired=!!st.air.paired;airError=st.air.error||'';controls();
   u.mq.textContent=st.mqtt?'MQTT · kompüter hazırdır':'MQTT dayanıb';u.mq.className=st.mqtt?'ok':'off';
   u.phoneState.textContent=st.phone?'Telefon qoşulub':'Telefon gözlənilir';u.phoneState.className=st.phone?'ok':'';
@@ -267,6 +293,13 @@ async function syncPhone(ev){
   else {u.step.textContent='Telefon hazırdır';u.instruction.textContent='“Zəngi səsləndir” düyməsi ilə canlı sınaq et. Safari açıq qalsın.'}
   u.wireInfo.textContent=network==='usb'&&active?'USB ilə dinlənilir':!paired?'ESP8266 · ilk quraşdırma':st.air.board?'ESP8266 · '+st.air.board:'ESP8266 · cütləşdirilib';
   u.wireHelp.textContent=airError||(network==='usb'&&active?'Wi-Fi-a qayıtmaq üçün USB-ni dayandır və lövhəni yenidən işə sal.':!paired?'Wi-Fi ayarlarını lövhəyə bir dəfə USB ilə yaz.':active?'Səs Wi-Fi ilə gəlir. Telefon ekranında bildirişləri yoxla.':st.air.board?'Lövhə şəbəkədədir. Mikrofonu başlat.':'Adapteri və 2,4 GHz şəbəkəsini yoxla. Lövhənin açılması bir qədər vaxt ala bilər.');
+  if(!airError&&paired&&!st.air.board&&!(network==='usb'&&active)){
+   const details={
+    route:'ESP tanındı, amma başqa adapterdən cavab gedir. Terminalı bağla və SEBEKE.cmd ilə Wi-Fi ünvanını seç.',
+    unverified:'Tanıtma paketi gəldi, lakin açar uyğun gəlmədi. Eyni Windows hesabını və cütləşdirməni yoxla.'
+   };
+   u.wireHelp.textContent=details[st.air.diagnosis]||'UDP 4210 · ESP-dən təsdiqlənmiş paket gözlənilir. Enerjini və 2,4 GHz Wi-Fi şəbəkəsini yoxla.';
+  }
   u.configure.textContent=paired?'Wi-Fi ayarları':'Wi-Fi-ı qur';
   u.receipt.className=st.last&&st.seen===st.last?'ok':'';
   u.receipt.textContent=st.last?names[st.label]+' · '+(st.seen===st.last?'Telefon ekranında göstərildi':'MQTT qəbul etdi, ekran təsdiqi gəlməyib'):'Canlı səs hadisəsi gözlənilir';

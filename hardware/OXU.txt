@@ -1,9 +1,114 @@
+﻿HomeSound V3.2 • Windows, iPhone və HONOR Watch 4
+
+Bildiriş iPhone-a çatmırsa
+1. Əvvəlki HomeSound terminalında Ctrl+C bas. Yeni ZIP-i ayrıca qovluğa çıxar və BASLA.cmd-ni aç. ntfy kanalını dəyişmə.
+2. HONOR Watch 4 bölməsində şərtlər sənə uyğundursa, xananı işarələ və “Bildirişləri aktivləşdir” seç.
+3. “ntfy-ni yoxla” düyməsinə bas. Bu düymə kompüterdəki Python proqramından ntfy.sh serverinə yalnız sağlamlıq sorğusu göndərir. Kanal, səs və mesaj ötürülmür.
+4. “ntfy əlçatandır” görsən, iPhone-u kilidlə və “İki sətri sına” seç. Mikrofonu işə salmağa ehtiyac yoxdur. “ntfy qəbul etdi” yazısını, sonra iPhone-da və saatda nəticəni yoxla.
+5. Xəta çıxsa, yalnız NT- ilə başlayan kodu qeyd et. Kanalı, QR kodu, şəxsi keçidləri və parolları paylaşma. iPhone-da sınaq görünsə, yenidən göndərmə.
+
+Nəticəni necə oxumalı
+• Yoxlamanın uğurlu olması mesajın serverə yükləndiyini təsdiqləmir. Mesajın qəbulunu ayrıca yoxlayırıq. Server təsdiqi cihazdan çatdırılma qəbzi vermir.
+• “Növbəti sınaq” sayğacı sınaqlar arasındakı 15 saniyəlik fasiləni göstərir. Canlı hadisələr üçün ayrıca limit var.
+• NT-DNS, NT-CONNECT və NT-TIME çıxsa kompüterin internetini yoxla. “Təsdiq gəlmədi” yazılsa, mesaj çatmış ola bilər. Əvvəl iPhone-a bax.
+• NT-CERT və NT-TLS çıxsa, Windows-da tarix və saatı, Wi-Fi giriş səhifəsini yoxla. Sertifikat yoxlamasını və Firewall-u söndürmə.
+• NT-HTTP-403 icazə xətasıdır. NT-HTTP-429 zamanı server sorğuları məhdudlaşdırır. Sayğacı gözlə. Limit yenə qalırsa, daha sonra sına.
+• NT-HTTP-5xx, NT-REPLY və digər xətalarda tam kodu qeyd et. “ntfy-ni yoxla” və “İki sətri sına” nəticələri ayrı görünür.
+• iPhone-a gəlib saatda işarə əvəzinə ulduz görünürsə “Qısa başlıq” seç. İşarənin görünməsi saatın şriftindən asılıdır.
+
+V3-də “Firewall yoxlaması tamamlanmadı” çıxırdısa
+Köhnə terminalda Ctrl+C bas. Bu ZIP-i ayrıca qovluğa çıxar. Yeni BASLA.cmd faylını aç. Qara pəncərədə “HomeSound V3.2” görməlisən. Windows PowerShell üçün ayrıca icazə pəncərəsi açılsa, yalnız etibarlı şəxsi şəbəkəndə razısansa “Yes” bas. Artıq uyğun qaydalar varsa əlavə icazə istənmir.
+ESP8266-nı powerbankda saxla. Səhifədə ESP8266-nın IP ünvanı görünəndə “Wi-Fi ilə başlat” düyməsinə bas. iPhone üçün əvvəlki Safari səhifəsini bağla və yeni QR kodu oxut. ntfy abunəsini dəyişmə. Bu düzəliş üçün USB və ya lövhəyə proqram yazmaq lazım deyil.
+Xəta varsa, HS ilə başlayan kodu və ESP8266 sətrinin mesajını qeyd et. Terminaldakı tam ünvanları, QR kodu, kanal kodunu, açarları və parolları paylaşma.
+
+Əsas xəta kodları
+• HS-21 — Private profili təsdiqlənməyib. Etibarlı ev şəbəkəsini seç. İctimai Wi-Fi-ı Private etmə.
+• HS-24 — Windows icazəsi verilmədi.
+• HS-25 / HS-26 / HS-27 — Windows siyasəti və ya ayrıca bloklama qaydası mane ola bilər. Firewall-u söndürmə.
+• HS-39 / HS-40 — müvafiq olaraq telefon və ya mikrofon üçün qayda yaradıla bilmədi. Kodun sonundakı rəqəmləri də qeyd et.
+• HS-44 / HS-45 / HS-51 — icazə pəncərəsi və ya icazəli əmrin icrası ilə bağlı problem var.
+• HS-49 — qaydaların yenidən yoxlanması uğursuz oldu.
+• Ekranda “təsdiqlənmiş paket gözlənilir” yazısı davam edirsə, lövhənin enerjisini, saxlanmış 2,4 GHz Wi-Fi şəbəkəsini və routerin cihazları bir-birindən ayırıb-ayırmadığını yoxla. Bu mesaj təkbaşına səbəbi təsdiqləmir.
+
+Əvvəlki versiya işləyirdisə
+1. Köhnə HomeSound terminalını Ctrl+C ilə bağla. Yeni ZIP-i “Extract All” ilə ayrıca qovluğa çıxar. ESP8266 powerbankda qala bilər. Wi-Fi dəyişməyibsə USB kabelinə və proqram yeniləməsinə ehtiyac yoxdur.
+2. Kompüteri və iPhone-u eyni etibarlı ev şəbəkəsinə qoş. ESP8266 həmin şəbəkənin 2,4 GHz bağlantısında olmalıdır.
+3. BASLA.cmd faylını adi qaydada aç. Kompüterdə administrator kimi bütün tətbiqi başlatmağa ehtiyac yoxdur. Windows yalnız yerli Firewall qaydalarını qurmaq üçün Windows PowerShell təsdiqi istəyə bilər. Öz etibarlı şəbəkəndə razısansa “Yes” seç. Terminalı açıq saxla. Eyni qovluqda BASLA.cmd-ni təkrar açsan, işləyən proqramın səhifəsi açılacaq.
+4. iPhone kamerası ilə kompüterdə yuxarıdakı yeni QR kodu oxut. Safari-ni açıq saxla. Kompüterdə “Telefon qoşulub” göründükdə “MQTT-ni yoxla” seç.
+5. “HONOR Watch 4” bölməsində şərtlərlə razısansa xananı işarələ və “Bildirişləri aktivləşdir” seç. Əvvəlki ntfy kodunu dəyişmə. Saatı sınamaq üçün iPhone-u kilidlə və “İki sətri sına” seç. Wi-Fi ilə canlı səs üçün “Wi-Fi ilə başlat” düyməsinə bas. Canlı animasiyanı görmək üçün Safari-ni açıq saxla.
+6. Körpə ağlaması üçün ilkin hədd 70%, qapı zəngi üçün 90%-dir. Modelin ən yüksək balı həddən aşağı olduqda hadisə tarixçəyə və telefona getmir. Qapı döyülməsində 2,5 saniyədə ən azı 3 ayrı zərbə və iki uyğun model qərarı lazımdır. Bu rəqəmlər dəqiqlik ölçüsü deyil. Zəif, uzaq və ya qarışıq səslər nəzərdən qaça bilər.
+
+Windows və şəbəkə
+• Python 3.9+ tələb olunur. Kompüterdəki Python 3.11 birinci yoxlanılır. Yeni paket yüklənmir. Wi-Fi ünvanı, portlar və HomeSound üçün Windows Firewall icazəsi yoxlanır. Nəticə Chrome-da yuxarıda görünür.
+• Qaydalar yalnız Private profili üçün nəzərdə tutulub. Onlar seçilmiş şəbəkə adapteri, yerli IPv4 alt şəbəkəsi və həmin Python proqramı ilə məhdudlaşır. Bu Python-u eyni portlarda işlədən başqa skriptə də həmin qaydalar tətbiq oluna bilər. ESP8266-dan UDP 4211 → 4210, telefon üçün kompüterin seçilmiş TCP portu istifadə olunur. TCP 8765 məşğuldursa, proqram 8766–8774 aralığından boş port seçir. Hamısı tutulubsa, Windows-un seçdiyi portla QR göstərilir, avtomatik Firewall qaydası əlavə edilmir. MQTT və idarəetmə səhifəsi kompüterdə qalır.
+• Windows Firewall söndürülmür, şəbəkə profili dəyişdirilmir. Public və DomainAuthenticated profillərində proqram yeni icazə açmır. Mövcud bloklama qaydaları olduğu kimi qalır. İctimai şəbəkəni proqram üçün Private etmə. İşləyən Wi-Fi bağlantısı qonaq şəbəkəsindəki cihaz izolyasiyasını aradan qaldırmır.
+• Qaydalar sonrakı açılışlar üçün qalır. Şəbəkə, ünvan, Python və ya port dəyişəndə yenidən icazə istənə bilər. Yalnız bu versiyanın əlavə etdiyi qaydaları silmək üçün əvvəl HomeSound-u bağla. Sonra ICAZENI_SIL.cmd faylını açıb Y seç. Bu addım Wi-Fi və ntfy məlumatlarını silmir. Növbəti açılışda proqram yenə icazə istəyə bilər.
+• “UDP 4210 məşğuldur” çıxsa, köhnə HomeSound terminalını bağla. Yeni pəncərə hər 3 saniyədən bir portu yoxlayır. Başqa proqramlar zorla bağlanmır. Səhv şəbəkə ünvanı seçilibsə, proqramı bağla və SEBEKE.cmd ilə doğru ünvanı seç.
+• Saat bildirişlərinə hər açılışda razılıq lazımdır. Xarici bildirişlər könüllüdür. QR kodları, proqramdakı ünvanları, kanal kodunu və ehtiyat nüsxələrini şəxsi saxla.
+
+Saat emojini ulduz kimi göstərirsə
+1. Əvvəlki ntfy abunən varsa kodu dəyişmə. İlk dəfə qoşulursansa aşağıda “Saatı ilk dəfə sına” hissəsinə bax.
+2. Kompüterdə “HONOR Watch 4” bölməsini aç. Razılıq xanasını işarələ və “Bildirişləri aktivləşdir” seç. iPhone-u kilidlə.
+3. “İki sətri sına” düyməsinə bas. Saatda bildirişi tam aç. Dörd işarə həm başlıqda, həm də mətndə görünməlidir. Saat bəzilərini ulduz kimi göstərə bilər.
+   SINAQ ♫ ✊ ⏰ ☹
+   TEST  ♫ ✊ ⏰ ☹
+4. Sıra belədir — ♫ qapı zəngi, ✊ qapı döyülməsi, ⏰ alarm, ☹ körpə ağlaması. İşarə SINAQ sətrində görünürsə, “Simvol başlıqda” seç. Yalnız TEST sətrində görünürsə, “Simvol mətndə” seç.
+5. Hər iki sətirdə ulduz çıxırsa, həmin səs üçün “Qısa başlıq” seç. Bu rejimdə başlıqda yalnız QAPI ZƏNGİ, QAPI DÖYÜLÜR, ALARM və ya KÖRPƏ AĞLAYIR yazılır. “Yalnız mətn” seçimi adi cümləni saxlayır. “Bütün səslər” menyusu dörd ayarı birlikdə dəyişir.
+6. 15 saniyə sonra istədiyin səsin altındakı “Sınaq göndər” düyməsinə bas. Sınaqlar mikrofonu işə salmır və səs tarixçəsinə düşmür.
+
+Əvvəl saxlanmış seçimlər qalır. Yeni seçimləri görmək üçün “Bütün səslər” menyusundan “Simvol başlıqda” seç. Əvvəllər “Sadə işarə” seçmisənsə, həmin səs üçün indi “Qısa başlıq” açılacaq. Dəyişikliklər kompüterdə avtomatik saxlanır. Hər yeni açılışda xarici bildirişlər üçün yenidən razılıq tələb olunur. Telefon və saat eyni bildirişi alır. Saatın şrifti, tətbiq nişanı və bildirişin görünüşü HomeSound vasitəsilə dəyişmir. Kompüterdəki nümunənin saatda necə göründüyünü real bildirişlə yoxla.
+
+Canlı sınaq
+1. Əvvəlki HomeSound terminalını bağla. Bu ZIP-i tam çıxar. BASLA.cmd-ni aç. Wi-Fi artıq işləyirsə ESP8266 proqramını yenidən yazma.
+2. Canlı animasiya üçün yuxarıdakı QR kodu iPhone kamerası ilə oxut. Səhifəni Safari-də aç. Səs kartına toxunaraq animasiyanı yoxla. Kartlara toxunmaq bildiriş göndərmir və hadisə sayını artırmır.
+3. Kompüterdə “Wi-Fi ilə başlat” seç. Səs tanınanda Safari açıqdırsa, animasiya orada görünəcək. Başqa səhifəyə keçəndə və ya telefon kilidlənəndə canlı animasiya dayanır.
+4. Saat üçün aşağıdakı addımlar lazımdır. Kompüterdə və telefonda əvvəlki animasiya və səs sınağı internetsiz də işləyir.
+
+Saatı ilk dəfə sına
+• iPhone-a App Store-dan ntfy quraşdır. Tətbiqə bildiriş icazəsi ver.
+  https://apps.apple.com/az/app/ntfy/id1625396347
+• Kompüterdə “HONOR Watch 4” bölməsində “ntfy-ni qoş və ya QR kodu göstər” seç və ikinci QR kodu oxut. “Kodu kopyala” düyməsinə bas. Alınmasa, koda uzun bas, hamısını seç və kopyala. Kodu şəxsi saxla.
+• ntfy-də + düyməsini seç. Topic yerinə bütöv kodu yapışdır. Server ntfy.sh olaraq qalsın. Abunəni təsdiqlə və tətbiqdən çıx. Eyni kompüterdə kodu dəyişmədikcə bir dəfə abunə olmaq kifayətdir.
+• iPhone-da Settings → Notifications → ntfy bölməsində Allow Notifications, Lock Screen və Notification Center aktiv olsun. Settings → Bluetooth → HONOR Watch 4 → ⓘ bölməsində Share System Notifications seçimini aç.
+• HONOR Health → Device → HONOR Watch 4 → Notifications bölməsində bildirişləri aktiv et. ntfy ayrıca siyahıda görünürsə, onu da seç. Saat biləyində olsun. Focus, Sleep və Do Not Disturb sınağa mane ola bilər.
+• Şərtlər sənə uyğundursa, kompüterdə razılıq xanasını işarələ və “Bildirişləri aktivləşdir” seç. Telefonu kilidlə, sonra kompüterdə “İki sətri sına” düyməsinə bas. Sınaq mikrofonu işlətmir. Telefon və saatda “SINAQ” bildirişini yoxla.
+• 15 saniyə gözlə. Biləyini qaldır, lazım gəlsə saatın əsas ekranında yuxarı sürüşdür. Saatın ekranı avtomatik yanmaya bilər. Ardıcıl bildirişlərdə titrəyiş məhdudlaşa bilər.
+• İndi Safari-də HomeSound-a qayıt. “Wi-Fi ilə başlat” aktivdirsə qapını 2 saniyədə 3–4 dəfə döy. Model səsi təsdiqləyəndə həm animasiyanı, həm də saatı yoxla. Telefonda açıq ekranla saat titrəməsə, ekranı kilidləyib başqa sınaq et.
+• “MQTT-ni yoxla” yalnız yerli telefon səhifəsini yoxlayır. “ntfy qəbul etdi” xidmətin sorğunu qəbul etdiyini bildirir. Saatdan çatdırılma təsdiqi gəlmir. Mobil və ya Wi-Fi interneti, HONOR Health ayarları, region və saatın proqram versiyası nəticəyə təsir edir.
+• Bildiriş heç telefona gəlmirsə, interneti, ntfy abunəsini, proqram icazələrini və Focus rejimini yoxla. Telefona gəlib saata gəlmirsə, Bluetooth, HONOR Health və bildiriş önizləmələrini yoxla. ntfy bildirişinin HONOR tərəfindən ötürülməsi sənin cihazında sınaq tələb edir. Saatı sıfırlama.
+• Bitirəndə kompüterdə “Söndür” seç və ya terminalı bağla. Əvvəldən göndərilmiş bildiriş geri çağırılmır. BASLA.cmd hər yeni açılışda xarici bildirişləri bağlı saxlayır.
+
+Dizaynlar
+• ONIZLEME.html faylını Chrome-da ayrıca açıb dörd səsi yoxlaya bilərsən. İnternet lazım deyil. Bu görünüşdə telefonun və saatın təsvirləri nümunədir. “Konsept” saat üçün mümkün dizaynı nümayiş etdirir. Saatın özündə yalnız standart bildiriş sınanır.
+• Kompüterdə HONOR Watch 4 → “Canlı önizləməni aç” real MQTT hadisəsi gələndə həmin görüntünü göstərir. Bu funksiya yalnız kompüterdə işləyir və saatın hadisəni aldığını göstərmir. “Konsept” rejimi yalnız kompüterdəki saat maketini dəyişir.
+• iPhone səhifəsinin aşağısında “HONOR Watch 4 və saat fonu” bölməsini aç. İstədiyin şəklə toxunub Photos-da saxla. HONOR Health → Watch face market → Me → Album və ya Gallery seçimi varsa, şəkli əlavə et və vaxtı yuxarı yerləşdir. Dörd dizayn flow qovluğundadır. Bəzi versiyalarda şəkillər ekran oyananda və ya toxunanda dəyişir. Bu şəkillər səs hadisəsinə bağlı deyil. Bu seçim görünmürsə, həmin addımı keç.
+
+Məxfilik
+• ntfy könüllüdür. Xarici bildiriş açıq olanda təsdiqlənmiş hadisənin adı və vaxtı, HomeSound adı və təsadüfi kanal kodu HTTPS ilə ntfy.sh xidmətinə ötürülür. İşarə seçsən, başlığa və ya mətnə əlavə edilir. Sınaq düymələri yalnız nümunə bildirişi göndərir. Səs yazısı, modelin balı, Wi-Fi parolu və şəbəkə açarı göndərilmir. Bildiriş Google Firebase və Apple APNs-dən keçir. Xidmət IP ünvanı kimi texniki məlumatları görə bilər.
+• Bu açıq xidmətin kanalını bilən başqa insanlar eyni kanaldakı bildirişləri oxuya və saxta mesaj göndərə bilər. Kodu, QR-ləri və həmin kod olan ekran görüntülərini paylaşma. Windows-da kanal kodu profilində %LOCALAPPDATA%\HomeSoundWiFi\watch-topic.txt faylında saxlanır. Şübhə varsa “Söndür” və “Kodu yenilə” seç. Köhnə abunəni ntfy-dən sil və yeni koda abunə ol.
+• Cache: no parametri ntfy serverindən mesajı sonradan çatdırmaq üçün saxlamamağı istəyir. Bu, bütün sistemlərdə məlumatın silinməsinə zəmanət vermir. Xidmət limiti, internet problemi və ya kilid ayarları bildirişi gecikdirə və ya itirə bilər. Prototipə təhlükə xəbərdarlığı üçün təkbaşına güvənmə.
+
 HomeSound · ESP8266 + INMP441 · Wi-Fi, MQTT və iPhone
+
+Qapı zəngi üçün bildiriş həddi 90%-dir. Daha aşağı nəticə kompüterdə görünə bilər, amma tarixçəyə və telefona düşmür. Yüksək hədd bəzi həqiqi zənglərin də nəzərdən qaçmasına səbəb ola bilər.
+
+Qapı döyülməsi
+2,5 saniyə ərzində ən azı 3 ayrı zərbə eşidilməlidir. Üç zərbə kifayətdir. Dördüncü zərbə eyni seriya üçün ikinci bildiriş yaratmır. Model ən azı iki dəfə qapı döyülməsinə 70% və ya daha yüksək qiymət verməlidir. Zərbələr arasındakı fasilə 1,5 saniyədən çox olarsa, yeni seriya başlayır.
+Sınaq üçün taxtaya bir dəfə vur, sonra 5 saniyə gözlə. Qapını 2 saniyə ərzində 3 və ya 4 dəfə döy. Tək zərbəyə bildiriş gəlməməlidir. Təkrar taxta zərbələri qapı döyüntüsünə bənzəyə bilər.
+
+Şəbəkəni dəyişmisənsə
+ESP hələ köhnə Wi-Fi şəbəkəsinə qoşulmağa çalışırsa, onu bir dəfə USB ilə kompüterə qoş. Aşağıdakı qayda ilə BASLA.cmd-ni aç. “Wi-Fi ayarları” bölməsində CP2102 portunu seç və 2,4 GHz şəbəkə məlumatlarını yenilə. “Ayarlar saxlandı” göründükdən sonra lövhəni powerbanka qoşa bilərsən. Təkcə bu yeniləməyə görə lövhəyə yeni proqram yazmaq lazım deyil.
+
+Əvvəldən qoşmusansa
+1. Əvvəlki HomeSound terminalını bağla. ESP8266-nı powerbank ilə işə sal. Eyni kompüterdə əvvəlki Windows hesabına daxil ol.
+2. Bu ZIP-i yeni qovluğa çıxar və həmin qovluqdakı BASLA.cmd faylını aç. “Qapı döyülməsi” sətrində “2,5 s · 3+ zərbə”, “Qapı zəngi” sətrində “Hədd 90%” yazısını görəcəksən.
+3. Telefonla kompüter eyni ev şəbəkəsində olsun. iPhone ilə yeni QR kodu oxut, Safari-ni açıq saxla. Kompüterdə “Wi-Fi ilə başlat” seç.
+4. Zəngə oxşayan kənar səsi, sonra həqiqi qapı zəngini sına. Eyni sınaqlar arasında ən azı 5 saniyə gözlə.
 
 İlk dəfə
 1. Kompüter və iPhone eyni etibarlı ev şəbəkəsində olsun. ESP8266 üçün 2,4 GHz Wi-Fi seç. Qonaq şəbəkəsində cihazlar bir-birini görməyə bilər.
 2. Əvvəlki W3 və HomeSound pəncərələrini, Serial Monitor-u və köhnə qara terminalı bağla. Naqilləri olduğu kimi saxla.
-3. ZIP-i Extract All ilə ayrıca qovluğa çıxar. Bu qovluqdakı BASLA.cmd-ni aç. Windows-da Python 3.9+ və Chrome lazımdır. Yeni pip paketi quraşdırılmır. Windows soruşarsa yalnız öz ev şəbəkəndə Python üçün Private networks seç. Qara pəncərəni açıq saxla.
+3. ZIP-i Extract All ilə ayrıca qovluğa çıxar. Bu qovluqdakı BASLA.cmd-ni aç. Windows-da Python 3.9+ və Chrome lazımdır. Yeni pip paketi quraşdırılmır. Firewall üçün yuxarıdakı izahı oxu. Ümumi Python icazəsi vermək lazım deyil. Qara pəncərəni açıq saxla.
 4. iPhone kamerası ilə kompüterdəki QR kodu oxut. Safari açıq və ekran kilidsiz qalsın. Kompüterdə “MQTT-ni yoxla” düyməsinə bas. Telefonda “MQTT sınağı keçdi” və kompüterdə “MQTT sınağını telefon təsdiqlədi” yazılarını gözlə. Bunun üçün ESP8266-nı hələ qoşmaq lazım deyil.
 
 Bir dəfə USB ilə ayarların yazılması
@@ -30,5 +135,5 @@ Bağlantı alınmasa
 Məxfilik və sərhədlər
 • Səs lövhədən Wi-Fi ilə yalnız cütləşdirilmiş kompüterə göndərilir. Kompüterdə şəbəkə parolu əvəzinə ayrıca təsadüfi açar %LOCALAPPDATA%\HomeSoundWiFi\pair.key faylında saxlanır. Açara, ehtiyat nüsxələrinə və parollara şəxsi məlumat kimi yanaş.
 • MQTT brokeri yalnız bu kompüterdə işləyir. HomeSound hadisələri daxili homesound/events mövzusundan keçir. iPhone səhifəsi həmin hadisələri yerli HTTP ilə götürür. Telefonun bağlantısı şifrələnməyib. Yalnız şəxsi, etibarlı şəbəkədən istifadə et. Portları internetə yönləndirmə.
-• Safari-də səhifə açıq olmalıdır. Kilid ekranı, iOS sistem bildirişi və saata ötürmə bu sınağa daxil deyil. Prototipə təhlükə siqnalları üçün təkbaşına güvənmə.
+• Canlı animasiya üçün Safari-də səhifə açıq olmalıdır. Telefon kilidli olanda mətn bildirişini ntfy vasitəsilə ayrıca sınamaq olar. Prototipə təhlükə siqnalları üçün təkbaşına güvənmə.
 • Nə Git əmri, nə də avtomatik paylaşma var. Mövcud DL_Final_Project qovluğundakı fayllar dəyişdirilmir.

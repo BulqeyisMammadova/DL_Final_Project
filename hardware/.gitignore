@@ -20,3 +20,5 @@ setup_src/qa_setup.html
 diagnostics/usb/HomeSound_USB.html
 *.pem
 *backup*
+watch-topic.txt
+watch-symbols.json
