@@ -1,25 +1,6 @@
 // YAMNet topology adapted from Google TensorFlow Models, Copyright 2019
-// The TensorFlow Authors, Apache-2.0. Classifier is Team 13 W3-215.
+// The TensorFlow Authors, Apache-2.0. Classifier is Team 13 Balans+Fon, three mean-pooled MLPs.
 import manifest from './manifest.js';
-
-export async function packFiles(files) {
-  const pack=new Uint8Array(manifest.length);
-  let cursor=0;
-  for (const {name,bytes,regions,sha256} of manifest.files) {
-    const f=files[name];
-    if (!f || f.byteLength!==bytes) throw Error('Model faylı yoxdur və ya ölçüsü yanlışdır. '+name);
-    const src=f instanceof Uint8Array?f:new Uint8Array(f);
-    const sha=await crypto.subtle.digest('SHA-256',src);
-    const hash=Array.from(new Uint8Array(sha),v=>v.toString(16).padStart(2,'0')).join('');
-    if (hash!==sha256) throw Error('Model faylının SHA-256 dəyəri uyğun gəlmir. '+name);
-    for (const [offset,size] of regions) {
-      pack.set(src.subarray(offset,offset+size),cursor);
-      cursor+=size;
-    }
-  }
-  if(cursor!==pack.byteLength)throw Error('Model tam oxunmadı.');
-  return pack.buffer;
-}
 
 // All activations in NHWC order. Pointwise kernels in H,W,Cin,Cout order.
 // Skip exact zeros after ReLU, but make no other sparsity approximations.
@@ -77,7 +58,7 @@ function linear(x,weights,bias,result,relu){
 }
 
 export function createModel(buffer){
-  if(buffer.byteLength!==manifest.length)throw Error('W3-215 model ölçüsü uyğun gəlmir.');
+  if(buffer.byteLength!==manifest.length)throw Error('Balans+Fon model ölçüsü uyğun gəlmir.');
   const data=buffer instanceof ArrayBuffer?new Float32Array(buffer):
       new Float32Array(buffer.buffer,buffer.byteOffset,buffer.byteLength/4);
   let cursor=0;
@@ -92,11 +73,7 @@ export function createModel(buffer){
     }
     return {kind,n,m,stride,k,scale,bias};
   });
-  const heads=[];
-  for(let i=0;i<6;i++){
-    const d=i<3?1024:2048;
-    heads.push([take(256*d),take(256),take(5*256),take(5)]);
-  }
+  const heads=manifest.seeds.map(()=>[take(256*1024),take(256),take(5*256),take(5)]);
   if(cursor!==data.length)throw Error('Model tam oxunmadı.');
   const a=new Float32Array(48*32*64),b=new Float32Array(a.length),sum=new Float64Array(1024);
   function embed(patch){
@@ -120,20 +97,18 @@ export function createModel(buffer){
   }
   function predict(embeddings){
     if(embeddings.length!==3||embeddings.some(e=>e.length!==1024))throw Error('Üç tam YAMNet vektoru tələb olunur.');
-    const [x,y,z]=embeddings,both=new Float32Array(2048),mean=both.subarray(0,1024);
+    const [x,y,z]=embeddings,mean=new Float32Array(1024);
     for(let i=0;i<1024;i++){
       mean[i]=(x[i]+y[i]+z[i])/3;
-      both[i+1024]=Math.max(x[i],y[i],z[i]);
     }
     const hidden=new Float32Array(256),logits=new Float32Array(5),scores=new Float64Array(5);
-    for(let i=0;i<6;i++){
-      const [w1,b1,w2,b2]=heads[i];
-      linear(i<3?mean:both,w1,b1,hidden,true);
+    for(const [w1,b1,w2,b2] of heads){
+      linear(mean,w1,b1,hidden,true);
       linear(hidden,w2,b2,logits,false);
       const max=Math.max(...logits);
       let norm=0;
       for(let j=0;j<5;j++)norm+=Math.exp(logits[j]-max);
-      const weight=(i<3?.1:.9)/(3*norm);
+      const weight=1/(heads.length*norm);
       for(let j=0;j<5;j++)scores[j]+=Math.exp(logits[j]-max)*weight;
     }
     return scores;

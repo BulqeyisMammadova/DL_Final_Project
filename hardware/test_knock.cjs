@@ -7,22 +7,23 @@ const vm=require('node:vm');
 const read=name=>fs.readFileSync(path.join(__dirname,'pc',name),'utf8');
 const KnockSequence=vm.runInNewContext(read('knock.js').replace('export class','class')+'\nKnockSequence;');
 const w=read('worker.js');
-const examine=vm.runInNewContext(w.slice(w.indexOf('function examine('),w.indexOf('self.onmessage='))+'\nexamine;',{
-  makePatch:()=>({phase:-1}),classify:()=>({label:1})
+const examine=vm.runInNewContext(read('decision.js').replaceAll('export ','')+'\n'+w.slice(w.indexOf('function classify('),w.indexOf('self.onmessage='))+'\nexamine;',{
+  makePatch:()=>({phase:-1,x:[]}),model:{predict:()=>[.01,.96,.01,.01,.01]}
 });
-function trial(attacks, seconds=7, steady=false) {
+function trial(attacks, seconds=7, steady=false, profile='live') {
   const raw=new Int16Array(seconds*16000);
   for(const ms of attacks)raw.fill(2000,ms*16,(ms+15)*16);
   if(steady)raw.fill(2000);
   const gate=new KnockSequence(),q=[],out=[];
   for(let i=0;i+15600<=raw.length;i+=7680){
-    const decision=examine(q,gate,raw.subarray(i,i+15600),false);
+    const decision=examine(q,gate,raw.subarray(i,i+15600),false,profile);
     assert.equal(gate.ms,(i+15600)/16,'overlap counted twice');
     if(decision?.label===1)out.push(decision.knock);
   }
   return out;
 }
 assert.equal(trial([]).length,0);
+assert.equal(trial([],7,false,'validation').length,11,'validation mode passes every strong model vote before cooldown');
 assert.equal(trial([],7,true).length,0);
 assert.equal(trial([600]).length,0,'one impact, even under repeated strong votes');
 assert.equal(trial([450,1050]).length,0,'two strikes are insufficient');

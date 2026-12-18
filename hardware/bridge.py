@@ -1,4 +1,4 @@
-"""HomeSound · PC-only W3 + loopback MQTT + private Wi-Fi receiver."""
+"""HomeSound · PC-only Balans+Fon D0 + loopback MQTT + private Wi-Fi receiver."""
 import argparse
 import collections
 import datetime as dt
@@ -28,6 +28,11 @@ from qrencoder import QRCode, QRErrorCorrectLevel
 HOME=Path(__file__).resolve().parent
 PRIVATE=[ipaddress.ip_network(i) for i in ('192.168.0.0/16','172.16.0.0/12','10.0.0.0/8')]
 NAMES=('other','door_knock','doorbell','alarm','baby_cry')
+# Winning-class floors, checked again on the PC before MQTT and rounding.
+PROFILES={
+    'validation': ((0,.50,.60,.85,0), 'D0-243-BalansFon-validation'),
+    'live': ((0,.50,.90,.85,.75), 'D0-243-BalansFon-live'),
+}
 TYPES={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'}
 FLOW_CSP="default-src 'none';connect-src 'self';img-src 'self';script-src 'self';style-src 'self';font-src 'self';base-uri 'none';form-action 'none';frame-ancestors 'none'"
 
@@ -194,15 +199,14 @@ class Link:
                 self.stream_id=None
                 if self.air:self.air.end()
 
-    def publish(self,label,score,knock=None):
+    def publish(self,label,score,knock=None,profile='live'):
         if type(label) is not int or not 1<=label<=4:raise ValueError()
         if type(score) not in (int,float) or not math.isfinite(score) or not 0<=score<=1:raise ValueError()
-        if label==1 and score<.70:raise ValueError()
-        # An older dashboard can submit a single strong prediction with no timing.
-        if label==1 and not confirmed_knock(knock):return
-        # Drop weak doorbell predictions before rounding or consuming the cooldown.
-        if label==2 and score<.90:return
-        if label==4 and score<.70:return
+        if type(profile) is not str or profile not in PROFILES:raise ValueError()
+        limits,version=PROFILES[profile]
+        if label==1 and score<limits[label]:raise ValueError()
+        if score<limits[label]:return
+        if label==1 and profile=='live' and not confirmed_knock(knock):return
         with self.send_lock:
             now=time.monotonic()
             with self.lock:
@@ -212,7 +216,7 @@ class Link:
                 event=dict(seq=max(time.time_ns()//1_000_000,self.cursor+1, max((v[1]['seq']+1 for v in self.pending.values()),default=0)),
                     event_id=uuid.uuid4().hex,label=NAMES[label],label_id=label,score=round(score,6),
                     timestamp_utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z'),
-                    model_version='W3-215-D0D1-knock-Lite',class_map_version='5class-v1')
+                    model_version=version,class_map_version='5class-v1')
                 self.pending[event['event_id']]=(now,event.copy())
             try:self.bus.publish(event)
             except Exception as exc:
@@ -222,10 +226,11 @@ class Link:
 
     def pc(self,msg):
         if type(msg)!=dict or type(msg.get('live'))!=bool:raise ValueError()
-        if set(msg)=={'live','label','score'} and msg['live']:
-            self.publish(msg['label'],msg['score'])
-        elif set(msg)=={'live','label','score','knock'} and msg['live'] and msg['label']==1:
-            self.publish(msg['label'],msg['score'],msg['knock'])
+        if msg['live'] and {'label','score'}<=msg.keys() and msg.keys()<={'live','label','score','profile','knock'}:
+            # Apply the live safeguards to untagged events.
+            profile=msg.get('profile','live')
+            if 'knock' in msg and (msg['label']!=1 or profile=='validation'):raise ValueError()
+            self.publish(msg['label'],msg['score'],msg.get('knock'),profile)
         elif set(msg)=={'live'}:
             with self.lock:self.usb=time.monotonic() if msg['live'] else -100
         else:raise ValueError()
@@ -463,7 +468,15 @@ def main():
             return
         launch(app,args.choose)
 
+def check_dashboard():
+    from bf_weights import MODEL_SHA
+    dashboard=HOME/'pc'/'app.html'
+    if not dashboard.is_file() or MODEL_SHA.encode('ascii') not in dashboard.read_bytes():
+        raise RuntimeError('V3.4 Balans+Fon paneli tapılmadı. Yeni ZIP-i ayrıca qovluğa çıxar.')
+
+
 def launch(app,choose):
+    check_dashboard()
     print('HomeSound   /   Wi-Fi + MQTT + iPhone\nŞəbəkə yoxlanılır…',flush=True)
     ips=addresses()
     if not ips:raise RuntimeError('Wi-Fi tapılmadı. Kompüteri və iPhone-u eyni ev Wi-Fi şəbəkəsinə qoş və yenidən başlat.')

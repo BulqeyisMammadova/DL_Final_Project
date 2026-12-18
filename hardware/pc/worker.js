@@ -1,3 +1,4 @@
+import {decide} from './decision.js';
 import {KnockSequence} from './knock.js';
 import {melPatch} from './front.js';
 import {createModel} from './net/model.js';
@@ -43,23 +44,19 @@ function makePatch(raw,use){
  const n=phase(raw);
  return {x:model.embed(melPatch(use&&n>=0?fix(raw,n):raw)),phase:n};
 }
-function classify(q){
+function classify(q,sequence,profile){
  const scores=Array.from(model.predict(q.map(v=>v.x)));
- if(scores.length!==5||scores.some(s=>!Number.isFinite(s)))throw Error('Model nəticəsi düzgün alınmadı.');
- const candidate=scores.indexOf(Math.max(...scores));
- const minimum=candidate===2 ? 0.90 : (candidate===1||candidate===4) ? 0.70 : 0;
- const blocked=scores[candidate]<minimum;
- // Retain the raw scores for the meters. Never promote a runner-up.
- return {scores,label:blocked ? 0 : candidate,blocked:blocked ? candidate : 0,phase:q[2].phase};
+ const result={...decide(scores,profile),phase:q[2].phase};
+ return profile==='validation'?result:sequence.decide(result);
 }
 let epoch=-1,idx=-1,context=[], knocks;
-function examine(q,sequence,patch,use,final=false){
+function examine(q,sequence,patch,use,profile,final=false){
  const fresh=q.length ? patch.subarray(15600-7680) : patch;
  sequence.feed(fresh);
  if(final)sequence.finishAttack();
  const u=makePatch(patch,use);
  q.push(u);if(q.length>3)q.shift();
- return q.length===3 ? sequence.decide(classify(q)) : null;
+ return q.length===3 ? classify(q,sequence,profile) : null;
 }
 self.onmessage=async ev=>{
  const m=ev.data;
@@ -73,7 +70,7 @@ self.onmessage=async ev=>{
   if(m.type==='file'){
    const all=[],q=[], sequence=new KnockSequence(); let slots=0,corrected=0;
    for(let i=0;i+15600<=m.x.length;i+=7680){
-    const result=examine(q,sequence,m.x.subarray(i,i+15600),m.fix,i+15600+80>m.x.length);
+    const result=examine(q,sequence,m.x.subarray(i,i+15600),m.fix,m.profile,i+15600+80>m.x.length);
     slots++;if(q[q.length-1].phase>=0)corrected++;
     if(result)all.push({...result,at:(i+15600)/16000});
     if(slots%4===0)self.postMessage({type:'progress',epoch:m.epoch,n:slots});
@@ -83,14 +80,14 @@ self.onmessage=async ev=>{
    if(end>next && end>=30960){
     sequence.feed(m.x.subarray(next,end));sequence.finishAttack();
     const tail=[30960,23280,15600].map(offset=>makePatch(m.x.subarray(end-offset,end-offset+15600),m.fix));
-    all.push({...sequence.decide(classify(tail)),at:end/16000});
+    all.push({...classify(tail,sequence,m.profile),at:end/16000});
    }
    self.postMessage({type:'file',all,slots,corrected,epoch:m.epoch});return;
   }
   if(!knocks||epoch!==m.epoch||m.index!==idx+1){context=[];knocks=new KnockSequence()}
   epoch=m.epoch;idx=m.index;
   const start=performance.now();
-  const result=examine(context,knocks,m.x,m.fix);
+  const result=examine(context,knocks,m.x,m.fix,m.profile);
   self.postMessage({type:'live',epoch,index:idx,result,sourceTime:m.sourceTime,ms:performance.now()-start,clock:m.clock});
  }catch(e){self.postMessage({type:'error',epoch:m.epoch,message:e.message})}
 }

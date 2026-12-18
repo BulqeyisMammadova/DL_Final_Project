@@ -12,7 +12,7 @@ class KnockGate(unittest.TestCase):
         self.link.bus = Mock(ready=True)
         self.link.bus.publish.side_effect = self.link.receive
         self.knock = dict(hits=3, spanMs=2500, maxGapMs=1500, supportMs=480)
-        self.event = dict(live=True, label=1, score=.70, knock=self.knock)
+        self.event = dict(live=True, label=1, score=.50, knock=self.knock)
 
     def test_bad_or_missing_evidence_never_starts_cooldown(self):
         self.link.pc(dict(live=True, label=1, score=.999))
@@ -36,14 +36,14 @@ class KnockGate(unittest.TestCase):
     def test_boundary_and_repeat(self):
         self.assertLessEqual(len(json.dumps(self.event).encode()), 160)
         with self.assertRaises(ValueError):
-            self.link.pc(dict(self.event, score=.69999))
+            self.link.pc(dict(self.event, score=.49999))
         with self.assertRaises(ValueError):
             self.link.pc(dict(self.event, label=2, score=.98))
         self.assertEqual(self.link.pc(self.event)['label'], 1)
         self.link.pc(self.event)
         self.link.bus.publish.assert_called_once()
         event = self.link.bus.publish.call_args.args[0]
-        self.assertEqual((event['label'], event['score']), ('door_knock', .70))
+        self.assertEqual((event['label'], event['score']), ('door_knock', .50))
         self.assertNotIn('knock', event)
 
 

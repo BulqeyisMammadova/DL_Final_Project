@@ -3,3 +3,5 @@
 *.woff binary
 *.webp binary
 *.png binary
+balans_fon/weights/*.pt binary
+balans_fon/report/* text eol=lf

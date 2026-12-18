@@ -3,7 +3,7 @@ const BIN = 80;                     // 5 ms
 const MIN_GAP = 150, MAX_GAP = 1500;
 const MIN_HITS = 3, WINDOW = 2500;
 const VOTE_HOP = 480, VOTE_LIMIT = 1440;
-const CONTEXT = 1935;              // longest W3 context containing the last hit
+const CONTEXT = 1935;              // longest model context containing the last hit
 
 export class KnockSequence {
   constructor() {
@@ -67,7 +67,7 @@ export class KnockSequence {
   }
 
   decide(result) {
-    // The ordinary classifier already tests that knock wins at >=70%.
+    // The ordinary classifier already tests that knock wins at >=50%.
     if (result.label !== 1) return result;
     const hits = this.times.length;
     const spanMs = hits ? this.last - this.times[0] : 0;

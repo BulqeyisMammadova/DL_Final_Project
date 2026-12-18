@@ -158,6 +158,8 @@ def run(link, pc, phone, sock):
                     break
                 desktop.wait_for_timeout(50)
             assert link.air.status()['active'], 'Wi-Fi did not start'
+            for option in ('#liveMode','#validationMode'):
+                assert desktop.is_disabled(option)
             sender.beacon('corrupt')
             sender.beacon()
             prev = link.last
@@ -172,7 +174,8 @@ def run(link, pc, phone, sock):
             wait_text(mobile, '#alarm h1', 'Qapı zəngi çalır')
             wait_text(desktop, '#receipt', 'Telefon ekranında göstərildi')
             assert link.last != prev and link.last == link.seen
-            print('Valid encrypted Wi-Fi audio, W3 doorbell, MQTT, phone render, and receipt passed.')
+            assert link.queue[-1][1]['model_version']=='D0-243-BalansFon-live'
+            print('Valid encrypted Wi-Fi audio, Balans+Fon doorbell, MQTT, phone render, and receipt passed.')
             mobile.click('#ack')
             desktop.click('#wifi')
             for i in range(80):

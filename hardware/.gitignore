@@ -22,3 +22,9 @@ diagnostics/usb/HomeSound_USB.html
 *backup*
 watch-topic.txt
 watch-symbols.json
+
+# Only the three reviewed, trained heads for the live Balans+Fon model.
+!balans_fon/weights/BalansFon_seed17.pt
+!balans_fon/weights/BalansFon_seed42.pt
+!balans_fon/weights/BalansFon_seed2026.pt
+pc/template.html

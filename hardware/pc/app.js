@@ -1,3 +1,5 @@
+import {startModel} from './weights.js';
+import {gates,scoreText} from './decision.js';
 import {watchPanel} from './watch.js';
 import {wireless} from './wireless.js';
 let network='usb', paired=false,airError='';
@@ -8,20 +10,36 @@ const names=['Digər səs','Qapı döyülməsi','Qapı zəngi','Alarm','Körpə 
 const map=['other','door_knock','doorbell','alarm','baby_cry'];
 const sec=n=>n.toFixed(2).replace('.',',')+' s';
 const pct=n=>(100*n).toFixed(1).replace('.',',')+'%';
-function scoreText(score,id){
- // Show scores below a threshold honestly even if the meter rounds them up.
- const min=id===2 ? .90 : (id===1||id===4) ? .70 : 0;
- return score<min && pct(score)===pct(min) ? '<'+pct(min) : pct(score);
-}
+let profile='live';
 const meters=names.map((s,i)=>{
- if(i===1)s+=' <small class="gate">2,5 s · 3+ zərbə</small>';
- if(i===2)s+=' <small class="gate">Hədd 90%</small>';
- if(i===4)s+=' <small class="gate">Hədd 70%</small>';
+ s+=' <small class="gate" hidden></small>';
  const d=document.createElement('div');d.className='meter';
  d.innerHTML='<div class="row"><span>'+s+'</span><b>—</b></div><div class="track"><i></i></div>';
  u.scores.append(d);return d;
 });
+function applyProfile(){
+ profile=u.validationMode.checked?'validation':'live';
+ u.profileTitle.textContent=profile==='live'?'Canlı':'Model hədləri';
+ u.filterHint.textContent=profile==='live'
+  ?'Qapı zəngi 90% · Körpə ağlaması 75% · 2,5 saniyədə ən azı 3 zərbə'
+  :'Qapı zəngi 60% · Körpə ağlaması üçün əlavə hədd yoxdur · Tək zərbə də bildiriş yarada bilər';
+ meters.forEach((m,i)=>{
+  const badge=m.querySelector('small'),minimum=gates[profile][i];
+  badge.textContent=minimum?'Hədd '+Math.round(minimum*100)+'%':'';
+  if(i===1&&profile==='live')badge.textContent+=' · 2,5 s · 3+ zərbə';
+  badge.hidden=!minimum;
+ });
+}
 let worker,run=0,ready=false,mode='idle',ctrl,buf,fill,ix,waiting,decisions,last,events,trend=[],current=0,bellAt=0;
+function changeProfile(){
+ if(mode!=='idle')return;
+ applyProfile();
+ reset('SƏS MƏNBƏYİ');
+ state('Model hazırdır');
+ hint('Rejim dəyişdi. Wi-Fi ilə başlat və ya WAV faylı aç.');
+}
+u.liveMode.onchange=u.validationMode.onchange=changeProfile;
+applyProfile();
 function state(t,level='ok'){u.state.textContent=t;u.state.className=level}
 function hint(t,err=false){u.hint.textContent=t;u.hint.className=err?'bad':''}
 function setMode(v){
@@ -30,7 +48,7 @@ function setMode(v){
  u.usb.textContent=active?'Dayandır':v==='closing'?'Port bağlanır…':'USB sınağı';
  u.usb.classList.toggle('stop',active);
  u.open.disabled=!ready||v!=='idle';
- for(const el of [u.gain,u.slot,u.fix])el.disabled=v!=='idle';
+ for(const el of [u.gain,u.slot,u.fix,u.liveMode,u.validationMode])el.disabled=!ready||v!=='idle';
  u.ring.disabled=true;
 }
 function draw(){
@@ -57,13 +75,13 @@ function reset(source){
  run++;waiting=ix=fill=decisions=events=current=0;buf=new Int16Array(15920);
  trend=[];draw();u.trackLog.replaceChildren();u.empty.hidden=false;u.meta.textContent=u.alert.textContent='';u.source.textContent=source;
  last=Array(5).fill(-Infinity);u.count.textContent='0 qərar';u.rate.textContent='16 kHz · mono';u.clock.textContent='';u.span.textContent='1,935 saniyə';
- clearScore('Səs gözlənilir','W3 · 5 səs sinfi');
+ clearScore('Səs gözlənilir','Balans+Fon · 5 səs sinfi');
 }
 function show(result,sub){
  const {label,scores,blocked,pending}=result;
  u.label.textContent=blocked?'Həddən aşağı':names[label];u.label.className=label?'hot':'';
  u.sub.textContent=blocked?names[blocked]+' · hadisə qeydə alınmadı':sub;
- u.pct.textContent=scoreText(scores[blocked||label],blocked||label);
+ u.pct.textContent=scoreText(scores[blocked||label],blocked||label,profile);
  if(pending&&mode==='file'){
   u.label.textContent='Təsdiqlənmədi';u.pct.textContent='';u.sub.textContent='Döyüntü şərtləri ödənmədi';
  }else if(pending){
@@ -72,14 +90,14 @@ function show(result,sub){
    pending.hits?pending.hits+' zərbə · '+sec(pending.spanMs/1000)+(pending.hits>=3?' · səs yoxlanır':' · təkrar gözlənilir'):'Ardıcıl zərbələr gözlənilir';
  }
  meters.forEach((m,i)=>{
-  m.querySelector('i').style.width=(100*scores[i])+'%';m.querySelector('b').textContent=scoreText(scores[i],i);
+  m.querySelector('i').style.width=(100*scores[i])+'%';m.querySelector('b').textContent=scoreText(scores[i],i,profile);
   m.classList.toggle('top',!pending&&!blocked&&i===label);
  });
  u.count.textContent=decisions+' qərar';
 }
 function addEvent(r,t){
  const id=r.label;
- if(!id||(id===1&&!r.knock)||t-last[id]<5)return;
+ if(!id||(id===1&&profile==='live'&&!r.knock)||t-last[id]<5)return;
  last[id]=t;events++; if(mode==='live')syncPhone(r);u.empty.hidden=true;
  const li=document.createElement('li');
  const ts=document.createElement('time'),text=document.createElement('b'),prob=document.createElement('span');
@@ -95,7 +113,7 @@ function fail(t){
 }
 function onMessage({data:m}){
  if(m.type==='ready'){
-  ready=true;setMode('idle');state('W3 hazırdır');
+  ready=true;setMode('idle');state('Model hazırdır');
   hint('Əvvəlcə iPhone bağlantısını sına. Wi-Fi quraşdırıldıqdan sonra “Wi-Fi ilə başlat” düyməsinə bas.');return;
  }
  if(m.type==='error'&&(!ready||m.epoch===run)){
@@ -150,7 +168,7 @@ function frame(x,s){const resume=performance.now()-pairBeat>1100;pairBeat=perfor
  if(fill>=15600){
   if(waiting<3){
    const patch=buf.slice(0,15600);
-   worker.postMessage({type:'live',epoch:run,index:ix,x:patch,clock:performance.now(),sourceTime:current,fix:u.fix.checked},[patch.buffer]);waiting++;
+   worker.postMessage({type:'live',profile,epoch:run,index:ix,x:patch,clock:performance.now(),sourceTime:current,fix:u.fix.checked},[patch.buffer]);waiting++;
   }else{
    u.alert.textContent='Model gecikir. Köhnə səs hissəsi ötürüldü.';clearScore('Emal gecikir','Yeni səs gözlənilir');
   }
@@ -212,7 +230,7 @@ u.file.onchange=async()=>{
   const n=Math.floor(x.length/250);
   for(let i=0;i<250;i++){let v=0;for(let j=i*n;j<(i+1)*n;j++)v=Math.max(v,Math.abs(x[j]));trend.push(v)}
   draw();hint('WAV təhlil olunur…');clearScore('Təhlil edilir…',f.name.slice(0,66));
-  worker.postMessage({type:'file',epoch:run,x,fix:u.fix.checked},[x.buffer]);
+  worker.postMessage({type:'file',profile,epoch:run,x,fix:u.fix.checked},[x.buffer]);
  }catch(e){fail(e.message);setMode('idle')}
 };
 async function load(){
@@ -229,22 +247,7 @@ async function load(){
    for(let k=0;k<block.length;k++)bytes[j++]=block.charCodeAt(k);
   }
   u.weights.remove();u.engine.remove();
-
-  const n=5585886,cut=4120971;
-  const high=new Uint8Array(await new Response(new Blob([bytes.subarray(0,cut)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  const fp=new Float32Array(n);
-  if(high.length!==n||bytes.length!==cut+Math.ceil(n*6/8))throw Error('Model faylı tam deyil.');
-  const table=new Float32Array(16384);
-  for(let a=0;a<table.length;a++){
-    const e=(a>>>8)&31,m=a&255;
-    table[a]=(a&8192?-1:1)*(e===0?m*2**-22:(256+m)*2**(e-23));
-  }
-  for(let i=0;i<n;i++){
-   const b=6*i,of=cut+(b>>>3);
-   fp[i]=table[(high[i]<<6)|(((bytes[of]|(bytes[of+1]<<8))>>>(b&7))&63)];
-  }
-  worker.postMessage({type:'init',data:fp.buffer},[fp.buffer]);
-
+  await startModel(worker,bytes);
  }catch(e){fail(e.message)}
 }
 let pairBeat=-Infinity,busyPoll=false,lastUpdate=0,nextUpdate=0,requestedPing=0,pingTime=0,pinging=false;
@@ -264,8 +267,8 @@ async function syncPhone(ev){
  try{
   const msg={live:active};
   if(active&&ev){
-   msg.label=ev.label;msg.score=ev.scores[ev.label];
-   if(ev.label===1)msg.knock=ev.knock;
+   msg.profile=profile;msg.label=ev.label;msg.score=ev.scores[ev.label];
+   if(ev.knock)msg.knock=ev.knock;
   }
   const res=await fetch('state',{method:'POST',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(msg),signal:AbortSignal.timeout(2300)});
   if(!res.ok)throw Error();

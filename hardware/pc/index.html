@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';worker-src blob:;media-src data: blob:;connect-src 'self';img-src 'self';base-uri 'none';form-action 'none'">
-<title>HomeSound · Wi-Fi və iPhone</title>
+<title>HomeSound · Balans+Fon</title>
 <style>
 *{box-sizing:border-box}body{--teal:#006f65;--gray:#546b74;--line:#d6e2e3;--ink:#122f39;margin:0;background:#f3f8f8;color:var(--ink);font:15px/1.52 "Segoe UI",Arial,sans-serif}
 main{width:min(1050px,95%);margin:26px auto 48px}header,.row,.brand,.buttons,.tags,.actions,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -122,9 +122,21 @@ input,select{accent-color:var(--teal)}select{padding:6px;border:1px solid #adc3c
 @media(max-width:550px){#wsExamples{grid-template-columns:1fr}#wsActions{padding:0 12px 14px}.wsCheck{padding:12px}.wsProbeView{padding:10px}.wsProbeView span{font-size:14px}#wsPanel .buttons #wsDisable{margin:0}}
 #networkCheck{margin:16px 0 0;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;color:#754014;background:#fff4de;border:1px solid #f1dcb6}
 #networkCheck.ok{background:#e8f7f2;color:#15584d;border-color:#cce9e0}
+
+.gate[hidden]{display:none}
+.profiles{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;font-size:14px;line-height:1.35;margin:14px 0 0}
+.profilePick{display:inline-flex;align-items:center;font-weight:600;padding:3px;background:#e2eeed;border-radius:10px;gap:2px}
+.profilePick label{position:relative;cursor:pointer}
+.profilePick input{position:absolute;opacity:0;width:100%;height:100%;margin:0;left:0;top:0;cursor:pointer}
+.profilePick span{display:block;color:#30555a;padding:7px 17px;border-radius:8px}
+.profilePick input:checked+span{color:#fff;background:#006f65}
+.profilePick input:focus-visible+span{outline:3px solid #ecad4d;outline-offset:2px}
+.profilePick input:disabled{cursor:default}
+#filterHint{flex:1 1 255px;line-height:1.45}
+@media(max-width:600px){.profiles{gap:9px 13px}#filterHint{flex-basis:100%}}
 </style>
 </head><body><main>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M3 16v2M9.5 11v12M16 4v24M22.5 8v16M29 14v4"/></svg>HomeSound</div><div class="tags">Team 13 · W3 Lite<span id="state" role="status">Model yüklənir…</span></div></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M3 16v2M9.5 11v12M16 4v24M22.5 8v16M29 14v4"/></svg>HomeSound</div><div class="tags">Balans+Fon · <b id="profileTitle">Canlı</b><span id="state" role="status">Model yüklənir…</span></div></header>
 <div id="networkCheck" role="status" hidden></div>
 <section class="pair" aria-label="iPhone bağlantısı">
  <img id="qr" width="178" height="178" src="pair.svg" alt="iPhone kamerası ilə oxut">
@@ -177,6 +189,13 @@ input,select{accent-color:var(--teal)}select{padding:6px;border:1px solid #adc3c
 </section>
 </fieldset></details>
 <div class="wifirow"><div><strong id="wireInfo">Mikrofon yoxlanılır…</strong><div id="wireHelp">İlk quraşdırma üçün USB kabelini qoş.</div></div><a id="configure" href="setup.html">Wi-Fi-ı qur</a></div>
+<section class="profiles" aria-label="Tanıma rejimi">
+ <div class="profilePick" role="radiogroup" aria-describedby="filterHint" aria-label="Qərar qaydası">
+  <label><input type="radio" id="liveMode" name="profile" disabled value="live" autocomplete="off" checked><span>Canlı</span></label>
+  <label><input type="radio" id="validationMode" name="profile" disabled value="validation" autocomplete="off"><span>Model hədləri</span></label>
+ </div>
+ <small id="filterHint" role="status"></small>
+</section>
 <div class="buttons">
 <button class="primary" id="wifi" disabled>Wi-Fi ilə başlat</button><button id="usb" disabled>USB sınağı</button>
 <button id="ring" disabled>Zəngi səsləndir</button>
@@ -189,7 +208,7 @@ input,select{accent-color:var(--teal)}select{padding:6px;border:1px solid #adc3c
 <div class="row"><span id="source" class="eyebrow">SƏS MƏNBƏYİ</span><small id="clock">16 kHz · mono</small></div>
 <div><div id="result"><h1 id="label">Səs gözlənilir</h1><span id="pct"></span></div><div id="sub">ESP8266 + INMP441</div></div>
 <canvas id="wave" aria-label="Səsin dəyişən səviyyəsi"></canvas>
-<div class="row"><small id="rate">ESP8266 · W3</small><small id="count">0 qərar</small></div></section>
+<div class="row"><small id="rate">ESP8266 · D0</small><small id="count">0 qərar</small></div></section>
 <section class="box"><div class="row"><h2>Modelin qiymətləri</h2><small id="span">1,935 saniyə</small></div><div id="scores"></div></section></div>
 <section class="box" style="margin-top:17px"><div class="row"><h2>Tanıdığı səslər</h2><small id="suppress">Eyni səs üçün 5 saniyə fasilə</small></div>
 <div id="receipt" role="status">Canlı səs hadisəsi gözlənilir</div><p id="empty">Qapı döyülməsi, qapı zəngi, alarm və körpə ağlaması burada görünəcək.</p><ol id="trackLog"></ol><div id="meta"></div><div id="alert" role="alert"></div>
@@ -201,7 +220,11 @@ input,select{accent-color:var(--teal)}select{padding:6px;border:1px solid #adc3c
 <label>Gücləndirmə <select id="gain"><option>2</option><option>4</option><option selected>8</option><option>16</option></select></label>
 <label>Kanal <select id="slot"><option value="2">Avtomatik</option><option value="1">1</option><option value="0">0</option></select></label></div>
 <p>Gücləndirmə və kanal yalnız USB üçün tətbiq olunur. Hər dördüncü nümunədə eyni təkrar ardıcıl görünəndə proqram həmin nümunələri çıxarır və siqnalı 16 kHz-ə uyğunlaşdırır. Bu üsul itmiş məlumatı bərpa etmir. Orijinal faylın dəyişmir. Müqayisə üçün düzəlişi söndürüb eyni WAV faylını yenidən aç.</p></details>
-<details><summary>Model, məxfilik və mənbə</summary><p>W3-215-D0D1-knock · 5class-v1. Lite versiyasında çəki dəyərləri 14 bitə yuvarlaqlaşdırılıb. YAMNet və hər biri üç təlimdən ibarət D0 (10%) və D1 (90%) modelləri. Qərar hər 0,48 saniyədən bir yenilənir. Ən yüksək qiymət qapı zənginə aiddirsə, hadisə üçün ən azı 90% lazımdır. Körpə ağlaması üçün ən azı 70% lazımdır. Qapı döyülməsi üçün 2,5 saniyə ərzində ən azı 3 ayrı zərbə eşidilməli və model ən azı iki dəfə bunu 70% və ya daha yüksək qiymətlə təsdiqləməlidir. Zərbələr arasında 1,5 saniyədən uzun fasilə sayımı yenidən başladır. Bir seriya üçün bir bildiriş göndərilir. Həddən aşağı nəticə yalnız qiymətlərdə görünür, tarixçəyə yazılmır və telefona göndərilmir. Faizlər modelin qiymətləridir. “Digər səs” ayrıca hadisə yaratmır.</p>
+<details><summary>Model, məxfilik və mənbə</summary>
+<p>HomeSound V3.4 · Balans+Fon · D0 · 5class-v1. YAMNet səsi təhlil edir. Ayrı-ayrılıqda təlim keçmiş üç modelin (17, 42, 2026) siniflər üzrə verdiyi ehtimalların ortası hesablanır. Hər 0,48 saniyədə son 1,935 saniyəlik səs üçün qərar verilir. Yalnız ən yüksək qiyməti alan sinfin həddi yoxlanılır.</p>
+<p>“Model hədləri” rejimində qapı döyülməsi üçün 50%, qapı zəngi üçün 60%, alarm üçün 85% tələb olunur. Körpə ağlaması üçün əlavə hədd yoxdur. Bu hədlər ayrıca yoxlama dəstində seçilib. Canlı səsdə və WAV fayllarında qərarlar qısa, üst-üstə düşən hissələr üzrə verilir.</p>
+<p>Başlanğıcda “Canlı” rejimi seçilir. Bu rejim qapı zənginin həddini 90%-ə, körpə ağlamasının həddini 75%-ə qaldırır. Qapı döyülməsi üçün 2,5 saniyədə ən azı üç ayrı zərbə və iki uyğun qərar tələb olunur. Zərbələr arasında 1,5 saniyədən çox fasilə olsa, sayım yenidən başlayır.</p>
+<p>Rejimi dəyişmək üçün əvvəlcə dinləməni dayandır. Həddən aşağı nəticə və “Digər səs” bildiriş yaratmır. Eyni sinif üçün bildirişlər arasında ən azı 5 saniyə fasilə olur.</p>
 <p>Səs kompüterdə işlənir. Bu səhifə lövhəyə proqram yazmır, internetə səs göndərmir. Wi-Fi rejimində səs lövhədən kompüterə şifrəli göndərilir. Telefona hadisələr və sınaq təsdiqi yerli HTTP vasitəsilə ötürülür. Səhifəni yalnız şəxsi ev şəbəkəndə işə sal. Canlı səs saxlanmır. Sınaq üçün istifadə et. Təhlükə xəbərdarlıqları üçün yalnız bu prototipə güvənmə.</p>
 <p>Qapı zəngi nümunəsi təlim dəstindəki Froey_ • Freesound 834128, CC0 1.0 səsidir. Bu, müstəqil dəqiqlik sınağı deyil. YAMNet kodu Google TensorFlow Models layihəsindən brauzerə uyğunlaşdırılıb. Copyright 2019 The TensorFlow Authors. Apache 2.0.</p><pre id="license">__LICENSE__</pre></details>
 </footer></main>

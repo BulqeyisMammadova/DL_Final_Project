@@ -68,8 +68,27 @@ def run(pc, phone, https):
                 page.route('**/*', intercept)
                 page.on('pageerror', lambda e: errors.append(str(e)))
             desk.goto(pc)
-            wait_text(desk, '#scores', 'Hədd 70%')
-            assert 'Hədd 70%' in desk.locator('#scores .meter').nth(4).inner_text()
+            wait_text(desk, '#scores', 'Hədd 50%')
+            desk.wait_for_selector('#liveMode:enabled', state='attached')
+            assert desk.is_checked('#liveMode')
+            meters=desk.locator('#scores .meter')
+            assert 'Hədd 75%' in meters.nth(4).inner_text()
+            assert 'Hədd 85%' in meters.nth(3).inner_text()
+            assert 'Hədd 90%' in meters.nth(2).inner_text()
+            assert '3+ zərbə' in meters.nth(1).inner_text()
+            assert desk.inner_text('#profileTitle')=='Canlı'
+            desk.click('#validationMode')
+            assert desk.is_checked('#validationMode')
+            assert 'Hədd 60%' in meters.nth(2).inner_text()
+            assert 'zərbə' not in meters.nth(1).inner_text()
+            assert desk.inner_text('#profileTitle')=='Model hədləri'
+            assert 'Hədd 50%' in meters.nth(1).inner_text()
+            assert 'Hədd 85%' in meters.nth(3).inner_text()
+            assert 'Hədd' not in meters.nth(4).inner_text()
+            desk.click('#liveMode')
+            assert 'Hədd 75%' in meters.nth(4).inner_text()
+            assert 'Hədd 90%' in meters.nth(2).inner_text()
+            assert '3+ zərbə' in meters.nth(1).inner_text()
             screen = browser.new_page(viewport={'width': 1280, 'height': 800})
             screen.set_default_timeout(6500)
             screen.on('pageerror', lambda e: errors.append(str(e)))
@@ -147,9 +166,10 @@ def run(pc, phone, https):
             before = json.loads(call(phone, 'events'))['cursor']
             state(label=1, score=.999)
             state(label=2, score=.89999)
-            state(label=4, score=.69999999)
+            state(label=4, score=.74999999, profile='live')
+            state(label=3, score=.84999999, profile='live')
             assert state()['last'] == 0 and connection.request.call_count == 1
-            state(label=1, score=.95, knock=dict(hits=3, spanMs=1300, maxGapMs=800, supportMs=480))
+            state(label=1, score=.95, profile='live', knock=dict(hits=3, spanMs=1300, maxGapMs=800, supportMs=480))
             wait_text(mobile, '#alarm h1', 'Qapı döyülür')
             wait_text(screen,'.mobile h2','Qapı döyülür')
             wait_text(screen,'.display b','Qapı döyülür')
@@ -165,6 +185,7 @@ def run(pc, phone, https):
             data = call(phone, 'events?after=' + str(before))
             assert topic.encode() not in data and b'watch' not in data
             assert [item['label'] for item in json.loads(data)['events']] == ['door_knock']
+            assert json.loads(data)['events'][0]['model_version']=='D0-243-BalansFon-live'
             assert all(topic not in url for url in requests)
             print('Confirmed knock traversed MQTT, phone and mock HTTPS. No topic in LAN requests.')
 

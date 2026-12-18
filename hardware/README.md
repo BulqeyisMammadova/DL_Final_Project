@@ -1,23 +1,23 @@
-# HomeSound V3.2 · ESP8266, Wi-Fi, iPhone and HONOR Watch 4
+# HomeSound V3.4 · Balans+Fon, ESP8266, Wi-Fi, iPhone and HONOR Watch 4
 
-The INMP441 microphone streams audio from the NodeMCU to a Windows PC over Wi-Fi. The PC runs the five-class W3 Lite model in Chrome and publishes confirmed events to a local MQTT broker. Safari shows animated alerts while the phone page is open. Optional ntfy notifications can also reach the iPhone lock screen and a paired HONOR Watch 4.
+The INMP441 microphone streams audio from the NodeMCU to a Windows PC over Wi-Fi. The PC runs the five-class Balans+Fon model (YAMNet plus three D0 classifiers) in Chrome and publishes confirmed events to a local MQTT broker. Safari shows animated alerts while the phone page is open. Optional ntfy notifications can also reach the iPhone lock screen and a paired HONOR Watch 4.
 
 ## Windows quick start
 
-Use the separately distributed **HomeSound_Avto_V32.zip**. Extract it to its own folder and open **BASLA.cmd**. For Azerbaijani instructions see [OXU.txt](OXU.txt).
+Use the separately distributed **HomeSound_BalansFon_V34.zip**. Extract it to its own folder and open **BASLA.cmd**. For Azerbaijani instructions see [OXU.txt](OXU.txt).
 
 To run the Git checkout with the tested model and firmware, use Python 3.9+ and run the following in PowerShell from the repository root. The release ZIP stays outside Git.
 
 ```powershell
-py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_Avto_V32.zip"
+py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_BalansFon_V34.zip"
 .\hardware\BASLA.cmd
 ```
 
-The importer checks SHA-256 for the dashboard with embedded model weights, the USB setup page with firmware and the CC0 doorbell sample. It installs only these three local files. If an older file differs, move that file outside the checkout and rerun the importer. The previous dashboard lacks the new notification controls. See [DEVELOP.md](DEVELOP.md) for rebuild instructions.
+The importer checks SHA-256 for the dashboard with embedded model weights, the USB setup page with firmware and the CC0 doorbell sample. It installs only these three local files. If an older file differs, move that file outside the checkout and rerun the importer. The launcher rejects dashboards that lack the expected model fingerprint. See [DEVELOP.md](DEVELOP.md) for rebuild instructions.
 
 1. Close any previous HomeSound terminal with Ctrl+C. Put the computer and iPhone on the same trusted network. Keep the terminal open. Approve the optional Private-network firewall rules only if appropriate for that network.
 2. Scan the main QR code using the iPhone camera and open the link in Safari. Click **MQTT-ni yoxla** and check the receipt on the PC. This test leaves the microphone off.
-3. For a new board, open **Wi-Fi ayarları**, connect over USB, back up the board when prompted and configure a 2.4 GHz network. A previously paired device on that network only needs power. The Wi-Fi firmware is unchanged in V3.2.
+3. For a new board, open **Wi-Fi ayarları**, connect over USB, back up the board when prompted and configure a 2.4 GHz network. A previously paired device on that network only needs power. The Wi-Fi firmware is unchanged in V3.4.
 4. Once the dashboard shows the ESP address, select **Wi-Fi ilə başlat**. Use **Zəngi səsləndir** to test the microphone. Keep the PC running during monitoring.
 
 ### Watch notifications
@@ -28,15 +28,18 @@ Enable notifications for the session after reviewing the consent prompt. **ntfy-
 
 The watch mirrors iPhone notifications. On iOS check Share System Notifications for the watch and Notification Center for ntfy. In HONOR Health, enable the relevant app or Others. The animated display runs on the phone. The watch controls its own screen and vibration.
 
-### Detection rules
+### Balans+Fon on the PC
 
-| Sound | Notification rule |
-| --- | --- |
-| Doorbell | Winning score of at least 90% |
-| Baby crying | Winning score of at least 70% |
-| Knocking | At least three distinct hits within 2.5 seconds and two qualifying model votes at 70% or above |
+The [three trained classifiers](balans_fon/weights) from job 243 use the same frozen YAMNet encoder. The [validation report](balans_fon/report/comparison.csv) records model selection. The [decision rule](balans_fon/report/candidate.json) specifies the original thresholds. The Windows package includes the complete inference model. The ESP only streams audio.
 
-These thresholds control when to alert. They do not measure accuracy. The alarm filter is unchanged. The exact timing rules and limits are in [DEVELOP.md](DEVELOP.md).
+| Profile | Knock | Doorbell | Alarm | Baby crying |
+| --- | --- | --- | --- | --- |
+| Canlı (default) | 50% and three hits in 2.5 seconds with two model votes | 90% | 85% | 75% |
+| Model hədləri | 50% | 60% | 85% | Winning class |
+
+Stop listening to switch profiles. The winning class must meet its own threshold. The PC suppresses repeat alerts for the same class for five seconds.
+
+The tuned classifier got 648 of 687 clean validation clips right (94.32%), detected 120 of 145 target events (82.76%) and produced 14 false alerts in 0.969 background hours. The project targets of at least 85% event recall and at most two false alerts per background hour remain unmet. These measurements use whole validation clips and the tuned thresholds. The default live profile uses short sliding windows and additional filters. Its field accuracy and independent test performance remain unmeasured.
 
 ## Firmware and diagnostics
 

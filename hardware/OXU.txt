@@ -1,4 +1,13 @@
-﻿HomeSound V3.2 • Windows, iPhone və HONOR Watch 4
+﻿HomeSound V3.4 - Balans+Fon • Windows, iPhone və HONOR Watch 4
+
+Canlı sınaq
+1. Köhnə HomeSound terminalında Ctrl+C bas. ZIP-i ayrıca qovluğa çıxar və BASLA.cmd-ni aç. Şəbəkə dəyişməyibsə, ESP8266 powerbankda qala bilər. Çəkilər paketdədir.
+2. Yuxarıda “Balans+Fon · Canlı” yazısını yoxla. iPhone ilə əsas QR kodu oxut və Safari-də aç. Saat üçün HONOR Watch 4 bölməsində bildirişləri aktivləşdir. Əvvəlki ntfy abunəni saxla.
+3. ESP8266-nın ünvanı görünəndə “Wi-Fi ilə başlat” seç. “Zəngi səsləndir” düyməsi ilə yoxla. Eyni səsi təkrar sınamaq üçün ən azı 5 saniyə gözlə.
+
+“Canlı” rejimində qapı zəngi üçün 90%, alarm üçün 85%, körpə ağlaması üçün 75% hədd qoyulub. Qapı döyülməsi üçün 2,5 saniyədə üç ayrı zərbə və ən azı 50% bal alan iki uyğun model qərarı lazımdır.
+“Model hədləri” seçimi eyni modelə təlimdən sonra seçilən hədləri tətbiq edir. Bu rejimdə zəngin həddi 60%-dir, körpə ağlaması üçün əlavə hədd yoxdur və tək zərbə bildiriş yarada bilər. Dəyişmək üçün əvvəlcə “Dayandır” seç.
+Hər iki rejimdə yalnız ən yüksək balı alan sinif yoxlanır. Bal həddən aşağıdırsa bildiriş getmir. Rejimi dəyişmək üçün yeni proqram və ya USB lazım deyil. Brauzeri yenidən açanda “Canlı” seçilir.
 
 Bildiriş iPhone-a çatmırsa
 1. Əvvəlki HomeSound terminalında Ctrl+C bas. Yeni ZIP-i ayrıca qovluğa çıxar və BASLA.cmd-ni aç. ntfy kanalını dəyişmə.
@@ -17,7 +26,7 @@ Nəticəni necə oxumalı
 • iPhone-a gəlib saatda işarə əvəzinə ulduz görünürsə “Qısa başlıq” seç. İşarənin görünməsi saatın şriftindən asılıdır.
 
 V3-də “Firewall yoxlaması tamamlanmadı” çıxırdısa
-Köhnə terminalda Ctrl+C bas. Bu ZIP-i ayrıca qovluğa çıxar. Yeni BASLA.cmd faylını aç. Qara pəncərədə “HomeSound V3.2” görməlisən. Windows PowerShell üçün ayrıca icazə pəncərəsi açılsa, yalnız etibarlı şəxsi şəbəkəndə razısansa “Yes” bas. Artıq uyğun qaydalar varsa əlavə icazə istənmir.
+Köhnə terminalda Ctrl+C bas. Bu ZIP-i ayrıca qovluğa çıxar. Yeni BASLA.cmd faylını aç. Qara pəncərədə “HomeSound V3.4 - Balans+Fon” görməlisən. Windows PowerShell üçün ayrıca icazə pəncərəsi açılsa, yalnız etibarlı şəxsi şəbəkəndə razısansa “Yes” bas. Artıq uyğun qaydalar varsa əlavə icazə istənmir.
 ESP8266-nı powerbankda saxla. Səhifədə ESP8266-nın IP ünvanı görünəndə “Wi-Fi ilə başlat” düyməsinə bas. iPhone üçün əvvəlki Safari səhifəsini bağla və yeni QR kodu oxut. ntfy abunəsini dəyişmə. Bu düzəliş üçün USB və ya lövhəyə proqram yazmaq lazım deyil.
 Xəta varsa, HS ilə başlayan kodu və ESP8266 sətrinin mesajını qeyd et. Terminaldakı tam ünvanları, QR kodu, kanal kodunu, açarları və parolları paylaşma.
 
@@ -36,7 +45,7 @@ Xəta varsa, HS ilə başlayan kodu və ESP8266 sətrinin mesajını qeyd et. Te
 3. BASLA.cmd faylını adi qaydada aç. Kompüterdə administrator kimi bütün tətbiqi başlatmağa ehtiyac yoxdur. Windows yalnız yerli Firewall qaydalarını qurmaq üçün Windows PowerShell təsdiqi istəyə bilər. Öz etibarlı şəbəkəndə razısansa “Yes” seç. Terminalı açıq saxla. Eyni qovluqda BASLA.cmd-ni təkrar açsan, işləyən proqramın səhifəsi açılacaq.
 4. iPhone kamerası ilə kompüterdə yuxarıdakı yeni QR kodu oxut. Safari-ni açıq saxla. Kompüterdə “Telefon qoşulub” göründükdə “MQTT-ni yoxla” seç.
 5. “HONOR Watch 4” bölməsində şərtlərlə razısansa xananı işarələ və “Bildirişləri aktivləşdir” seç. Əvvəlki ntfy kodunu dəyişmə. Saatı sınamaq üçün iPhone-u kilidlə və “İki sətri sına” seç. Wi-Fi ilə canlı səs üçün “Wi-Fi ilə başlat” düyməsinə bas. Canlı animasiyanı görmək üçün Safari-ni açıq saxla.
-6. Körpə ağlaması üçün ilkin hədd 70%, qapı zəngi üçün 90%-dir. Modelin ən yüksək balı həddən aşağı olduqda hadisə tarixçəyə və telefona getmir. Qapı döyülməsində 2,5 saniyədə ən azı 3 ayrı zərbə və iki uyğun model qərarı lazımdır. Bu rəqəmlər dəqiqlik ölçüsü deyil. Zəif, uzaq və ya qarışıq səslər nəzərdən qaça bilər.
+6. Standart rejimdə körpə ağlaması üçün hədd 75%, alarm üçün 85%, qapı zəngi üçün 90%-dir. Modelin ən yüksək balı həddən aşağı olduqda hadisə tarixçəyə və telefona getmir. Qapı döyülməsində 2,5 saniyədə ən azı 3 ayrı zərbə və iki uyğun model qərarı lazımdır. Bu rəqəmlər dəqiqlik ölçüsü deyil. Zəif, uzaq və ya qarışıq səslər nəzərdən qaça bilər.
 
 Windows və şəbəkə
 • Python 3.9+ tələb olunur. Kompüterdəki Python 3.11 birinci yoxlanılır. Yeni paket yüklənmir. Wi-Fi ünvanı, portlar və HomeSound üçün Windows Firewall icazəsi yoxlanır. Nəticə Chrome-da yuxarıda görünür.
@@ -90,10 +99,10 @@ Məxfilik
 
 HomeSound · ESP8266 + INMP441 · Wi-Fi, MQTT və iPhone
 
-Qapı zəngi üçün bildiriş həddi 90%-dir. Daha aşağı nəticə kompüterdə görünə bilər, amma tarixçəyə və telefona düşmür. Yüksək hədd bəzi həqiqi zənglərin də nəzərdən qaçmasına səbəb ola bilər.
+“Canlı” rejimində qapı zəngi üçün bildiriş həddi 90%-dir. Daha aşağı nəticə kompüterdə görünə bilər, amma tarixçəyə və telefona düşmür. Yüksək hədd bəzi həqiqi zənglərin də nəzərdən qaçmasına səbəb ola bilər.
 
-Qapı döyülməsi
-2,5 saniyə ərzində ən azı 3 ayrı zərbə eşidilməlidir. Üç zərbə kifayətdir. Dördüncü zərbə eyni seriya üçün ikinci bildiriş yaratmır. Model ən azı iki dəfə qapı döyülməsinə 70% və ya daha yüksək qiymət verməlidir. Zərbələr arasındakı fasilə 1,5 saniyədən çox olarsa, yeni seriya başlayır.
+Qapı döyülməsi (əlavə filtrlər aktiv olduqda)
+2,5 saniyə ərzində ən azı 3 ayrı zərbə eşidilməlidir. Üç zərbə kifayətdir. Dördüncü zərbə eyni seriya üçün ikinci bildiriş yaratmır. Model ən azı iki dəfə qapı döyülməsinə 50% və ya daha yüksək qiymət verməlidir. Zərbələr arasındakı fasilə 1,5 saniyədən çox olarsa, yeni seriya başlayır.
 Sınaq üçün taxtaya bir dəfə vur, sonra 5 saniyə gözlə. Qapını 2 saniyə ərzində 3 və ya 4 dəfə döy. Tək zərbəyə bildiriş gəlməməlidir. Təkrar taxta zərbələri qapı döyüntüsünə bənzəyə bilər.
 
 Şəbəkəni dəyişmisənsə
@@ -101,7 +110,7 @@ ESP hələ köhnə Wi-Fi şəbəkəsinə qoşulmağa çalışırsa, onu bir dəf
 
 Əvvəldən qoşmusansa
 1. Əvvəlki HomeSound terminalını bağla. ESP8266-nı powerbank ilə işə sal. Eyni kompüterdə əvvəlki Windows hesabına daxil ol.
-2. Bu ZIP-i yeni qovluğa çıxar və həmin qovluqdakı BASLA.cmd faylını aç. “Qapı döyülməsi” sətrində “2,5 s · 3+ zərbə”, “Qapı zəngi” sətrində “Hədd 90%” yazısını görəcəksən.
+2. Bu ZIP-i yeni qovluğa çıxar və həmin qovluqdakı BASLA.cmd faylını aç. “Qapı döyülməsi” sətrində “Hədd 50% · 2,5 s · 3+ zərbə”, “Qapı zəngi” sətrində “Hədd 90%” yazısını görəcəksən.
 3. Telefonla kompüter eyni ev şəbəkəsində olsun. iPhone ilə yeni QR kodu oxut, Safari-ni açıq saxla. Kompüterdə “Wi-Fi ilə başlat” seç.
 4. Zəngə oxşayan kənar səsi, sonra həqiqi qapı zəngini sına. Eyni sınaqlar arasında ən azı 5 saniyə gözlə.
 
@@ -130,7 +139,7 @@ Bağlantı alınmasa
 • “MQTT” yazısı kompüterdə daxili brokerin hazır olduğunu göstərir. Əlaqəni ayrıca sınaq təsdiqləyir. Bu sınaq mikrofonu və modelin düzgünlüyünü ölçmür.
 • Telefonun əlaqəsi var, amma “Canlı Wi-Fi” gəlmirsə, lövhənin enerjisini, 2,4 GHz şəbəkəsini və Windows-un özəl şəbəkədə Python icazəsini yoxla. UDP 4210 boş olmalıdır. Routerdə cihazların bir-birinə çıxışı və lokal yayım mümkün olmalıdır. Şəbəkə dəyişibsə, USB ilə Wi-Fi ayarlarını yenilə. Yanlış parol saxlanmır.
 • USB sınağı Wi-Fi-ı müvəqqəti dayandırır. Wi-Fi-a qayıtmaq üçün sınağı dayandır, lövhəni yenidən işə sal və “Wi-Fi ilə başlat” seç.
-• W3 modelində “Digər səs” hadisə yaratmır. WAV seçimi yalnız kompüter sınağıdır. Çox paket itkisi varsa lövhəni müvəqqəti routerə yaxınlaşdır. Siqnal kəsiləndə natamam səs hissələri təhlil edilmir.
+• Balans+Fon modelində “Digər səs” hadisə yaratmır. WAV seçimi yalnız kompüter sınağıdır. Çox paket itkisi varsa lövhəni müvəqqəti routerə yaxınlaşdır. Siqnal kəsiləndə natamam səs hissələri təhlil edilmir.
 
 Məxfilik və sərhədlər
 • Səs lövhədən Wi-Fi ilə yalnız cütləşdirilmiş kompüterə göndərilir. Kompüterdə şəbəkə parolu əvəzinə ayrıca təsadüfi açar %LOCALAPPDATA%\HomeSoundWiFi\pair.key faylında saxlanır. Açara, ehtiyat nüsxələrinə və parollara şəxsi məlumat kimi yanaş.
