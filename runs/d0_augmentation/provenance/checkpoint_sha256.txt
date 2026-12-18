@@ -1,0 +1,3 @@
+b8b1fa4fa14033d8d4d41f9c8a9b0ec814ad1b34bc78aabd977e6c3066e8be19  runs/d0_augmentation/seed-17/best.pt
+6c3638ecb851ba712c23ecf4fe4659e444ff31ca526460dccf1539598746ab7a  runs/d0_augmentation/seed-2026/best.pt
+36fa8a5c655253b5dc2a50390be0416863a15b4fb99dad661868e938c7dde7c2  runs/d0_augmentation/seed-42/best.pt

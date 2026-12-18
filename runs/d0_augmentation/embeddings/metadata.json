@@ -1,0 +1,13 @@
+{
+  "total_train": 3842,
+  "clean_reused": 1921,
+  "augmented_extracted": 1921,
+  "plan_sha256": "1643b5ad4b4382a278fad8e478cd30677dc409dd6322b62a925c3cd993db43bf",
+  "embedding_sha256": "424c090e39805f4b3bad10af79abddb00ecb13e79ff98dae10232f5bcced551b",
+  "clean_cache_sha256": "eec53bfbbae968f54d49ca04f56155d6fc8a2b5745958556e24d1cc0db3ecb0f",
+  "yamnet_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "frontend_sha256": "f000d16191be1c3945808918f72e93bd0d1e8004333e673a399aa61fe96522ae",
+  "encoder_sha256": "c6886f06aa7b66bd3076d41fc16d09ae004f06c0a63aff5d85753bc6ea5f1e81",
+  "torch_version": "2.11.0+cu128",
+  "device": "NVIDIA A100 80GB PCIe MIG 2g.20gb"
+}

@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "mode": "full",
+  "class_map": {
+    "other": 0,
+    "door_knock": 1,
+    "doorbell": 2,
+    "alarm": 3,
+    "baby_cry": 4
+  },
+  "counts": {
+    "train": 3842,
+    "val": 687
+  },
+  "cache": "full-37be1043a54b6109",
+  "version": "5class-v1",
+  "commit": "296c87767b54330e6ec95b763c53fb3f7b2b985b",
+  "torch": "2.11.0+cu128",
+  "device": "cuda",
+  "optimizer": "Adam",
+  "model": "MeanMLP",
+  "loss": "train-weighted CE",
+  "lr": 0.001,
+  "batch_size": 32,
+  "epochs": 30,
+  "patience": 5,
+  "trainer_sha256": "709c90ba3c899048152db28d27eede8ecd7596e45ea3b05c1989e7919b4a255a",
+  "mlp_sha256": "2790f73e245dd9c3a0d78a6a008afa8ff5406ef4513bcc7cec0257dd0452f46f",
+  "experiment": "D0_noise_augmentation",
+  "augmentation_ratio": 0.5,
+  "augmentation_seed": 42,
+  "augmentation_plan_sha256": "1643b5ad4b4382a278fad8e478cd30677dc409dd6322b62a925c3cd993db43bf",
+  "augmented_embedding_sha256": "424c090e39805f4b3bad10af79abddb00ecb13e79ff98dae10232f5bcced551b",
+  "validation_cache_sha256": "9c4b3eea4d58573e43b401383ea1d8f9cf135ebcb10adb8ac9e9dfd3fc7120ed",
+  "baseline_config_path": "/data/teams/team13/homesound_w3_296c877/runs/d0/full-37be1043a54b6109/seed-42-a418f54854/config.json"
+}

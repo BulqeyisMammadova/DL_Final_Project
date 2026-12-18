@@ -1,0 +1,20 @@
+{
+  "augmentation_seed": 42,
+  "augmentation_ratio": 0.5,
+  "total_train": 3842,
+  "clean_train": 1921,
+  "augmented_train": 1921,
+  "train_noise_pool": 370,
+  "snr_levels": [
+    0,
+    10,
+    20
+  ],
+  "manifest_sha256": "2946fe838c451d7d879ae15fe3e267e7d9219b63f512223bb371102df25d8f07",
+  "noise_manifest_sha256": "d55a09c7bdf4dcc842516d997f49c4632bf5263c08a0fdea2b3ba9c26585219f",
+  "plan_sha256": "1643b5ad4b4382a278fad8e478cd30677dc409dd6322b62a925c3cd993db43bf",
+  "policy": "fixed_offline_stratified",
+  "original_plan_sha256": "fc21fb0da8c22604ae0dbb0e538188cfcd76345b5d00b76bd5e45b9015425375",
+  "silence_corrections": 4,
+  "silence_policy": "increment_mix_seed_until_valid"
+}
