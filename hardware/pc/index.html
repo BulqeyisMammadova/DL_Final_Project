@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';worker-src blob:;media-src data: blob:;connect-src 'self';img-src 'self';base-uri 'none';form-action 'none'">
-<title>HomeSound · Balans+Fon</title>
+<title>HomeSound 3.4.3 · Balans+Fon</title>
 <style>
 *{box-sizing:border-box}body{--teal:#006f65;--gray:#546b74;--line:#d6e2e3;--ink:#122f39;margin:0;background:#f3f8f8;color:var(--ink);font:15px/1.52 "Segoe UI",Arial,sans-serif}
 main{width:min(1050px,95%);margin:26px auto 48px}header,.row,.brand,.buttons,.tags,.actions,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -55,71 +55,75 @@ input,select{accent-color:var(--teal)}select{padding:6px;border:1px solid #adc3c
 #configure[aria-disabled=true]{pointer-events:none;opacity:.5}
 #receipt{margin-bottom:10px;color:#39545d}
 #hint{margin:10px 0}
-#wsPanel{background:white;border:1px solid var(--line);border-radius:15px;margin:0 0 15px;overflow:hidden}
-#wsPanel summary{display:flex;align-items:center;gap:11px;padding:15px 20px;font-size:16px;color:var(--ink)}
-#wsPanel summary::-webkit-details-marker{display:none}
-#wsPanel summary strong{margin-left:auto;color:#085955;font-size:20px;line-height:1;transition:transform .2s}
-#wsPanel[open] summary strong{transform:rotate(180deg)}
-#wsPanel svg,#wsPanel a{color:var(--teal)}
-#wsStatus{font-size:13px;padding:4px 12px;background:#eff4f5;color:#415864;border-radius:20px}
+#wsPanel{background:white;border:1px solid #bad7d3;border-radius:15px;margin:0 0 15px;overflow:hidden}
+#wsPanel a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+#wsPanel>summary{display:flex;align-items:center;gap:12px;padding:14px 20px;color:var(--ink)}
+#wsPanel>summary::-webkit-details-marker{display:none}
+#wsPanel>summary:hover{background:#f5fbfa}
+#wsPanel>summary:focus-visible{outline-offset:-4px}
+#wsPanel>summary svg{flex:none;color:var(--teal)}
+#wsPanel>summary b{font-size:16px}
+.wsDevices{color:#415f63;font-weight:500}
+#wsStatus{margin-left:auto;padding:4px 11px;background:#eff4f5;color:#415864;border-radius:20px;font-size:13px;text-align:center}
 #wsStatus.up{background:#d7f6e7;color:#005948}
 #wsStatus.warn{background:#ffecd9;color:#8b3f06}
-#wsPanel #wsNet{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 14px}
-#wsPanel #wsHealth{color:#00685e;border-color:#b1cec9;padding:10px 13px;background:white;font-size:14px}
-#wsNet>span{flex:1 1 320px;font-size:14px;color:#365761}
-#wsNet>span.up{color:#006452}
-#wsNet>span.warn,#wsOutput.warn{color:#8a3407}
-#wsPanel #wsOutput{flex:1 1 290px;overflow-wrap:anywhere}
-#wsActions{padding:0 24px 16px;border:0;margin:0;min-width:0}
-.wsSetup{display:flex;gap:26px;border-top:1px solid var(--line);padding:22px 0 16px;align-items:center}
-#wsPanel .wsCode{text-align:center;width:190px;flex:none;line-height:1.25}
-#wsPanel .wsCode summary{font-size:14px;justify-content:center;display:list-item;padding:6px}
-#wsPanel .wsCode details{margin-top:0}#wsTopic{display:block;overflow-wrap:anywhere;user-select:all}
-#wsRotate{border:0;background:none;color:#006960;cursor:pointer;padding:9px;text-decoration:underline}
-#wsPanel li{padding:2px 0}#wsPanel ol{padding-left:21px;margin:9px 0}
-#wsPanel p{margin:7px 0;color:#365761}#wsConsent{display:block;background:#eff7f5;border-radius:13px;padding:12px 16px;color:var(--ink);cursor:pointer}
-#wsError{color:#a0380b}#wsOutput{font-size:14px;color:var(--ink)}
-@media(max-width:700px){.wsSetup{flex-direction:column;gap:12px}#wsPanel summary{padding:14px 12px;gap:6px;font-size:14px}#wsStatus{font-size:12px}}
-
-.wsLive{display:inline-block;font-weight:600;margin:0 0 14px}
-
-
-#wsPanel .wsLive{font-size:14px;margin-bottom:0;white-space:nowrap}
-#wsPanel #wsPairHelp>summary{padding:10px 0;cursor:pointer;display:list-item;color:#00685e;font-size:14px}
-#wsPairHelp{margin:0}
-#wsSetupTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-7px 0 10px}
-#wsPanel #wsPairHelp[open]{width:100%}
-#wsActions{min-width:0}#wsPanel .buttons{margin:10px 0 14px}
+#wsPanel[open]>summary svg:last-child{transform:rotate(180deg)}
+#wsActions{padding:0 22px 10px;border:0;margin:0;min-width:0;color:var(--ink)}
+#wsPanel h3{font-size:16px;margin:0 0 8px}
+#wsPanel p{margin:5px 0;color:#395b62}
+#wsSetup{display:grid;grid-template-columns:5fr 6fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+#wsInstall{display:flex;gap:16px;align-items:center}
+#wsQr{width:162px;max-width:45%;height:auto;border:1px solid var(--line);border-radius:12px;flex:none}
+#wsInstall p{margin:10px 0}
+#wsEntry{border-left:1px solid var(--line);padding-left:24px;min-width:0}
+#wsPanel .wsCheck{display:flex;gap:9px;align-items:flex-start;cursor:pointer;margin-top:10px}
+.wsCheck input{width:16px;height:16px;margin:3px 0 0;flex:none}
+.wsKeyRow{display:flex;gap:8px}
+#wsKey{flex:1;min-width:0;font:inherit;min-height:42px;border:1px solid #91b7b6;color:var(--ink);padding:7px 12px;border-radius:9px}
+#wsReveal{color:var(--teal);background:#eff7f5;border:1px solid #bad7d3;border-radius:9px;font:600 14px "Segoe UI",sans-serif;min-width:72px;cursor:pointer}
+#wsKeyHint{display:block;margin-top:6px;color:#445f67}
+#wsPanel .buttons{margin:12px 0 0}
 #wsPanel .buttons button{padding:11px 16px}
-#wsPanel .buttons #wsDisable{margin:0}
-#wsError:empty{display:none}
-#wsError{display:block;font-weight:600;margin:0 0 14px}
-#wsPanel [hidden]{display:none!important}
-.wsCheck{border:1px solid #badbd5;border-radius:15px;background:#eff8f5;padding:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.wsCheck>div:first-child{flex:1 1 325px}
-#wsPanel .wsCheck p{font-size:14px;max-width:55ch}
-#wsPanel .wsCheck .buttons{margin:12px 0 0;gap:8px}
-.wsCheck h3{font-size:18px;font-weight:700;letter-spacing:-.35px;margin:0;color:#0b343a}
-.wsProbeView{background:#fff;border:1px solid #cfdfdc;border-radius:11px;padding:12px 16px;max-width:100%;flex:0 1 auto}
-.wsProbeView div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#123139;line-height:1.5}
-.wsProbeView small{display:inline-block;font-size:12px;width:50px}
-.wsProbeView span{font-size:17px;word-spacing:.4em;font-weight:600}
-.wsProbeView .wsSub{border-top:1px solid #e6efec;margin-top:7px;padding-top:7px}
+#wsPanel .buttons #wsForget{border-color:#d3ada3;color:#89371f}
+#wsPhone{border-top:1px solid var(--line);padding:15px 0}
+#wsPanel #wsLast{font-size:15px;font-weight:600;color:#005d55}
+#wsPanel #wsLast.warn,#wsOutput.warn{color:#8a3407}
+#wsOutput,#wsLast,#wsError{overflow-wrap:anywhere}
+#wsPanel #wsSaved{margin:0;border-top:1px solid var(--line);padding:12px 0;justify-content:space-between}
+#wsSaved:not([hidden])+#wsSetup{display:block}
+#wsSaved:not([hidden])+#wsSetup #wsEntry{padding-left:0;border-left:0}
+#wsSaved:not([hidden])+#wsSetup #wsConsent{margin-top:0}
+#wsError{color:#a0380b;font-weight:600;margin-bottom:12px}
+#wsLast:empty,#wsError:empty{display:none}
+#wsHonor{border-radius:12px;padding:12px 16px;background:#eff7f5;color:#274848}
+#wsPanel #wsHonor p{margin:4px 0 0}
+#wsPanel .wsSymbols>summary{color:#00685e;padding:6px 0}
+.wsLive{display:inline-block;margin-top:8px}
+@media(max-width:850px){
+ #wsSetup{grid-template-columns:1fr;gap:18px}
+ #wsEntry{border-left:0;padding-left:0}
+ #wsQr{width:144px}
+}
+@media(max-width:650px){
+ #wsPanel>summary{gap:7px;padding:12px}
+ #wsPanel>summary b{font-size:15px}
+ .wsDevices{display:block;font-size:12px}
+ #wsStatus{font-size:12px;padding:3px 8px}
+ #wsActions{padding:0 14px 10px}
+}
+@media(min-width:651px){.wsDevices:before{content:" · ";margin:0 3px}}
+@media(max-width:445px){#wsInstall{flex-direction:column;align-items:flex-start;gap:10px}#wsQr{align-self:center;max-width:100%}}
 .wsSelectRow{display:flex;gap:11px;align-items:center;flex-wrap:wrap;color:var(--ink);font-weight:650;font-size:16px;margin-top:20px}
 #wsSave{font-size:13px;font-weight:500;color:#00695e}
 .wsSymbols select{background:white;border-radius:8px;border:1px solid #bbd3ce;color:#173939;min-height:38px;font-size:14px;padding:5px 9px;cursor:pointer;max-width:100%}
 #wsExamples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:11px 0 0}
-#wsExamples .wsSound{display:grid;grid-template-rows:1fr auto auto;grid-template-columns:minmax(0,1fr);gap:10px;border:1px solid #d1e0de;padding:9px;border-radius:16px;background:white;min-width:0}
+#wsExamples .wsSound{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);gap:10px;border:1px solid #d1e0de;padding:9px;border-radius:16px;background:white;min-width:0}
 .wsPreview{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:82px;border-radius:11px;background:#10252c;color:#fff;padding:13px 12px;line-height:1.3}
 .wsPreview strong{font:600 16px/1.35 "Segoe UI",Arial,"Segoe UI Symbol",sans-serif;overflow-wrap:anywhere}
 .wsPreview span{font-size:13px;color:#add3d3}
 #wsExamples select{width:100%;min-width:0}
-#wsExamples button{display:block;border:none;background:transparent;color:#00685e;font:600 14px 'Segoe UI',sans-serif;text-align:center;cursor:pointer;padding:4px 0}
-#wsExamples button:disabled{cursor:default}
-#wsExamples button:enabled:hover{text-decoration:underline}
-#wsExampleNote{display:block;margin:11px 0 0}
-@media(max-width:960px){#wsExamples{grid-template-columns:repeat(2,minmax(0,1fr))}.wsProbeView{flex:1 1 290px}}
-@media(max-width:550px){#wsExamples{grid-template-columns:1fr}#wsActions{padding:0 12px 14px}.wsCheck{padding:12px}.wsProbeView{padding:10px}.wsProbeView span{font-size:14px}#wsPanel .buttons #wsDisable{margin:0}}
+@media(max-width:960px){#wsExamples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){#wsExamples{grid-template-columns:1fr}}
 #networkCheck{margin:16px 0 0;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;color:#754014;background:#fff4de;border:1px solid #f1dcb6}
 #networkCheck.ok{background:#e8f7f2;color:#15584d;border-color:#cce9e0}
 
@@ -141,52 +145,64 @@ input,select{accent-color:var(--teal)}select{padding:6px;border:1px solid #adc3c
 <section class="pair" aria-label="iPhone bağlantısı">
  <img id="qr" width="178" height="178" src="pair.svg" alt="iPhone kamerası ilə oxut">
  <div class="paircopy">
-  <div class="flags"><span id="mq">MQTT yoxlanılır</span><span id="phoneState">Telefon gözlənilir</span></div>
-  <h2 id="step">iPhone kamerası ilə QR kodu oxut</h2>
-  <p id="instruction">Telefonu kompüterlə eyni Wi-Fi şəbəkəsinə qoş. Keçidi Safari-də açıq saxla.</p>
+  <div class="flags"><span id="mq">MQTT yoxlanılır</span><span id="phoneState">Safari gözlənilir</span></div>
+  <h2 id="step">iPhone-da canlı görüntü</h2>
+  <p id="instruction">Canlı görüntü üçün QR kodu Safari-də aç. Kilid ekranı və saat üçün aşağıda Bark-ı aktiv et.</p>
   <div class="test"><button id="ping" disabled>MQTT-ni yoxla</button><span id="testResult" role="status"></span></div>
-  <small>Yerli şəbəkə · __LANADDR__ &nbsp; · &nbsp; Telefon yalnız hadisələri qəbul edir</small>
+  <small>Yerli şəbəkə · __LANADDR__ &nbsp; · &nbsp; Safari · canlı animasiya</small>
  </div>
 </section>
-<details id="wsPanel">
-<summary><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4M8 12h2l1-3 2 6 1-3h2"/></svg><b>HONOR Watch 4</b><span id="wsStatus">Söndürülüb</span><strong>⌄</strong></summary>
-<fieldset id="wsActions">
-<div id="wsSetupTop">
-<details id="wsPairHelp"><summary>ntfy-ni qoş və ya QR kodu göstər</summary><div class="wsSetup"><div class="wsCode"><img id="wsQr" hidden width="190" height="190" alt="Saat bildirişi üçün ikinci QR kodu"><details><summary>Kodu göstər</summary><code id="wsTopic"></code></details><button id="wsRotate" type="button">Kodu yenilə</button></div>
-<div class="wsText"><h2>iPhone və saat bildirişləri</h2>
-<p>Animasiya Safari-də açılır. HONOR Watch 4 bildirişin mətnini öz görünüşündə göstərir və titrəyə bilər.</p>
-<ol>
-<li>iPhone-a <a href="https://apps.apple.com/az/app/ntfy/id1625396347" target="_blank" rel="noreferrer noopener">ntfy</a> quraşdır. Bildirişlərə icazə ver.</li>
-<li>Bu bölmədəki QR kodu oxut. Açılan səhifədən kodu köçür, <b>ntfy → + → Topic</b> sahəsinə yapışdır və abunə ol. Artıq abunəsənsə, bu addımı keç.</li>
-<li>iPhone-da <b>Settings → Bluetooth → HONOR Watch 4 ⓘ → Share System Notifications</b> və <b>Notifications → ntfy → Notification Center</b> aktiv olsun. HONOR Health-də bildirişləri aç. Siyahıda varsa, ntfy-ni seç.</li>
-<li>Saatı biləyinə tax, ntfy-dən çıx. Bildirişləri aktivləşdir, iPhone-u kilidlə və sınaq göndər. Növbəti sınağa qədər 15 saniyə gözlə.</li>
-</ol>
-<p>Kodu və QR şəklini paylaşma. Kodu bilən şəxs bildirişləri oxuya və həmin kanala yaza bilər.</p></div></div>
-</details>
+<details id="wsPanel" hidden>
+<summary>
+ <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4M8 12h2l1-3 2 6 1-3h2"/></svg>
+ <span><b>Bark bildirişləri</b><span class="wsDevices">iPhone və HONOR Watch 4</span></span>
+ <span id="wsStatus">Yoxlanılır…</span>
+ <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+<fieldset id="wsActions" aria-label="Bark bildirişləri" disabled>
+ <div class="buttons" id="wsSaved" hidden><b>Açar bu Windows hesabında saxlanıb.</b><button id="wsForget" type="button">Açarı sil</button></div>
+ <div id="wsSetup">
+  <div id="wsInstall">
+   <img id="wsQr" width="162" height="162" alt="Bark tətbiqini App Store-da açan QR kod">
+   <div>
+    <h3>1. iPhone-da Bark-ı aç</h3>
+    <p>QR kodu iPhone kamerası ilə oxut. Bark-ı quraşdır və bildirişlərə icazə ver.</p>
+    <a href="https://apps.apple.com/az/app/bark-custom-notifications/id1403753865" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">App Store-da aç ↗</a>
+   </div>
+  </div>
+  <div id="wsEntry">
+   <div id="wsNewKey">
+    <h3><label for="wsKey">2. Bark açarını daxil et</label></h3>
+    <div class="wsKeyRow">
+     <input id="wsKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="wsKeyHint" placeholder="Açar və ya tam Bark linki">
+     <button id="wsReveal" type="button" aria-controls="wsKey">Göstər</button>
+    </div>
+    <small id="wsKeyHint">Bark-dakı tam linki yapışdır və ya <b>api.day.app/</b> ilə növbəti <b>/</b> arasındakı açarı yaz. Açarı heç kimlə paylaşma.</small>
+    <label class="wsCheck" id="wsRememberRow" hidden><input id="wsRemember" type="checkbox" autocomplete="off"><span>Açarı bu Windows hesabında saxla</span></label>
+   </div>
+   <label class="wsCheck" id="wsConsent"><input type="checkbox" id="wsAgree" autocomplete="off"><span>Bu sessiyada səsin adını və vaxtını Bark və Apple vasitəsilə göndərməyə razıyam. Səs yazısı göndərilmir.</span></label>
+   <div class="buttons"><button id="wsEnable" type="button" class="primary" disabled>Bark-ı aktiv et</button></div>
+  </div>
+ </div>
+ <section id="wsPhone" hidden aria-labelledby="wsPhoneTitle">
+  <h3 id="wsPhoneTitle">Canlı bildirişlər</h3>
+  <p id="wsLast" role="status"></p>
+  <div id="wsOutput" role="status"></div>
+  <div class="buttons"><button id="wsDisable" type="button">Bark-ı söndür</button></div>
+ </section>
+ <div id="wsError" role="alert"></div>
+ <div id="wsHonor">
+  <b>HONOR Watch 4 üçün</b>
+  <p>iPhone-da <b>Settings → Bluetooth → HONOR Watch 4 ⓘ → Share System Notifications</b> seçimini aç. HONOR Health-də saatın <b>Notifications</b> bölməsində <b>Bark</b> və ya <b>Others</b> seçimini aktiv et.</p>
+ </div>
+<details class="wsSymbols"><summary>Görünüş və bildiriş işarələri</summary>
 <a class="wsLive" href="display.html" target="_blank" rel="noopener noreferrer">Canlı önizləməni aç ↗</a>
-</div>
-<label id="wsConsent"><input type="checkbox" id="wsAgree" autocomplete="off"> Bu sessiyada hadisənin adını və vaxtını ntfy.sh, Google və Apple vasitəsilə göndərməyə razıyam. Səs yazısı göndərilmir.</label>
-<div class="buttons"><button id="wsEnable" class="primary" disabled>Bildirişləri aktivləşdir</button><button id="wsDisable" hidden>Söndür</button><span id="wsOutput" role="status"></span></div><span id="wsError" role="alert"></span>
-<div id="wsNet" class="buttons" hidden><button type="button" id="wsHealth" hidden>ntfy-ni yoxla</button><span id="wsHealthOut" role="status"></span></div>
-
-<section class="wsSymbols" aria-label="Bildiriş işarələri">
-<div class="wsCheck">
- <div>
-  <h3>İşarələri saatda yoxla</h3>
-  <p>Eyni dörd işarə bildirişin başlığına və mətninə gedəcək. Hər iki sətirdə ulduz çıxırsa, həmin səs üçün “Qısa başlıq” seç.</p>
-  <div class="buttons"><button type="button" class="primary" id="wsProbe" disabled>İki sətri sına</button><button type="button" id="wsTest" hidden>Seçimi sına</button></div>
- </div>
- <div class="wsProbeView" aria-label="İki sətirlik sınağın nümunəsi">
-  <div><small>Başlıq</small><span>SINAQ ♫ ✊ ⏰ ☹</span></div>
-  <div class="wsSub"><small>Mətn</small><span>TEST ♫ ✊ ⏰ ☹</span></div>
- </div>
-</div>
 <div class="wsSelectRow"><label for="wsStyle">Bütün səslər</label>
-<select id="wsStyle" autocomplete="off"><option value="mixed" disabled>Ayrı seçimlər</option><option value="symbol">Simvol başlıqda</option><option value="symbol_body">Simvol mətndə</option><option value="simple">Qısa başlıq</option><option value="emoji">Emoji başlıqda</option><option value="emoji_body">Emoji mətndə</option><option value="plain">Yalnız mətn</option></select>
+<select id="wsStyle" autocomplete="off"><option value="mixed" disabled>Ayrı seçimlər</option><option value="symbol">Simvol başlıqda</option><option value="symbol_body">Simvol mətndə</option><option value="simple">Qısa başlıq</option><option value="emoji">Emoji başlıqda</option><option value="emoji_body">Emoji mətndə</option><option value="plain" selected>Yalnız mətn</option></select>
 <span id="wsSave" role="status"></span></div>
 <div id="wsExamples"></div>
-<small id="wsExampleNote">Sınaq göndərmək üçün bildirişləri aktivləşdir.</small>
-</section>
+<p>Saatda işarələr düzgün görünmürsə, “Yalnız mətn” seç. Seçimin bu kompüterdə saxlanır.</p>
+</details>
 </fieldset></details>
 <div class="wifirow"><div><strong id="wireInfo">Mikrofon yoxlanılır…</strong><div id="wireHelp">İlk quraşdırma üçün USB kabelini qoş.</div></div><a id="configure" href="setup.html">Wi-Fi-ı qur</a></div>
 <section class="profiles" aria-label="Tanıma rejimi">
@@ -221,11 +237,11 @@ input,select{accent-color:var(--teal)}select{padding:6px;border:1px solid #adc3c
 <label>Kanal <select id="slot"><option value="2">Avtomatik</option><option value="1">1</option><option value="0">0</option></select></label></div>
 <p>Gücləndirmə və kanal yalnız USB üçün tətbiq olunur. Hər dördüncü nümunədə eyni təkrar ardıcıl görünəndə proqram həmin nümunələri çıxarır və siqnalı 16 kHz-ə uyğunlaşdırır. Bu üsul itmiş məlumatı bərpa etmir. Orijinal faylın dəyişmir. Müqayisə üçün düzəlişi söndürüb eyni WAV faylını yenidən aç.</p></details>
 <details><summary>Model, məxfilik və mənbə</summary>
-<p>HomeSound V3.4 · Balans+Fon · D0 · 5class-v1. YAMNet səsi təhlil edir. Ayrı-ayrılıqda təlim keçmiş üç modelin (17, 42, 2026) siniflər üzrə verdiyi ehtimalların ortası hesablanır. Hər 0,48 saniyədə son 1,935 saniyəlik səs üçün qərar verilir. Yalnız ən yüksək qiyməti alan sinfin həddi yoxlanılır.</p>
+<p>HomeSound V3.4.3 · Balans+Fon · D0 · 5class-v1. YAMNet səsi təhlil edir. Ayrı-ayrılıqda təlim keçmiş üç modelin (17, 42, 2026) siniflər üzrə verdiyi ehtimalların ortası hesablanır. Hər 0,48 saniyədə son 1,935 saniyəlik səs üçün qərar verilir. Yalnız ən yüksək qiyməti alan sinfin həddi yoxlanılır.</p>
 <p>“Model hədləri” rejimində qapı döyülməsi üçün 50%, qapı zəngi üçün 60%, alarm üçün 85% tələb olunur. Körpə ağlaması üçün əlavə hədd yoxdur. Bu hədlər ayrıca yoxlama dəstində seçilib. Canlı səsdə və WAV fayllarında qərarlar qısa, üst-üstə düşən hissələr üzrə verilir.</p>
 <p>Başlanğıcda “Canlı” rejimi seçilir. Bu rejim qapı zənginin həddini 90%-ə, körpə ağlamasının həddini 75%-ə qaldırır. Qapı döyülməsi üçün 2,5 saniyədə ən azı üç ayrı zərbə və iki uyğun qərar tələb olunur. Zərbələr arasında 1,5 saniyədən çox fasilə olsa, sayım yenidən başlayır.</p>
 <p>Rejimi dəyişmək üçün əvvəlcə dinləməni dayandır. Həddən aşağı nəticə və “Digər səs” bildiriş yaratmır. Eyni sinif üçün bildirişlər arasında ən azı 5 saniyə fasilə olur.</p>
-<p>Səs kompüterdə işlənir. Bu səhifə lövhəyə proqram yazmır, internetə səs göndərmir. Wi-Fi rejimində səs lövhədən kompüterə şifrəli göndərilir. Telefona hadisələr və sınaq təsdiqi yerli HTTP vasitəsilə ötürülür. Səhifəni yalnız şəxsi ev şəbəkəndə işə sal. Canlı səs saxlanmır. Sınaq üçün istifadə et. Təhlükə xəbərdarlıqları üçün yalnız bu prototipə güvənmə.</p>
+<p>Səs kompüterdə işlənir. Bu səhifə lövhəyə proqram yazmır, internetə səs göndərmir. Wi-Fi rejimində səs lövhədən kompüterə şifrəli göndərilir. Safari-də canlı görüntü üçün hadisələr və sınaq təsdiqi yerli HTTP vasitəsilə ötürülür. Bark-ı aktiv etsən, səsin adı və vaxtı internetlə Bark və Apple vasitəsilə göndərilir. Səhifəni yalnız şəxsi ev şəbəkəndə işə sal. Canlı səs saxlanmır. Sınaq üçün istifadə et. Təhlükə xəbərdarlıqları üçün yalnız bu prototipə güvənmə.</p>
 <p>Qapı zəngi nümunəsi təlim dəstindəki Froey_ • Freesound 834128, CC0 1.0 səsidir. Bu, müstəqil dəqiqlik sınağı deyil. YAMNet kodu Google TensorFlow Models layihəsindən brauzerə uyğunlaşdırılıb. Copyright 2019 The TensorFlow Authors. Apache 2.0.</p><pre id="license">__LICENSE__</pre></details>
 </footer></main>
 <audio id="tone" preload="none" src="data:audio/wav;base64,__DOORBELL__"></audio>

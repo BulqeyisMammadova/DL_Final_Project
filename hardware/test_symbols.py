@@ -1,4 +1,4 @@
-"""Offline checks for Watch 4 symbol choices. No broker, hardware or real pushes."""
+"""Offline checks for Bark symbol choices. No broker, hardware or real pushes."""
 import json
 import os
 import tempfile
@@ -17,7 +17,7 @@ class SymbolTests(unittest.TestCase):
                          LOCALAPPDATA=home.name)
         env.start()
         self.addCleanup(env.stop)
-        self.path = bridge._default_keyfile().with_name('watch-symbols.json')
+        self.path = bridge._default_keyfile().with_name('bark-symbols.json')
         http = patch('watchpush.http.client.HTTPSConnection')
         self.https = http.start()
         self.addCleanup(http.stop)
@@ -26,16 +26,16 @@ class SymbolTests(unittest.TestCase):
         self.link = self.new_link()
 
     def new_link(self):
-        link = bridge.Link()
+        with patch.object(bridge, 'Bus'):
+            link = bridge.Link()
         self.addCleanup(link.bus.close)
         self.addCleanup(link.watch.close)
         return link
 
     def enable(self):
-        self.topic = self.link.watch_action({'action': 'prepare'})['topic']
-        self.conn.getresponse.return_value.read.return_value = json.dumps(
-            dict(event='message', topic=self.topic)).encode()
-        self.link.watch_action(dict(action='enable', consent=True, topic=self.topic))
+        self.key = 'OfflineTestDevice'
+        self.conn.getresponse.return_value.read.return_value = b'{"code":200}'
+        self.link.watch_action(dict(action='enable', consent=True, key=self.key, remember=False))
 
     def posted(self, number):
         deadline = time.monotonic() + 2
@@ -46,8 +46,8 @@ class SymbolTests(unittest.TestCase):
         self.assertEqual(self.link.watch.status()['status'], 'accepted')
         self.assertEqual(self.conn.request.call_count, number)
         data = json.loads(self.conn.request.call_args.kwargs['body'])
-        self.assertEqual(set(data), {'title', 'message', 'priority', 'topic'})
-        self.assertEqual(data['topic'], self.topic)
+        self.assertEqual(set(data), {'title', 'body', 'device_key', 'level', 'group'})
+        self.assertEqual(data['device_key'], self.key)
         return data
 
     def test_default_and_corrupt_settings(self):
@@ -58,9 +58,9 @@ class SymbolTests(unittest.TestCase):
                     self.path.write_bytes(raw)
                 fresh = self.new_link()
                 opts = fresh.watch.layout()
-                self.assertEqual(opts['style'], 'symbol')
-                self.assertEqual(opts['choices'], ['symbol'] * 4)
-                self.assertEqual(opts['marks'], ['', '✊', '♫', '⏰', '☹'])
+                self.assertEqual(opts['style'], 'plain')
+                self.assertEqual(opts['choices'], ['plain'] * 4)
+                self.assertEqual(opts['marks'], [''] * 5)
                 self.assertEqual(opts['bodyMarks'], [''] * 5)
                 self.assertFalse(fresh.watch.status()['enabled'])
         self.https.assert_not_called()
@@ -69,7 +69,7 @@ class SymbolTests(unittest.TestCase):
         self.enable()
         chosen = ['symbol', 'emoji_body', 'plain', 'symbol_body']
         self.link.watch_action(dict(action='symbols', choices=chosen))
-        self.assertNotIn(self.topic, self.path.read_text(encoding='utf-8'))
+        self.assertNotIn(self.key, self.path.read_text(encoding='utf-8'))
         self.link.watch.close()
         fresh = self.new_link()
         opts = fresh.watch.layout()
@@ -96,43 +96,36 @@ class SymbolTests(unittest.TestCase):
                 self.assertEqual(self.link.watch.layout()['choices'], chosen)
         self.https.assert_not_called()
 
-    def test_probe_both_fields_and_shared_limit(self):
-        action = self.link.watch_action
-        with self.assertRaises(ValueError):
-            action(dict(action='probe'))
+    def test_manual_actions_cannot_send_even_with_consent(self):
         self.enable()
-        with self.assertRaises(ValueError):
-            action(dict(action='probe', message='untrusted'))
-        self.assertTrue(action(dict(action='probe'))['enqueued'])
-        data = self.posted(1)
-        self.assertEqual(data['title'], 'SINAQ ♫ ✊ ⏰ ☹')
-        self.assertEqual(data['message'], 'TEST ♫ ✊ ⏰ ☹')
-        self.assertFalse(action(dict(action='test', sample=2))['enqueued'])
-        self.assertFalse(action(dict(action='probe'))['enqueued'])
+        for msg in [dict(action='probe'), dict(action='probe', message='untrusted'),
+                    dict(action='test', sample=2), dict(action='phone_test')]:
+            with self.assertRaises(ValueError):
+                self.link.watch_action(msg)
         self.assertEqual(self.link.last, 0)
         self.assertFalse(self.link.queue)
-        self.assertEqual(self.conn.request.call_count, 1)
+        self.https.assert_not_called()
 
-    def test_sample_also_limits_probe(self):
-        self.enable()
-        self.assertTrue(self.link.watch_action(dict(action='test', sample=2))['enqueued'])
-        self.assertIn('SINAQ', self.posted(1)['title'])
-        self.assertFalse(self.link.watch_action(dict(action='probe'))['enqueued'])
-        self.assertEqual(self.conn.request.call_count, 1)
+    def test_style_reset_updates_all_four_choices(self):
+        self.link.watch_action(dict(action='style', style='simple'))
+        fresh = self.new_link()
+        self.assertEqual(fresh.watch.layout()['choices'], ['simple'] * 4)
+        self.assertFalse(fresh.watch.status()['enabled'])
+        self.https.assert_not_called()
 
     def test_mixed_live_titles_and_bodies(self):
         self.enable()
         self.link.watch_action(dict(action='symbols',
                                     choices=['emoji', 'emoji_body', 'symbol', 'symbol_body']))
         for index, (name, mark, field) in enumerate([
-                ('Qapı döyülür', '🚪', 'title'), ('Qapı zəngi çalır', '🔔', 'message'),
-                ('Siqnal səslənir', '⏰', 'title'), ('Körpə ağlayır', '☹', 'message')], 1):
+                ('Qapı döyülür', '🚪', 'title'), ('Qapı zəngi çalır', '🔔', 'body'),
+                ('Siqnal səslənir', '⏰', 'title'), ('Körpə ağlayır', '☹', 'body')], 1):
             self.assertTrue(self.link.watch.send(dict(label_id=index, label=bridge.NAMES[index])))
             data = self.posted(index)
             self.assertIn(name, data['title'])
             self.assertEqual(data['title'], self.link.watch.layout()['titles'][index])
             self.assertIn(mark, data[field])
-            self.assertNotIn(mark, data['message' if field == 'title' else 'title'])
+            self.assertNotIn(mark, data['body' if field == 'title' else 'title'])
             self.assertNotIn('SINAQ', data['title'])
 
 

@@ -4,6 +4,8 @@ hardware/*
 !hardware/air.py
 !hardware/backend.py
 !hardware/bridge.py
+!hardware/bark_net.py
+!hardware/bark_vault.py
 !hardware/instance.py
 !hardware/qrencoder.py
 !hardware/watchpush.py

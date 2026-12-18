@@ -60,7 +60,9 @@ Model-training və hardware branch-lərinin yoxlanmış versiyalarında C0 və A
 
 Aşağıdakı Windows və Linux sayları əlavə W3 və W4 sınaqları olan lokal iş qovluğuna aiddir. GitHub Actions bu branch-də mövcud olan tests/ və hardware/ sınaqlarını işlədir. Expo ayrıca lokal sınaqdan keçib.
 
-### İcra və nəticələr
+### Bark-a keçiddən əvvəlki sınaqlar
+
+Buradakı saylar və brauzer nəticələri əvvəlki versiyaya aiddir. V3.4.3-də Bark vasitəsilə cihazlara çatdırılma ayrıca yoxlanmalıdır.
 
 | Əmr və ya yoxlama | Nəticə |
 |---|---|
@@ -70,7 +72,7 @@ Aşağıdakı Windows və Linux sayları əlavə W3 və W4 sınaqları olan loka
 | `python hardware/air_qa/check.py` | Windows və Linux-da şifrələnmiş paket, təkrar, səhv mənbə, IP dəyişikliyi, yeni açar və yenidən başlama sınaqları keçdi. |
 | `docker build -t homesound-bridge:w45-local .` və `docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=8m --cap-drop ALL homesound-bridge:w45-local --smoke` | HTTP → MQTT → HTTP → təsdiq keçdi. Hadisə təkrarlanmadı. |
 | `node --test docs/ui/homesound/expo-go/receiver.test.mjs` | 5 test keçdi. Expo səhifəsinin hazırlanması ayrıca iş qovluğunda yoxlandı. |
-| Brauzer sınaqları | Profil, simvollar, lokal ntfy əvəzedicisi və audio yolu üzrə 4 ssenari, həmçinin Wi-Fi seçim testi keçdi. 160 korlanmış paket hadisə yaratmadı. CC0 zəng nümunəsi simulyasiya olunmuş UDP-dən həqiqi worker və lokal MQTT ilə brauzerə çatdı. |
+| Brauzer sınaqları | Profil, simvollar, o vaxtkı bildiriş xidmətinin lokal əvəzedicisi və audio yolu üzrə 4 ssenari, həmçinin Wi-Fi seçim testi keçdi. 160 korlanmış paket hadisə yaratmadı. CC0 zəng nümunəsi simulyasiya olunmuş UDP-dən həqiqi worker və lokal MQTT ilə brauzerə çatdı. |
 | `python hardware/check_browser.py hardware/balans_fon checkpoints/yamnet.h5` | 8 pəncərədə Python və JavaScript qərarları uyğun gəldi. Ehtimal fərqi ən çox 0,00000053 oldu. |
 | Nəticə skriptləri | `hardware/balans_fon/verify.py` üzrə 243-cü iş, `runs/w3/verify_val.py` üzrə 33 384 validation proqnozu və `tools/verify_final_w45.py` üzrə 23 115 rəsmi test proqnozu təsdiqləndi. |
 
@@ -80,4 +82,4 @@ Aşağıdakı Windows və Linux sayları əlavə W3 və W4 sınaqları olan loka
 
 `hardware/BASLA.cmd` faylları və panelin daxili yoxlaması keçdi. Aktiv nümayişə müdaxilə etməmək üçün ikinci nüsxə başladılmadı.
 
-Fiziki paket itkisi, audio gecikməsi, Safari ön planda, ntfy → iPhone → HONOR Watch 4 çatdırılması, kilidli ekran, bildiriş icazəsi, vibrasiya və Android-də real MQTT yolu açıq qalır. Server cavabı çatdırılmanı təsdiq etmir. Əvvəlki Android mock nəticələri ayrıca saxlanıb. Cihaz ölçüləri boşdur.
+Fiziki paket itkisi, audio gecikməsi, Safari ön planda, Bark → iPhone → HONOR Watch 4 çatdırılması, kilidli ekran, bildiriş icazəsi, vibrasiya və Android-də real MQTT yolu açıq qalır. Server cavabı çatdırılmanı təsdiq etmir. Əvvəlki Android mock nəticələri ayrıca saxlanıb. Cihaz ölçüləri boşdur.

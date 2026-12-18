@@ -26,7 +26,7 @@ def _kernel():
 
 
 class Instance:
-    """One owner per Windows session, user profile and extracted app folder."""
+    """One Windows dashboard per signed-in profile, including other extractions."""
     def __init__(self):
         self._api = _kernel()
         self._handle = None
@@ -35,7 +35,8 @@ class Instance:
     def __enter__(self):
         if self._api is None:
             return self
-        name = _name(Path(__file__).resolve().parent, Path.home().resolve())
+        # New releases share the same user profile and UDP receiver.
+        name = _name('HomeSoundWiFi', Path.home().resolve())
         # Creation and lookup are atomic. Default ACL, non-inheritable handle,
         # auto-reset, initially quiet. Rapid relaunches coalesce into one request.
         ctypes.set_last_error(0)

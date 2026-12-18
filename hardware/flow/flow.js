@@ -44,7 +44,7 @@ function show(e,fresh){
  $('alarm').innerHTML='<section class="alert '+k+'" role="alertdialog" aria-modal="true" aria-labelledby="heading"><div class="alertBody"><div class="ahead">'+brand+'<span class="demo">'+source+'</span></div><div class="hs-center">'+visual+'<div class="event"><h1 id="heading">'+name+'</h1><p>'+detail+'</p></div>'+meta+'</div><button id="ack" class="cta ack">'+icon('check')+(preview||e.read?'Bağla':'Gördüm')+'</button></div></section>';
  $('ack').focus({preventScroll:true});
  if(fresh)requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(!document.hidden&&active===e&&!$('setupWatch').open)receipt=e.seq;
+  if(!document.hidden&&active===e)receipt=e.seq;
  }));
 }
 function closeCard(read){
@@ -105,7 +105,6 @@ function accept(data,now){
   if(!latest||row.seq>latest.seq)latest=row;
  }
  if(latest){
-  if($('setupWatch').open)$('setupWatch').close();
   list.sort((a,b)=>b.seq-a.seq);if(list.length>50)list.length=50;
   historyView();show(latest,true);
  }
@@ -145,34 +144,3 @@ window.addEventListener('pageshow',e=>{if(e.persisted)reset(true)});
 window.addEventListener('online',()=>reset(true));
 window.addEventListener('offline',()=>{reset(false);status('offline')});
 reset(true);
-
-// This QR is generated only for the user at the Windows dashboard.
-// Its fragment stays on the phone and is immediately removed from the URL.
-const dialog=$('setupWatch'),field=$('watchCode');
-function openSetup(){
- const data=location.hash.match(/^#watch=(hs-[0-9a-f]{32})$/);
- if(!data)return;
- history.replaceState(null,'',location.pathname);
- field.value=data[1];
- $('copyState').textContent='Kodu paylaşma. Kodu bilənlər bildirişləri oxuya və göndərə bilər.';
- if(!dialog.open)dialog.showModal();
-}
-$('copyCode').onclick=async()=>{
- const value=field.value;
- if(!value)return;
- let success=false;
- try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(value);success=true;
-  }else{
-   field.focus();field.select();field.setSelectionRange(0,value.length);
-   success=document.execCommand('copy');
-  }
- }catch{}
- $('copyState').textContent=success?'Kopyalandı. İndi ntfy-ni aç.':'Kodun üzərinə basıb saxla. Hamısını seç və kopyala.';
-};
-field.onclick=()=>{field.select();field.setSelectionRange(0,field.value.length)};
-dialog.onclose=()=>{if(!dialog.open)field.value=''};
-$('watchDone').onclick=()=>dialog.close();
-window.addEventListener('hashchange',openSetup);
-openSetup();

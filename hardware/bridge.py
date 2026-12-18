@@ -22,8 +22,15 @@ from mqt import Bus
 from instance import Instance
 import win_access
 from air import Air, _default_keyfile, _write_key
-from watchpush import WatchPush, valid_choices
+from watchpush import WatchPush, valid_choices, device_key
+from bark_net import system_curl
+from bark_vault import Vault, VaultError
 from qrencoder import QRCode, QRErrorCorrectLevel
+
+BARK_STORE='https://apps.apple.com/az/app/bark-custom-notifications/id1403753865'
+class WatchError(ValueError):
+    """Only safe, fixed user messages may go to the UI."""
+
 
 HOME=Path(__file__).resolve().parent
 PRIVATE=[ipaddress.ip_network(i) for i in ('192.168.0.0/16','172.16.0.0/12','10.0.0.0/8')]
@@ -91,7 +98,7 @@ def compact(d):
     return json.dumps(d,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode('utf-8')
 
 class Link:
-    def __init__(self):
+    def __init__(self, curl_exe=None):
         self.lock=threading.Lock()
         self.queue=collections.deque(maxlen=40)
         self.usb=self.phone=-100.
@@ -108,41 +115,54 @@ class Link:
         self.last_check=-100.
         self.pending={}
         self.send_lock=threading.Lock()
-        self.watch=WatchPush()
-        self.symbol_file=_default_keyfile().with_name('watch-symbols.json')
+        self.vault=Vault(_default_keyfile().with_name('bark.dpapi'))
+        self.watch=WatchPush(curl_exe)
+        self.symbol_file=_default_keyfile().with_name('bark-symbols.json')
         choices=None
         try:
             with self.symbol_file.open('rb') as f:
                 choices=json.loads(f.read(200))
         except (OSError,ValueError,RecursionError):
             pass
-        self.watch.set_choices(choices if valid_choices(choices) else ['symbol']*4)
+        self.watch.set_choices(choices if valid_choices(choices) else ['plain']*4)
         self.watch_lock=threading.Lock()
-        self.watch_topic=None
-        self.watch_url=None
         self.bus=Bus(self.receive)
 
+    def watch_status(self):
+        return dict(**self.watch.status(),saved=self.vault.saved,canSave=self.vault.available)
+
     def watch_action(self,msg):
-        # All configuration is restricted to the random loopback dashboard.
-        # The subscription name is never served over LAN, including /events.
+        # Only available on the PC loopback interface. Never publish a key to
+        # the event bus, browser state, a QR, the URL or diagnostics.
         with self.watch_lock:
-            if msg=={'action':'prepare'} or msg=={'action':'rotate'}:
-                if msg['action']=='rotate' and self.watch.status()['enabled']:
-                    raise ValueError()
-                path=_default_keyfile().with_name('watch-topic.txt')
-                topic=''
-                if msg['action']=='prepare' and path.exists():
-                    with path.open('rb') as f:
-                        topic=f.read(40).decode('ascii','ignore').strip()
-                if not re.fullmatch('hs-[a-f0-9]{32}',topic):
-                    topic='hs-'+secrets.token_hex(16)
-                    _write_key(path,topic.encode('ascii'))
-                self.watch_topic=topic
-                return dict(topic=topic,**self.watch.layout(),**self.watch.status())
-            if set(msg)=={'action','topic','consent'} and msg['action']=='enable' and msg['consent'] is True and self.watch_topic and msg['topic']==self.watch_topic:
-                self.watch.enable(self.watch_topic)
+            if (msg.get('action')=='enable' and msg.get('consent') is True
+                    and set(msg)=={'action','key','consent','remember'}
+                    and type(msg['key']) is str and type(msg['remember']) is bool):
+                if self.watch.status()['enabled']:
+                    raise WatchError('Açarı dəyişmək üçün əvvəlcə Bark-ı söndür.')
+                entered=msg['key'].strip()
+                if entered:
+                    try:key=device_key(entered)
+                    except ValueError:
+                        raise WatchError('Bark açarını və ya https://api.day.app/ ilə başlayan tam keçidi daxil et.') from None
+                    if self.vault.saved:
+                        raise WatchError('Əvvəlcə saxlanmış açarı sil.')
+                    if msg['remember']:
+                        try:self.vault.save(key)
+                        except (VaultError,OSError):
+                            raise WatchError('Açar saxlanmadı. Yadda saxlama seçimini söndürüb yenidən aktiv et.') from None
+                else:
+                    try:key=device_key(self.vault.load())
+                    except (ValueError,VaultError,OSError):
+                        raise WatchError('Bark açarı oxunmadı. Saxlanmış açarı sil və yenidən daxil et.') from None
+                self.watch.enable(key)
             elif msg=={'action':'disable'}:
                 self.watch.disable()
+            elif msg=={'action':'forget'}:
+                self.watch.disable()
+                try:self.vault.forget()
+                except (VaultError,OSError):
+                    raise WatchError('Göndəriş dayandı, amma saxlanmış açarı silmək alınmadı.') from None
             elif ((set(msg)=={'action','style'} and msg['action']=='style') or
                   (set(msg)=={'action','choices'} and msg['action']=='symbols')):
                 choices=[msg['style']]*4 if 'style' in msg else msg['choices']
@@ -150,16 +170,9 @@ class Link:
                     raise ValueError()
                 _write_key(self.symbol_file,compact(choices))
                 self.watch.set_choices(choices)
-            elif msg=={'action':'health'}:
-                return dict(started=self.watch.check_server(),**self.watch.layout(),**self.watch.status())
-            elif msg=={'action':'probe'} and self.watch.status()['enabled']:
-                return dict(enqueued=self.watch.probe(),**self.watch.layout(),**self.watch.status())
-            elif msg.get('action')=='test' and set(msg)<={'action','sample'} and self.watch.status()['enabled']:
-                return dict(enqueued=self.watch.test(msg.get('sample',0)),**self.watch.layout(),**self.watch.status())
             else:
-                raise ValueError()
-            return dict(**self.watch.layout(),**self.watch.status())
-
+                raise WatchError('Bildiriş seçimi qəbul edilmədi.')
+            return dict(**self.watch.layout(),**self.watch_status())
 
     def receive(self,event):
         # Only an event returned by the MQTT subscription reaches the phone.
@@ -237,7 +250,7 @@ class Link:
         mqtt=self.bus.ready
         with self.lock:
             return dict(mqtt=mqtt,phone=time.monotonic()-self.phone<3,seen=self.seen,last=self.last,
-                        label=self.last_label,ping=self.ping_sent,checked=self.ping_seen,air=self.air_state(),access=dict(note=self.net_note,ok=self.net_ok),watch=self.watch.status(),watchLayout=self.watch.layout())
+                        label=self.last_label,ping=self.ping_sent,checked=self.ping_seen,air=self.air_state(),access=dict(note=self.net_note,ok=self.net_ok),watch=self.watch_status(),watchLayout=self.watch.layout())
 
     def snapshot(self,after=None,seen=None,checked=None):
         now=time.monotonic()
@@ -298,12 +311,8 @@ def handler(link,base,files,pc=False):
                     data={'last':link.last,'label':link.last_label,'online':active,
                           'titles':opts['titles'],'texts':opts['texts']}
                 return self.send(200,compact(data),'application/json')
-            if pc and name=='watch.svg':
-                with link.watch_lock:
-                    if not link.watch_topic or not link.watch_url:return self.send(404)
-                    # Fragment is handled client-side, never sent to the phone server.
-                    body=qrsvg(link.watch_url+'#watch='+link.watch_topic)
-                return self.send(200,body,'image/svg+xml')
+            if pc and name=='watch.svg' and not query:
+                return self.send(200,qrsvg(BARK_STORE),'image/svg+xml')
             if not pc and name=='events':
                 try:
                     args=parse_qs(query,keep_blank_values=True,max_num_fields=3)
@@ -344,12 +353,13 @@ def handler(link,base,files,pc=False):
             if self.headers.get('Origin')!=origin or self.headers.get('Content-Type')!='application/json' or self.headers.get('Transfer-Encoding'):return self.send(403)
             try:
                 n=int(self.headers['Content-Length'])
-                if not 1<=n<=160:return self.send(413)
+                if not 1<=n<=(4096 if op=='watch' else 160):return self.send(413)
                 msg=json.loads(self.rfile.read(n))
                 if type(msg)!=dict:raise ValueError()
                 if op=='state':data=link.pc(msg)
                 elif op=='ping' and not msg:data=link.ping()
-                elif op=='watch':data=link.watch_action(msg)
+                elif op=='watch':
+                    data=link.watch_action(msg)
                 elif op in ('stream','stop') and re.fullmatch('[0-9a-f]{32}',str(msg.get('id',''))):
                     if op=='stream':return self.stream(msg['id'])
                     link.stop(msg['id']);data={'ok':True}
@@ -363,7 +373,9 @@ def handler(link,base,files,pc=False):
                     data={'ok':True}
                 else:raise ValueError()
                 return self.send(200,compact(data),'application/json')
-            except (ValueError,TypeError,OverflowError):return self.send(400)
+            except WatchError as exc:
+                return self.send(400,compact({'error':str(exc)}),'application/json')
+            except (ValueError,TypeError,OverflowError,RecursionError):return self.send(400)
             except (RuntimeError,OSError):return self.send(503)
     return Handler
 
@@ -402,7 +414,7 @@ def retry_receiver(link,ip,port):
 
 def start(ip,configure=False):
     if not local(ip):raise ValueError('Ev şəbəkəsinin IPv4 ünvanı lazımdır.')
-    link=Link()
+    link=Link(system_curl() if configure else None)
     lan_base='/p/'+secrets.token_urlsafe(16)+'/'
     desk_base='/c/'+secrets.token_urlsafe(20)+'/'
     public={p.name:p.read_bytes() for p in (HOME/'flow').iterdir() if p.is_file() and p.suffix in TYPES}
@@ -427,7 +439,6 @@ def start(ip,configure=False):
         if link.air_error:print(link.air_error,flush=True)
         lan.server_activate()
         url=f'http://{ip}:{lan.server_port}{lan_base}'
-        link.watch_url=url
         private={'setup.html':(HOME/'pc'/'setup.html').read_bytes(),'index.html':html.replace(b'__LANADDR__',f'{ip}:{lan.server_port}'.encode()),'pair.svg':qrsvg(url)}
         private['display.html']=(HOME/'ONIZLEME.html').read_bytes()
         desk=LocalHTTP(('127.0.0.1',0),handler(link,desk_base,private,True))
@@ -471,13 +482,19 @@ def main():
 def check_dashboard():
     from bf_weights import MODEL_SHA
     dashboard=HOME/'pc'/'app.html'
-    if not dashboard.is_file() or MODEL_SHA.encode('ascii') not in dashboard.read_bytes():
-        raise RuntimeError('V3.4 Balans+Fon paneli tapılmadı. Yeni ZIP-i ayrıca qovluğa çıxar.')
+    if not dashboard.is_file():
+        raise RuntimeError('HomeSound paneli tapılmadı. HS_Bark.zip faylını ayrıca qovluğa çıxar.')
+    data=dashboard.read_bytes()
+    if MODEL_SHA.encode('ascii') not in data:
+        raise RuntimeError('Balans+Fon modeli tapılmadı. HS_Bark.zip faylını ayrıca qovluğa çıxar.')
+    if b'id="wsKey"' not in data or b'id="wsEnable"' not in data:
+        from import_release import upgrade_dashboard
+        upgrade_dashboard(dashboard, data)
 
 
 def launch(app,choose):
     check_dashboard()
-    print('HomeSound   /   Wi-Fi + MQTT + iPhone\nŞəbəkə yoxlanılır…',flush=True)
+    print('HomeSound 3.4.3   /   Wi-Fi + MQTT + Bark\nŞəbəkə yoxlanılır…',flush=True)
     ips=addresses()
     if not ips:raise RuntimeError('Wi-Fi tapılmadı. Kompüteri və iPhone-u eyni ev Wi-Fi şəbəkəsinə qoş və yenidən başlat.')
     ip=ips[0]

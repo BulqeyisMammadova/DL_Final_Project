@@ -28,3 +28,8 @@ watch-symbols.json
 !balans_fon/weights/BalansFon_seed42.pt
 !balans_fon/weights/BalansFon_seed2026.pt
 pc/template.html
+
+# Private Bark settings and local dashboard backups
+*.dpapi
+bark-symbols.json
+pc/*.backup*

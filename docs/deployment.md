@@ -1,21 +1,21 @@
-# HomeSound V3.4 • Quraşdırma və ölçmə
+# HomeSound V3.4.3 Bark • Quraşdırma və ölçmə
 
 ## Windows və yerli şəbəkə
 
-Bu bölmə `hardware/` daxilindəki Balans+Fon versiyasına aiddir. Tələblər Python 3.11, Chrome və etibarlı yerli Wi-Fi şəbəkəsidir. Hazır fayllar artıq quraşdırılıbsa, yalnız ikinci əmri istifadə et. Aktiv nümayiş zamanı ikinci nüsxəni açma.
+Bu bölmə `hardware/` daxilindəki Balans+Fon versiyasına aiddir. Tələblər Python 3.11, Chrome və etibarlı yerli Wi-Fi şəbəkəsidir. V3.4.3 faylları artıq quraşdırılıbsa, yalnız ikinci əmri istifadə et. Aktiv nümayiş zamanı ikinci nüsxəni açma.
 
 Repo kökündə PowerShell əmrləri
 
 ```powershell
-py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_BalansFon_V34.zip"
+py -3 hardware/import_release.py "$HOME\Downloads\HS_Bark.zip"
 .\hardware\BASLA.cmd
 ```
 
-İmport proqramı `pc/app.html`, `pc/setup.html` və `pc/doorbell.wav` fayllarının SHA-256 dəyərlərini yoxlayır. Fərqli faylın üzərinə yazmır. Bunlar lokal qalır. Hazır arxiv, telefon linkləri, cütləşmə məlumatları, bildiriş mövzusu, yaddaş nüsxələri və ev səsləri təhvilə daxil edilməməlidir.
+İmport proqramı `pc/app.html`, `pc/setup.html` və `pc/doorbell.wav` fayllarının SHA-256 dəyərlərini yoxlayır. V3.4–V3.4.2 buraxılışlarının tanınan köhnə panelini yeniləməzdən əvvəl onun yerli ehtiyat nüsxəsini saxlayır. Dəyişdirilmiş fayl tanınmırsa, onu repodan kənara köçür və importu yenidən başlat. Hazır arxiv, telefon linkləri, cütləşmə məlumatları, Bark cihaz açarı, yaddaş nüsxələri və ev səsləri təhvilə daxil edilməməlidir.
 
-1. NodeMCU üçün 2.4 GHz tələb olunur. Əvvəldən cütləşdirilmiş lövhəyə enerji ver. PC və telefon eyni lokal şəbəkədə olmalıdır. İlk qoşulma üçün [ayrıca qayda](../hardware/README.md) var. Bu yoxlamalar firmware yazmır.
-2. PC panelində düzgün Wi-Fi adapterini seç. iPhone-da yeni sessiyanı Safari ilə aç və ekranı aktiv saxla. **MQTT-ni yoxla** vasitəsilə bağlantı cavabını yoxla. Sınaq hadisəsi tarixçəyə düşmür.
-3. Lövhənin ünvanı görünəndə **Wi-Fi ilə başlat** seç. Səs kompüterdə Chrome worker-də təsnif edilir. Canlı profilin qaydaları [nəticə sənədində](w45-results.md) verilib. Saat üçün ayrılıqda [bildiriş yoxlamasını](demo.md) apar.
+1. NodeMCU üçün 2.4 GHz tələb olunur. Əvvəldən cütləşdirilmiş lövhəyə enerji ver. Safari üçün PC və telefon eyni lokal şəbəkədə olmalıdır. İlk qoşulma üçün [ayrıca qayda](../hardware/README.md) var. Bu yoxlamalar firmware yazmır.
+2. PC panelində düzgün Wi-Fi adapterini seç. Yerli animasiya üçün iPhone-da yeni sessiyanı Safari ilə aç və ekranı aktiv saxla. **MQTT-ni yoxla** vasitəsilə bağlantı cavabını yoxla. Sınaq hadisəsi tarixçəyə düşmür.
+3. Lövhənin ünvanı görünəndə **Wi-Fi ilə başlat** seç. Səs kompüterdə Chrome worker-də təsnif edilir. Canlı profilin qaydaları [nəticə sənədində](w45-results.md) verilib. Bark üçün PC və iPhone internetə qoşulmalıdır. Safari bağlı qala bilər. Hər sessiyada **Bark bildirişləri** bölməsində razılıq ver və [bildiriş yoxlamasını](demo.md) apar.
 
 | Əlaqə | Ünvan və port | Problem olanda |
 |---|---|---|
@@ -23,9 +23,9 @@ py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_BalansFon_V34.zip"
 | PC → Safari | Yerli IPv4, TCP 8765–8774, sonra sərbəst port | Ekrandakı cari portdan və sessiya linkindən istifadə et. Köhnə link yeni sessiya üçün yaramır. VPN və qonaq şəbəkəsi mane ola bilər. |
 | İdarəetmə | 127.0.0.1, müvəqqəti TCP | Yalnız kompüterdə açılır. Bu ünvanı telefona göndərmə. |
 | MQTT 3.1.1 | 127.0.0.1, müvəqqəti TCP | İki daxili müştəri, QoS 0, saxlanmayan hadisələr, `homesound/events`. Android ayrıca LAN brokeri tələb edir. |
-| ntfy | Yalnız razılıqla çıxan HTTPS | Serverin sorğunu qəbul etməsi saatın titrəməsini göstərmir. İcazələri, Focus rejimini, saat yönləndirməsini və saatın qolda olmasını yoxla. |
+| Bark | Yalnız razılıqla HTTPS POST `https://api.day.app/push` | Serverin sorğunu qəbul etməsi saatın titrəməsini göstərmir. İcazələri, Focus rejimini, saat yönləndirməsini və saatın qolda olmasını yoxla. |
 
-Port məşğuldursa işləyən prosesi dayandırma. Kompüterin təhlükəsizlik divarını söndürmə. İctimai şəbəkəyə və internetə giriş açma. PC paneli köhnə model xətası verirsə, üç faylın eyni V3.4 buraxılışına aid olduğunu yoxla.
+Port məşğuldursa işləyən prosesi dayandırma. Kompüterin təhlükəsizlik divarını söndürmə. İctimai şəbəkəyə və internetə giriş açma. PC paneli köhnə model xətası verirsə, üç faylın eyni V3.4.3 buraxılışına aid olduğunu yoxla.
 
 ## İzolyasiya edilmiş backend
 
@@ -34,7 +34,7 @@ docker build -t homesound-bridge:local .
 docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=8m --cap-drop ALL homesound-bridge:local --smoke
 ```
 
-Python backend konteynerdə yalnız loopback üzərində idarəetmə və hadisə API-ləri açır. `--smoke` HTTP → MQTT → abunəçi → HTTP → təsdiq yolunu sınaqdan keçirir və təkrar çatdırılmanı yoxlayır. Parametrsiz rejimdə proses işlək qalır. Konteyner Chrome, mikrofon, UDP və ntfy xidmətini işə salmır. Windows paneli üçün yuxarıdakı başladıcıdan istifadə et.
+Python backend konteynerdə yalnız loopback üzərində idarəetmə və hadisə API-ləri açır. `--smoke` HTTP → MQTT → abunəçi → HTTP → təsdiq yolunu sınaqdan keçirir və təkrar çatdırılmanı yoxlayır. Parametrsiz rejimdə proses işlək qalır. Konteyner Chrome, mikrofon, UDP və Bark göndərişini işə salmır. Windows paneli üçün yuxarıdakı başladıcıdan istifadə et.
 
 ## CPU və testlərin təkrarı
 
@@ -50,7 +50,7 @@ node hardware/test_knock.cjs
 python tools/benchmark_w45.py --heads-only --out runs/w45/heads-local.json
 ```
 
-Tam brauzer sınaqları üçün üç təsdiqlənmiş lokal fayl lazımdır. Windows sınağında `CHROMIUM` ayrıca test brauzerinə işarə edir. Linux-da ekran görüntüsündəki qoşulma kodunu yoxlamaq üçün libzbar tələb olunur. Ssenarilər test profilləri, müvəqqəti portlar, CC0 zəng nümunəsi və ntfy üçün lokal əvəzedici istifadə edir.
+Tam brauzer sınaqları üçün üç təsdiqlənmiş lokal fayl lazımdır. Windows sınağında `CHROMIUM` ayrıca test brauzerinə işarə edir. Linux-da ekran görüntüsündəki qoşulma kodunu yoxlamaq üçün libzbar tələb olunur. Ssenarilər test profilləri, müvəqqəti portlar, CC0 zəng nümunəsi və Bark üçün lokal əvəzedici istifadə edir.
 
 ```powershell
 python -m pip install playwright==1.56.0 zxing-cpp==2.3.0

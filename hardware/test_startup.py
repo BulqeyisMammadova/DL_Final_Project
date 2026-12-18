@@ -94,7 +94,7 @@ class TestStartup(unittest.TestCase):
         self.assertNotEqual(port, busy)
         self.assertEqual(urlsplit(phone).port, port)
         self.assertTrue(urlsplit(phone).path.startswith('/p/'))
-        self.assertEqual(link.watch_url, phone)
+        self.assertEqual(self.fetch(pc+'watch.svg'), bridge.qrsvg(bridge.BARK_STORE))
         self.assertEqual(self.fetch(pc), f'{HOST}:{port}'.encode())
         self.assertEqual(self.fetch(pc + 'pair.svg'), bridge.qrsvg(phone))
         self.assertEqual(self.fetch(phone), b'phone')

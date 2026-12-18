@@ -11,11 +11,11 @@ This is a standalone Windows test package. The ESP8266 sources, Balans+Fon brows
 
 ## Rebuild notes
 
-The two prebuilt PC HTML pages are bundled for direct use. The following commands are for developers. Build tools are unnecessary for an ordinary test.
+The two prebuilt PC HTML pages are bundled in `HS_Bark.zip`. For a Git checkout, [import the release assets](README.md#windows-quick-start) first. The following commands are for developers. Build tools are unnecessary for an ordinary test.
 
 - Compile firmware/HomeSoundWiFi with ESP8266 Arduino core 3.1.2 and esp8266:esp8266:nodemcuv2:xtal=160,eesz=4M2M. The firmware SHA-256 in this version is a638274fafd798ba812670043cd68ee67179b22483d7b6ac379c734079c85644.
 - Use npm ci in setup_src. From the package root run python setup_src/build.py with the path to the trusted compiled .ino.bin as an argument. The output embeds the new digest and file size.
-- To rebuild the PC panel from hardware/, use `python build_app.py balans_fon/weights /path/to/yamnet.h5`. The original NETICE_Modeller.zip can replace the weights directory. Use the exact encoder digest in bf_weights.py. For the CC0 sample and setup page use import_release.py with the V3.4 ZIP before rebuilding. The sample is Freesound 834128, credited in the panel.
+- To rebuild the PC panel from hardware/, use `python build_app.py balans_fon/weights /path/to/yamnet.h5`. The original NETICE_Modeller.zip can replace the weights directory. Use the exact encoder digest in bf_weights.py. The sample is Freesound 834128, credited in the panel.
 - The builder uses the Python standard library and esbuild 0.25.12. It checks checkpoint digests before reading tensor storage directly, preserves float32 values and pins the final model's SHA-256. The worker verifies decompressed bytes before inference. The printed HTML hash may vary by compression toolchain.
 - Run python -m unittest mqt.test_tcp for local MQTT checks. The independent Paho checks require paho-mqtt 2.1. The end-to-end Linux test in test_air_path.py uses loopback, Chromium, Playwright, cryptography, Pillow and libzbar. It does not touch the ESP or use the PC microphone.
 - The current test package was checked with an emulator for Web Serial and a local UDP peer sending recorded audio. Windows, physical flash, Wi-Fi audio quality on a real ESP, iOS Safari and watch behavior need separate device checks.
@@ -58,30 +58,30 @@ A 60 ms peak check compares the rise with the preceding local level. Faint knock
 
 ## HONOR Watch 4 and iPhone
 
-### V3.2 ntfy diagnostics
+### V3.4.3 Bark delivery
 
-After opt-in, the desktop can explicitly request a topic-free GET to https://ntfy.sh/v1/health. A dedicated thread runs it without waiting on the watch queue or holding the configuration lock during I/O. It has a 10 s cooldown. Only a boolean healthy value of true in a 200 JSON response counts as a successful check. A publish uses the same Python trust store, verifies TLS, POSTs UTF-8 JSON to the root, requests no caching and requires the matching topic and message event in the acknowledgement. Redirects are never followed. Health and publish outcomes are tracked independently. The health result reflects the last manual check.
+Each bridge process starts with Bark disabled. The loopback-only watch route requires explicit consent and a device key. It accepts the key or extracts it from the official HTTPS example URL without visiting the URL. The Bark QR opens only the App Store. The main QR is a private Safari session link. The LAN feed and Bark work independently.
 
-A manual sample gets an 11 s pre-submit deadline with one extra connection attempt only for transient pre-request errors. Live alerts have a 4 s pre-submit deadline and do not retry. A system DNS lookup can outlast a socket timeout, so the deadlines and consent generation are checked again after connect. Once request submission starts there is no automatic resend. The UI labels uncertain delivery separately. Only closed error categories or numeric HTTP status codes reach the UI. The server retains cooldowns across page reloads, including a 60 s pause on HTTP 429. A server quota may last longer.
+When the user opts to remember the key, Windows DPAPI protects the local copy at `%LOCALAPPDATA%\HomeSoundWiFi\bark.dpapi`. Disabling delivery clears pending events. Forgetting the key also removes that local copy. Neither action changes the key in the Bark app.
 
-The existing LAN feed remains active when watch notifications are off. The default is off for every process start. The desktop's local, same-origin watch route can prepare or change a 128-bit random ntfy topic, then enable delivery on explicit opt-in. The topic is stored separately from the board key in the Windows user profile. The setup QR contains the topic in a URL fragment. It does not appear in LAN HTTP requests. Use only a trusted Wi-Fi network, as the phone page is served over plain HTTP. The public ntfy topic is a shared secret without account access control.
+The MQTT subscriber forwards validated live detections only. Connection checks and WAV previews stay local. The relay posts UTF-8 JSON to `https://api.day.app/push` using Windows system curl when available or Python HTTPS. Bark receives the device key, alert text and clock time. HomeSound adds no end-to-end message encryption. No audio, Wi-Fi credentials, local links or model scores enter the payload.
 
-The MQTT subscriber enqueues only validated live detections, excluding connection checks. The worker makes a bounded HTTPS request to ntfy.sh with a label, clock time, random topic and priority. Firebase and APNs can relay the resulting notification. There are no audio clips, Wi-Fi details, local links or model scores in that notification. A matching server acknowledgement is distinct from a phone or watch receipt. The manual test is separately rate limited. Mobile presentation depends on device settings and permissions.
+Each sound has a separate worker and a five-second cooldown. Queued alerts expire after four seconds. The request budget is ten seconds from enqueue. HTTP 429 or a Bark code of 429 pauses sends for 60 seconds. An ambiguous response after submission never triggers a resend. Acceptance requires both HTTP 200 and the integer JSON code 200. The elapsed time ends at the server response. Verify iPhone delivery and watch vibration separately.
 
-The iPhone page animates the four classes while visible. The local desktop display polls only the latest accepted event, without reporting a phone receipt. The text view is illustrative. The conceptual animation is not installed on the watch. The still watch backgrounds are optional. The watch does not subscribe to MQTT.
+The four entries in `bark-symbols.json` follow label order from knock to baby crying. Fresh profiles use plain text. Each class can use a short uppercase title, plain text, a symbol or an emoji. A mark can appear in the title or the body. Changing these preferences never enables delivery. The desktop preview illustrates the selected layout. The paired watch controls fonts, screen wake and vibration.
 
-Desktop watch preferences are stored separately in watch-symbols.json under the Windows user profile's HomeSoundWiFi folder. Each sound class can use a compact uppercase title (legacy key `simple`), ordinary text, a BMP symbol or a full emoji. Both symbol sets support either the title or the body. Existing preferences are retained. Fresh profiles use symbols in the title. The probe repeats the four BMP symbols in both fields, ordered by doorbell, knock, alarm and baby. Stored choices are indexed by label ID, so knock comes before doorbell in that array. The local dashboard, the live watch preview and the relay use the same title formatter. A real watch can still substitute missing glyphs. The user chooses based on the watch display. The bridge receives no information on watch fonts or successful rendering. Changing saved preferences never enables push delivery.
+### Tests from the hardware directory
 
-Tests from the root of the extracted archive
+Import the three assets before running the browser tests.
 
-- `python -B -m unittest test_access test_air_diagnosis test_startup test_instance test_symbols test_watchpush test_relay test_profiles test_knock test_doorbell mqt.test_tcp`
+- `python -B -m unittest test_access test_air_diagnosis test_startup test_instance test_bark343 test_bark_vault test_profiles test_knock test_doorbell mqt.test_tcp`
 - `node test_knock.cjs` and `node test_threshold.cjs`
 - `python -B test_profiles_ui.py` for both decision profiles and the local sample.
-- `python -B test_symbols_ui.py` for the two-field notification and individual symbol selectors in Chromium with mocked HTTPS.
-- `python -B test_watch_path.py` for the loopback dashboard and phone, QR, consent, mock HTTPS submission and local mirror.
-- `python -B test_air_path.py` for UDP with recorded audio, Balans+Fon, MQTT and phone rendering.
+- `python -B test_symbols_ui.py` for per-class display choices.
+- `python -B test_watch_path.py` for the dashboard and notification route.
+- `python -B test_air_path.py` for recorded audio over loopback UDP, Balans+Fon, MQTT, phone rendering and a local Bark stand-in.
 
-No real iOS notification or physical watch is assumed by these checks.
+These checks use simulated notification delivery. A real iPhone and watch require [separate device tests](../docs/demo.md).
 
 ## Device and notification references
 
@@ -93,4 +93,12 @@ No real iOS notification or physical watch is assumed by these checks.
 - [Apple ANCS attributes](https://developer.apple.com/library/archive/documentation/CoreBluetooth/Reference/AppleNotificationCenterServiceSpecification/Appendix/Appendix.html)
 - [Apple Accessory Notifications deployment requirements](https://developer.apple.com/documentation/accessorynotifications)
 - [WebKit Home Screen Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)
-- [ntfy subscription](https://docs.ntfy.sh/subscribe/phone/), [publishing](https://docs.ntfy.sh/publish/) and [privacy](https://docs.ntfy.sh/privacy/).
+- [Bark on the App Store](https://apps.apple.com/az/app/bark-custom-notifications/id1403753865)
+
+## Offline update from a recognized dashboard
+
+The Git launcher and importer use the same allowlist of three earlier dashboard hashes. The launcher combines the verified model, worker, license and WAV segment with the current HTML and bundled desktop code. It verifies the full result against the release digest before replacing anything. A local, ignored backup is retained. Unknown dashboards are left untouched. To regenerate the small offline migration bundle after running build_app.py, use the following command from hardware and update the dashboard digest in import_release.py for the new release.
+
+```sh
+python -c "from pathlib import Path as P; P('pc/bark-client.js').write_bytes(P('pc/app.html').read_bytes().rsplit(b'<script>',1)[1].split(b'</script>')[0])"
+```

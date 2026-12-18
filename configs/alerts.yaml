@@ -53,7 +53,7 @@ routes:
     foreground_only: true
     native_notification: false
   iphone_watch:
-    transport: "opt_in_ntfy_to_iphone_to_honor_watch_4"
+    transport: "opt_in_bark_to_iphone_to_honor_watch_4"
     server_acceptance_confirms_device_delivery: false
     verified_on_device: false
   android_mock:

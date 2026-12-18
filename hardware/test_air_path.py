@@ -145,7 +145,7 @@ def run(link, pc, phone, sock):
             assert scan_qr(desktop.locator('#qr').screenshot()) == phone
             print('Rendered QR decodes to phone URL.')
             mobile.goto(phone)
-            wait_text(desktop, '#phoneState', 'Telefon qoşulub')
+            wait_text(desktop, '#phoneState', 'Safari qoşulub')
             desktop.click('#ping')
             mobile.wait_for_selector('#pingResult', state='visible')
             wait_text(mobile, '#pingResult', 'MQTT')
@@ -179,7 +179,7 @@ def run(link, pc, phone, sock):
             wait_text(desktop, '#state', 'Canlı Wi-Fi')
             wait_text(mobile, '#state', 'Dinləyir')
             wait_text(mobile, '#alarm h1', 'Qapı zəngi çalır')
-            wait_text(desktop, '#receipt', 'Telefon ekranında göstərildi')
+            wait_text(desktop, '#receipt', 'Safari-də göstərildi')
             assert link.last != prev and link.last == link.seen
             assert link.queue[-1][1]['model_version']=='D0-243-BalansFon-live'
             print('Valid encrypted Wi-Fi audio, Balans+Fon doorbell, MQTT, phone render, and receipt passed.')

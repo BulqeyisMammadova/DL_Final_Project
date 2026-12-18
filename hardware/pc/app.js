@@ -114,7 +114,7 @@ function fail(t){
 function onMessage({data:m}){
  if(m.type==='ready'){
   ready=true;setMode('idle');state('Model hazırdır');
-  hint('Əvvəlcə iPhone bağlantısını sına. Wi-Fi quraşdırıldıqdan sonra “Wi-Fi ilə başlat” düyməsinə bas.');return;
+  hint('Mikrofonu qoşmaq üçün “Wi-Fi ilə başlat” seç.');return;
  }
  if(m.type==='error'&&(!ready||m.epoch===run)){
   if(ctrl)ctrl.abort();setMode('idle');fail(m.message);return;
@@ -263,7 +263,7 @@ async function syncPhone(ev){
  const active=mode==='live'&&performance.now()-pairBeat<1300;
  if(!ev&&busyPoll)return;
  if(!ev)busyPoll=true;
- const n=++nextUpdate;
+ const n=++nextUpdate,started=performance.now();
  try{
   const msg={live:active};
   if(active&&ev){
@@ -274,26 +274,23 @@ async function syncPhone(ev){
   if(!res.ok)throw Error();
   const st=await res.json();
   if(n<lastUpdate)return;lastUpdate=n;
-  watchStatus(st.watch,st.watchLayout);
+  watchStatus(st.watch,st.watchLayout,started);
   const access=st.access;
   u.networkCheck.hidden=!access?.note;
   u.networkCheck.textContent=access?.note||'';
   u.networkCheck.className=access?.ok?'ok':'';
   paired=!!st.air.paired;airError=st.air.error||'';controls();
   u.mq.textContent=st.mqtt?'MQTT · kompüter hazırdır':'MQTT dayanıb';u.mq.className=st.mqtt?'ok':'off';
-  u.phoneState.textContent=st.phone?'Telefon qoşulub':'Telefon gözlənilir';u.phoneState.className=st.phone?'ok':'';
+  u.phoneState.textContent=st.phone?'Safari qoşulub':'Safari gözlənilir';u.phoneState.className=st.phone?'ok':'';
   u.ping.disabled=pinging||!st.mqtt||!st.phone||Date.now()-pingTime<1800;
   if(requestedPing){
    const ack=st.checked===requestedPing,timeout=Date.now()-pingTime>5500;
    u.testResult.className=!ack&&timeout?'bad':'';
    u.testResult.textContent=ack?'MQTT sınağını telefon təsdiqlədi ✓':timeout?'Cavab gəlmədi. Safari-ni aç və təkrar yoxla.':st.ping===requestedPing?'MQTT keçdi. Telefon gözlənilir…':'MQTT yoxlanılır…';
   }
-  const ok=(requestedPing||st.ping)&&st.checked===(requestedPing||st.ping);
   if(!st.mqtt){u.step.textContent='MQTT bağlantısı kəsildi';u.instruction.textContent='BASLA.cmd faylını yenidən başlat və yeni QR kodu oxut.'}
-  else if(!st.phone){u.step.textContent='iPhone kamerası ilə QR kodu oxut';u.instruction.textContent='Telefonu kompüterlə eyni Wi-Fi şəbəkəsinə qoş. Keçidi Safari-də açıq saxla.'}
-  else if(!ok){u.step.textContent='Telefon bağlantısını sına';u.instruction.textContent='“MQTT-ni yoxla” düyməsinə bas. Sınaq səs yaratmır, telefona yoxlama mesajı göndərir.'}
-  else if(!active){u.step.textContent='Telefonla əlaqə yoxlanıldı';u.instruction.textContent=paired?'Lövhəni enerji mənbəyinə qoş və “Wi-Fi ilə başlat” düyməsinə bas.':'İndi “Wi-Fi-ı qur” düyməsinə bas. İlk dəfə USB kabeli lazımdır.'}
-  else {u.step.textContent='Telefon hazırdır';u.instruction.textContent='“Zəngi səsləndir” düyməsi ilə canlı sınaq et. Safari açıq qalsın.'}
+  else if(!st.phone){u.step.textContent='iPhone-da canlı görüntü';u.instruction.textContent='Canlı görüntü üçün eyni Wi-Fi şəbəkəsində bu QR kodu Safari-də aç. '+(st.watch?.enabled?'Bark bildirişləri üçün Safari-ni açıq saxlamaq lazım deyil.':'Kilid ekranı və saat üçün aşağıda Bark-ı aktiv et.')}
+  else {u.step.textContent='Safari-də canlı görüntü';u.instruction.textContent=active?'Canlı görüntü üçün Safari açıq qalsın. Bark bildirişləri Safari bağlandıqda da işləyir.':paired?'Mikrofonu qoşmaq üçün “Wi-Fi ilə başlat” seç.':'İlk quraşdırma üçün “Wi-Fi-ı qur” seç.'}
   u.wireInfo.textContent=network==='usb'&&active?'USB ilə dinlənilir':!paired?'ESP8266 · ilk quraşdırma':st.air.board?'ESP8266 · '+st.air.board:'ESP8266 · cütləşdirilib';
   u.wireHelp.textContent=airError||(network==='usb'&&active?'Wi-Fi-a qayıtmaq üçün USB-ni dayandır və lövhəni yenidən işə sal.':!paired?'Wi-Fi ayarlarını lövhəyə bir dəfə USB ilə yaz.':active?'Səs Wi-Fi ilə gəlir. Telefon ekranında bildirişləri yoxla.':st.air.board?'Lövhə şəbəkədədir. Mikrofonu başlat.':'Adapteri və 2,4 GHz şəbəkəsini yoxla. Lövhənin açılması bir qədər vaxt ala bilər.');
   if(!airError&&paired&&!st.air.board&&!(network==='usb'&&active)){
@@ -305,10 +302,11 @@ async function syncPhone(ev){
   }
   u.configure.textContent=paired?'Wi-Fi ayarları':'Wi-Fi-ı qur';
   u.receipt.className=st.last&&st.seen===st.last?'ok':'';
-  u.receipt.textContent=st.last?names[st.label]+' · '+(st.seen===st.last?'Telefon ekranında göstərildi':'MQTT qəbul etdi, ekran təsdiqi gəlməyib'):'Canlı səs hadisəsi gözlənilir';
+  u.receipt.textContent=st.last?names[st.label]+' · '+(st.seen===st.last?'Safari-də göstərildi':'MQTT qəbul etdi, Safari təsdiqi gəlməyib'):'Canlı səs hadisəsi gözlənilir';
  }catch(e){
   if(n<lastUpdate)return;lastUpdate=n;
-  u.ping.disabled=true;u.mq.className='off';u.mq.textContent='Əlaqə kəsildi';u.phoneState.textContent='Telefon əlaqəsi yoxlanmır';u.phoneState.className='';
+  watchStatus(null,null,started);
+  u.ping.disabled=true;u.mq.className='off';u.mq.textContent='Əlaqə kəsildi';u.phoneState.textContent='Safari bağlantısı məlum deyil';u.phoneState.className='';
   u.step.textContent='BASLA.cmd pəncərəsini yoxla';u.instruction.textContent='Bağlanıbsa, terminalı yenidən aç və yeni QR kodu oxut.';
  }finally{if(!ev)busyPoll=false}
 }

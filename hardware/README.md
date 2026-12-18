@@ -1,32 +1,34 @@
-# HomeSound V3.4 · Balans+Fon, ESP8266, Wi-Fi, iPhone and HONOR Watch 4
+# HomeSound V3.4.3 · Bark, Balans+Fon, ESP8266, Wi-Fi, iPhone and HONOR Watch 4
 
-The INMP441 microphone streams audio from the NodeMCU to a Windows PC over Wi-Fi. The PC runs the five-class Balans+Fon model (YAMNet plus three D0 classifiers) in Chrome and publishes confirmed events to a local MQTT broker. Safari shows animated alerts while the phone page is open. Optional ntfy notifications can also reach the iPhone lock screen and a paired HONOR Watch 4.
+The INMP441 microphone streams audio from the NodeMCU to a Windows PC over Wi-Fi. The PC runs the five-class Balans+Fon model (YAMNet plus three D0 classifiers) in Chrome and publishes confirmed events to a local MQTT broker. Safari shows animated alerts while the phone page is open. The optional Bark route sends alerts to iOS for display on the lock screen and forwarding to a paired HONOR Watch 4. Device delivery for this version still needs verification.
 
 ## Windows quick start
 
-Use the separately distributed **HomeSound_BalansFon_V34.zip**. Extract it to its own folder and open **BASLA.cmd**. For Azerbaijani instructions see [OXU.txt](OXU.txt).
+Use the separately distributed **HS_Bark.zip**. Extract it to its own folder and open **BASLA.cmd**. For Azerbaijani instructions see [OXU.txt](OXU.txt).
 
-To run the Git checkout with the tested model and firmware, use Python 3.9+ and run the following in PowerShell from the repository root. The release ZIP stays outside Git.
+After pulling this branch, users with the original V3.4, V3.4.1 or V3.4.2 assets already installed can close HomeSound and run **hardware/BASLA.cmd**. It upgrades the verified dashboard from the local assets and saves the previous copy in the same folder. No download or board update is needed for that path.
+
+For a fresh Git checkout with the tested model and firmware, use Python 3.9+ and run the following in PowerShell from the repository root. The release ZIP stays outside Git.
 
 ```powershell
-py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_BalansFon_V34.zip"
+py -3 hardware/import_release.py "$HOME\Downloads\HS_Bark.zip"
 .\hardware\BASLA.cmd
 ```
 
-The importer checks SHA-256 for the dashboard with embedded model weights, the USB setup page with firmware and the CC0 doorbell sample. It installs only these three local files. If an older file differs, move that file outside the checkout and rerun the importer. The launcher rejects dashboards that lack the expected model fingerprint. See [DEVELOP.md](DEVELOP.md) for rebuild instructions.
+The importer checks SHA-256 for the dashboard with embedded model weights, the USB setup page with firmware and the CC0 doorbell sample. It installs only these three local files. It backs up recognized V3.4 through V3.4.2 dashboards locally before upgrading them. If the importer encounters an unrecognized file, move it outside the checkout and rerun the command. The launcher rejects dashboards that lack the expected model fingerprint. See [DEVELOP.md](DEVELOP.md) for rebuild instructions.
 
-1. Close any previous HomeSound terminal with Ctrl+C. Put the computer and iPhone on the same trusted network. Keep the terminal open. Approve the optional Private-network firewall rules only if appropriate for that network.
-2. Scan the main QR code using the iPhone camera and open the link in Safari. Click **MQTT-ni yoxla** and check the receipt on the PC. This test leaves the microphone off.
-3. For a new board, open **Wi-Fi ayarları**, connect over USB, back up the board when prompted and configure a 2.4 GHz network. A previously paired device on that network only needs power. The Wi-Fi firmware is unchanged in V3.4.
+1. Close any previous HomeSound terminal with Ctrl+C. For Safari, put the computer and iPhone on the same trusted network. Keep the terminal open. Approve the optional Private-network firewall rules only if appropriate for that network.
+2. For the optional local display, scan the main QR code using the iPhone camera and open the link in Safari. Click **MQTT-ni yoxla** and check the receipt on the PC. Keep this session link and QR code private. This check uses no microphone or Bark notification.
+3. For a new board, open **Wi-Fi-ı qur**, connect over USB, back up the board when prompted and configure a 2.4 GHz network. A previously paired device on that network only needs power. The Wi-Fi firmware is unchanged from V3.4.
 4. Once the dashboard shows the ESP address, select **Wi-Fi ilə başlat**. Use **Zəngi səsləndir** to test the microphone. Keep the PC running during monitoring.
 
 ### Watch notifications
 
-Open **HONOR Watch 4** on the PC. To connect a new iPhone, scan the QR inside that panel and subscribe to the copied topic in ntfy on ntfy.sh. Keep the topic, both QR codes, session links, credentials and flash backups private. Anyone who knows this public topic can read or send messages on it.
-
-Enable notifications for the session after reviewing the consent prompt. **ntfy-ni yoxla** checks server reachability without sending a notification. Lock the phone and use **İki sətri sına** to check symbol support. Select **Qısa başlıq** for sounds whose symbols appear as asterisks. The desktop shows server acceptance. Check the phone and watch separately to confirm delivery.
-
-The watch mirrors iPhone notifications. On iOS check Share System Notifications for the watch and Notification Center for ntfy. In HONOR Health, enable the relevant app or Others. The animated display runs on the phone. The watch controls its own screen and vibration.
+1. Open **Bark bildirişləri** on the PC. Its QR code opens [Bark on the App Store](https://apps.apple.com/az/app/bark-custom-notifications/id1403753865). Install the app, allow notifications and enable Lock Screen and Notification Center for Bark.
+2. Enter the case-sensitive device key or the full `https://api.day.app/` example URL from Bark in the PC panel. Keep both private. Anyone with the key can send alerts to your phone. On a personal PC, you can choose to save the key with Windows DPAPI. **Açarı sil** deletes that local copy.
+3. Review the consent prompt, check the box and select **Bark-ı aktiv et** each session. Keep the dashboard and terminal open. The PC and iPhone need internet access. Safari can stay closed. Bark receives the device key, event name and time over HTTPS. Audio, model scores and Wi-Fi credentials stay local.
+4. Pair the watch over Bluetooth. Enable Share System Notifications on the iPhone and Bark or Others in HONOR Health. Plain text is the default. Use **Görünüş və bildiriş işarələri** to choose symbols per sound.
+5. Start live monitoring and lock the phone. Trigger a sound near the microphone. The first live alert checks the key. WAV previews and MQTT connection checks stay local. **Bark qəbul etdi** measures server acceptance only. Verify the phone alert, watch text and vibration separately.
 
 ### Balans+Fon on the PC
 
@@ -53,7 +55,7 @@ The tuned classifier got 648 of 687 clean validation clips right (94.32%), detec
 | [wifi_test](wifi_test/README.md) | Standalone Wi-Fi check, USB picker regression test and MQTT handoff |
 | air.py, bridge.py, mqt | UDP reception, PC controls, MQTT transport and phone event feed |
 | pc, setup_src, flow | Browser inference, USB setup and animated iPhone receiver |
-| watchpush.py, pc/watch.js | Opt-in ntfy notifications, diagnostics and per-sound display choices |
+| watchpush.py, bark_net.py, bark_vault.py, pc/watch.js | Opt-in Bark delivery, optional encrypted key storage and per-sound display choices |
 | instance.py, win_access.py | Single instance, port checks and scoped Windows Firewall rules |
 
 NodeMCU 1.0 uses INMP441 SCK on D7, WS on D5 and SD on D6. Connect VDD to 3V3 and GND and L/R to GND. Disconnect power before changing wiring. The 48-clock path has a known mismatch with the microphone's 64-clock specification. The model's repeated-sample correction cannot restore missing detail.
@@ -64,4 +66,4 @@ For a fresh board, back up the original image and use Arduino IDE to compile the
 
 From this folder run `python -B -m unittest wifi_test.test_handoff mqt.test_tcp`. See [DEVELOP.md](DEVELOP.md) for the filter, startup, browser, encrypted audio and mocked HTTPS tests. The [standalone Wi-Fi test](wifi_test/README.md) uses the same UDP port as the dashboard. Run one at a time.
 
-On 18 December 2026 the operator confirmed ESP Wi-Fi discovery, a local MQTT check and a phone alert matching a live sound. The operator later confirmed iPhone and HONOR Watch 4 notification delivery with V3.2. These were individual device checks. The automated tests use loopback traffic, sample audio and simulated external notifications.
+On 18 December 2026 the operator confirmed ESP Wi-Fi discovery, a local MQTT check and a phone alert matching a live sound. The operator later confirmed iPhone and HONOR Watch 4 notification delivery with V3.2. These individual checks predate V3.4.3 Bark. The automated tests use loopback traffic, sample audio and simulated external notifications.

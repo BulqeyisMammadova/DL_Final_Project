@@ -1,4 +1,4 @@
-"""Check watch controls, cooldown and relay diagnostics without real requests."""
+"""Check Bark controls, saved styles and error reporting with mocked HTTPS."""
 import json
 import os
 from unittest.mock import patch
@@ -19,26 +19,32 @@ def run(pc, phone, https):
                 (pc, phone, 'blob:', 'data:')) else r.abort())
             desk.goto(pc)
             desk.click('#wsPanel > summary')
-            expect(desk.locator('#wsTopic')).not_to_have_text('')
-            topic = desk.text_content('#wsTopic')
-            assert desk.is_disabled('#wsProbe')
-            base.call(pc, 'watch', dict(action='probe'), 400)
-            base.call(phone, 'watch', dict(action='probe'), 404)
-            expect(desk.locator('#wsHealth')).to_be_hidden()
-            base.call(pc, 'watch', {'action': 'health'}, 400)
-            base.call(phone, 'watch', {'action': 'health'}, 404)
+            expect(desk.locator('#wsKey')).to_be_enabled()
+            assert desk.locator('#wsTest, #wsProbe, #wsHealth').count() == 0
+            for action in ('probe', 'health', 'test'):
+                base.call(pc, 'watch', dict(action=action), 400)
+                base.call(phone, 'watch', dict(action=action), 404)
             https.assert_not_called()
-            assert not desk.is_visible('#wsQr')
-            expect(desk.locator('#wsStyle')).to_have_value('symbol')
+            desk.check('#wsAgree')
+            assert desk.is_disabled('#wsEnable')
+            desk.fill('#wsKey', base.FAKE_KEY)
+            desk.click('#wsReveal')
+            expect(desk.locator('#wsKey')).to_have_attribute('type', 'text')
+            desk.click('#wsPanel > summary')
+            expect(desk.locator('#wsKey')).to_have_attribute('type', 'password')
+            desk.click('#wsPanel > summary')
+            desk.click('#wsEnable')
+            desk.wait_for_selector('#wsDisable')
+            assert desk.input_value('#wsKey') == ''
+            desk.click('.wsSymbols > summary')
+            expect(desk.locator('#wsStyle')).to_have_value('plain')
+            expect(desk.locator('.wsPreview strong')).to_have_text([
+                'Qapı zəngi çalır', 'Qapı döyülür', 'Siqnal səslənir', 'Körpə ağlayır'])
+            desk.select_option('#wsStyle', 'symbol')
             expect(desk.locator('.wsPreview strong')).to_have_text([
                 '♫ Qapı zəngi çalır', '✊ Qapı döyülür', '⏰ Siqnal səslənir', '☹ Körpə ağlayır'])
             conn = https.return_value
-            conn.getresponse.return_value.status = 200
-            conn.getresponse.return_value.read.return_value = json.dumps(
-                dict(topic=topic, event='message')).encode()
-            desk.check('#wsAgree')
-            desk.click('#wsEnable')
-            desk.wait_for_selector('#wsProbe:enabled')
+            conn.getresponse.return_value.status = 401
             if os.getenv('HS_CHECK_PNG'):
                 desk.locator('#wsPanel').screenshot(path=os.environ['HS_CHECK_PNG'])
             desk.select_option('#wsPick2', 'emoji_body')
@@ -47,41 +53,34 @@ def run(pc, phone, https):
             desk.select_option('#wsPick4', 'simple')
             expect(desk.locator('#wsPick4').locator('..').locator('strong')).to_have_text('KÖRPƏ AĞLAYIR')
             base.wait_text(desk, '#wsSave', 'Seçim saxlandı')
-            assert not conn.request.called
-            desk.click('#wsProbe')
-            base.wait_text(desk, '#wsOutput', 'ntfy qəbul etdi')
+            https.assert_not_called()
+            base.call(pc, 'state', dict(live=True, label=2, score=.95))
+            base.wait_text(desk, '#wsOutput', 'BK-KEY')
+            base.wait_text(desk, '#wsLast', 'Qapı zəngi çalır · Bark qəbul etmədi')
             assert conn.request.call_count == 1
             payload = json.loads(conn.request.call_args.kwargs['body'])
-            assert payload['title'] == 'SINAQ ♫ ✊ ⏰ ☹'
-            assert payload['message'].startswith('TEST ♫ ✊ ⏰ ☹')
-            assert desk.is_disabled('#wsTest') and desk.is_disabled('#wsProbe')
+            assert payload['title'] == 'Qapı zəngi çalır'
+            assert payload['body'].startswith('🔔 HomeSound · ')
+            assert base.FAKE_KEY not in desk.inner_text('#wsPanel')
             desk.reload()
-            if not desk.is_visible('#wsPick2'):
+            if not desk.is_visible('#wsDisable'):
                 desk.click('#wsPanel > summary')
+            if not desk.is_visible('#wsPick2'):
+                desk.click('.wsSymbols > summary')
             expect(desk.locator('#wsPick2')).to_have_value('emoji_body')
             assert desk.input_value('#wsPick4') == 'simple'
             assert desk.input_value('#wsStyle') == 'mixed'
-            base.wait_text(desk, '#wsOutput', 'ntfy qəbul etdi')
-            expect(desk.locator('#wsTest')).to_be_disabled()
-            expect(desk.locator('#wsProbe')).to_be_disabled()
-            expect(desk.locator('#wsHealth')).to_be_enabled()
-            conn.getresponse.return_value.read.return_value = b'{"healthy":true}'
-            desk.click('#wsHealth')
-            expect(desk.locator('#wsHealthOut')).to_contain_text('ntfy əlçatandır')
-            assert [call.args[:2] for call in conn.request.call_args_list] == [
-                ('POST', '/'), ('GET', '/v1/health')]
-            expect(desk.locator('#wsOutput')).to_contain_text('ntfy qəbul etdi')
+            base.wait_text(desk, '#wsOutput', 'BK-KEY')
             desk.select_option('#wsStyle', 'plain')
             for select in desk.locator('#wsExamples select').all():
                 expect(select).to_have_value('plain')
             desk.click('#wsDisable')
             expect(desk.locator('#wsEnable')).to_be_visible()
-            expect(desk.locator('#wsHealth')).to_be_hidden()
-            if desk.is_visible('#wsHealthOut'):
-                expect(desk.locator('#wsHealthOut')).to_be_empty()
-            assert conn.request.call_count == 2
+            expect(desk.locator('#wsLast')).to_be_empty()
+            expect(desk.locator('#wsOutput')).to_be_empty()
+            assert conn.request.call_count == 1
             assert not errors, errors
-            print('Watch picker, consent, two fields, reload cooldown and health check passed.')
+            print('Bark controls, mixed styles, mock rejection and reload checks passed.')
         finally:
             browser.close()
 

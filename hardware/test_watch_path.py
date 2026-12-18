@@ -18,6 +18,9 @@ import bridge
 from test_air_path import HOST, scan_qr, wait_text
 
 
+FAKE_KEY = 'BarkOfflineSample012345'
+
+
 def call(base, route, payload=None, expected=200, origin=None):
     server = urlsplit(base)
     assert server.hostname == HOST
@@ -98,77 +101,62 @@ def run(pc, phone, https):
             call(phone, 'screen', expected=404)
             call(phone, 'display.html', expected=404)
             wait_text(screen,'.mobile h2','Səs gözlənilir')
-            assert state()['watch'] == dict(status='off', enabled=False, label=0)
-            call(pc, 'watch.svg', expected=404)
-            call(pc, 'watch', {'action': 'test'}, 400)
-            call(pc, 'watch', {'action': 'prepare'}, 403, origin='http://' + urlsplit(phone).netloc)
-            call(phone, 'watch', {'action': 'prepare'}, 404)
+            off = state()['watch']
+            assert off['status'] == 'off' and not off['enabled'] and not off['saved']
+            enable = dict(action='enable', key=FAKE_KEY, consent=True, remember=False)
+            call(pc, 'watch', enable, 403, origin='http://' + urlsplit(phone).netloc)
+            call(phone, 'watch', enable, 404)
             call(phone, 'watch.svg', expected=404)
+            call(pc, 'watch', {'action': 'test'}, 400)
 
             desk.click('#wsPanel > summary')
-            desk.click('#wsPairHelp > summary')
-            desk.wait_for_selector('#wsQr')
             desk.wait_for_function('document.querySelector("#wsQr").naturalWidth > 0')
-            topic = desk.text_content('#wsTopic')
-            assert re.fullmatch(r'hs-[a-f0-9]{32}', topic)
             assert scan_qr(desk.locator('#qr').screenshot()) == phone
-            with_topic = scan_qr(desk.locator('#wsQr').screenshot())
-            assert with_topic == phone + '#watch=' + topic
-            mobile.goto(with_topic)
-            mobile.wait_for_selector('#setupWatch[open]')
-            assert mobile.url == phone
-            assert mobile.input_value('#watchCode') == topic
-            mobile.click('#watchDone')
-            mobile.goto(with_topic)
-            mobile.wait_for_selector('#setupWatch[open]')
-            assert mobile.input_value('#watchCode') == topic
-            mobile.click('#watchDone')
+            assert scan_qr(desk.locator('#wsQr').screenshot()) == bridge.BARK_STORE
+            mobile.goto(phone)
+            assert mobile.locator('#wsKey, #watchCode').count() == 0
             mobile.click('[data-preview="2"]')
             assert mobile.inner_text('.demo') == 'Önizləmə'
             mobile.click('#ack')
             assert mobile.inner_text('#total') == '0 hadisə'
             assert desk.is_disabled('#wsEnable')
             for consent in (False, 1, 'true'):
-                call(pc, 'watch', dict(action='enable', consent=consent, topic=topic), 400)
-            call(pc, 'watch', dict(action='enable', consent=True, topic='wrong'), 400)
-            call(phone, 'watch', dict(action='enable', consent=True, topic=topic), 404)
+                call(pc, 'watch', dict(enable, consent=consent), 400)
+            call(pc, 'watch', dict(enable, key='wrong'), 400)
             assert not state()['watch']['enabled']
             https.assert_not_called()
-            print('Desktop-only controls, QR fragment and explicit consent passed.')
+            print('Desktop-only controls, QR privacy and explicit consent passed.')
 
-            response.read.return_value = json.dumps(dict(event='message', topic=topic)).encode()
+            response.read.return_value = b'{"code":200}'
+            desk.fill('#wsKey', 'https://api.day.app/' + FAKE_KEY + '/example')
+            assert desk.is_disabled('#wsEnable')
             desk.check('#wsAgree')
             desk.click('#wsEnable')
-            desk.wait_for_selector('#wsTest')
+            desk.wait_for_selector('#wsDisable')
+            assert desk.input_value('#wsKey') == ''
             assert state()['watch']['status'] == 'ready'
-            call(pc, 'watch', {'action': 'rotate'}, 400)
-            # A normal connection check traverses the broker but never sends a watch alert.
-            mobile.goto(phone)
+            assert FAKE_KEY not in json.dumps(state())
             desk.wait_for_selector('#ping:enabled')
             desk.click('#ping')
             wait_text(desk, '#testResult', 'təsdiqlədi')
             https.assert_not_called()
-            assert desk.locator('#wsExamples button:enabled').count() == 4
-            call(pc, 'watch', dict(action='test', sample=True), 400)
+            desk.click('.wsSymbols > summary')
+            assert desk.locator('#wsExamples select:enabled').count() == 4
             call(pc, 'watch', dict(action='style', style='custom'), 400)
             desk.select_option('#wsStyle','simple')
             wait_text(desk, '.wsSound[data-sound="2"] strong', 'QAPI ZƏNGİ')
             desk.select_option('#wsStyle','emoji')
             wait_text(desk,'.wsSound[data-sound="2"] strong','🔔')
-            desk.click('#wsTest')
-            wait_text(desk, '#wsOutput', 'ntfy qəbul etdi')
-            assert json.loads(connection.request.call_args.kwargs['body'])['title'] == 'SINAQ · 🔔 🚪 🚨 👶'
-            assert desk.is_disabled('#wsTest')
-            assert desk.locator('#wsExamples button:disabled').count()==4
-            assert state()['watch'] == dict(status='accepted', enabled=True, label=0)
-            print('Local MQTT ping and opt-in test remained separate.')
+            https.assert_not_called()
+            print('Local MQTT ping and style previews sent no notifications.')
 
             before = json.loads(call(phone, 'events'))['cursor']
             state(label=1, score=.999)
             state(label=2, score=.89999)
             state(label=4, score=.74999999, profile='live')
             state(label=3, score=.84999999, profile='live')
-            assert state()['last'] == 0 and connection.request.call_count == 1
+            assert state()['last'] == 0
+            https.assert_not_called()
             state(label=1, score=.95, profile='live', knock=dict(hits=3, spanMs=1300, maxGapMs=800, supportMs=480))
             wait_text(mobile, '#alarm h1', 'Qapı döyülür')
             wait_text(screen,'.mobile h2','Qapı döyülür')
@@ -176,18 +164,22 @@ def run(pc, phone, https):
             assert not screen.is_visible('#wrist')
             screen.click('#concept')
             assert screen.is_visible('#wrist .hs-panel')
-            wait_text(desk, '#wsOutput', 'Qapı döyülür')
-            assert state()['watch'] == dict(status='accepted', enabled=True, label=1)
-            assert connection.request.call_count == 2
+            wait_text(desk, '#wsLast', 'Qapı döyülür · Bark qəbul etdi')
+            watch = state()['watch']
+            assert watch['status'] == 'accepted' and watch['enabled'] and watch['label'] == 1
+            assert https.call_args.args == ('api.day.app',)
+            assert connection.request.call_count == 1
+            assert connection.request.call_args.args == ('POST', '/push')
             sent = json.loads(connection.request.call_args.kwargs['body'])
-            assert sent['topic'] == topic and sent['title'] == '🚪 Qapı döyülür'
-            assert set(sent) == {'topic', 'title', 'priority', 'message'}
+            assert sent['device_key'] == FAKE_KEY and sent['title'] == '🚪 Qapı döyülür'
+            assert re.fullmatch(r'HomeSound · [0-9]{2}:[0-9]{2}:[0-9]{2}', sent['body'])
+            assert set(sent) == {'device_key', 'title', 'body', 'level', 'group'}
             data = call(phone, 'events?after=' + str(before))
-            assert topic.encode() not in data and b'watch' not in data
+            assert FAKE_KEY.encode() not in data and b'watch' not in data
             assert [item['label'] for item in json.loads(data)['events']] == ['door_knock']
             assert json.loads(data)['events'][0]['model_version']=='D0-243-BalansFon-live'
-            assert all(topic not in url for url in requests)
-            print('Confirmed knock traversed MQTT, phone and mock HTTPS. No topic in LAN requests.')
+            assert all(FAKE_KEY not in url for url in requests)
+            print('Confirmed knock reached MQTT, phone and mock Bark. Key absent from URLs.')
 
             assert screen.inner_text('.display b')=='🚪 Qapı döyülür'
             desk.select_option('#wsStyle','simple')
@@ -200,12 +192,10 @@ def run(pc, phone, https):
             wait_text(screen,'.display b','QAPI ZƏNGİ')
             assert screen.is_visible('#wrist .hs-ring')
             assert screen.inner_text('.display b')=='QAPI ZƏNGİ'
-            assert connection.request.call_count == 2
-            assert json.loads(call(pc, 'watch', {'action':'prepare'}))['topic'] == topic
-            assert json.loads(call(pc, 'watch', {'action':'rotate'}))['topic'] != topic
-            call(pc, 'watch', dict(action='enable', consent=True, topic=topic), 400)
+            assert connection.request.call_count == 1
+            assert desk.input_value('#wsKey') == '' and desk.is_disabled('#wsEnable')
             assert not errors, errors
-            print('After disable, phone kept receiving events locally. Old subscription rejected after rotation.')
+            print('After disable, phone kept receiving events locally. No key retained in UI.')
         finally:
             browser.close()
 
