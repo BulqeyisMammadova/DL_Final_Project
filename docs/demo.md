@@ -1,6 +1,29 @@
 # HomeSound demo (W5)
 
-## Quraşdırma
+## V3.4 bildiriş yolları
+
+1. [Quraşdırma qaydasına](deployment.md) uyğun olaraq `hardware\BASLA.cmd` ilə aç. Aktiv nümayiş varsa ikinci nüsxəni başlatma. iPhone-da cari sessiyanın Flow səhifəsini Safari-də açıq saxla. **MQTT-ni yoxla** bağlantını və brauzer cavabını sınayır. Bu addım mikrofondan səs almır.
+2. **Wi-Fi ilə başlat** seçiləndə lövhədən gələn PCM axınını kompüterdəki Chrome worker emal edir. `other` səssizdir. Sinif üzrə təkrar bildirişə beş saniyə fasilə verilir. Yeni Flow sessiyası cari hadisə nömrəsindən başlayır.
+3. Saat üçün ayrıca, razılıqla aktivləşən ntfy yolu var. **ntfy-ni yoxla** serverə çıxışı sınayır. Serverin cavabı, iPhone bildirişi, saatdakı mətn və vibrasiya dörd ayrı müşahidədir. Mövzu adını və qoşulma məlumatlarını paylaşma.
+4. Safari səhifəsi ön planda yerli hadisə göstərir. Telefon kilidli olanda sistem bildirişi üçün ntfy icazəsi, iOS bildiriş ayarları və saatda yönləndirmə ayrıca yoxlanmalıdır. Expo Go ön planda HTTP sorğusu edir və icazə olduqda yerli bildiriş yarada bilir.
+
+## Cihaz sınağı üçün boş protokol
+
+Hər sınaq üçün faktiki səsi, modeli, tək bir hadisənin başlanğıcını, telefon və saatda göründüyü vaxtı qeyd et. Eyni saatla ölçülmüş gecikmələri millisaniyə ilə yaz. Ölçülməyən xana boş qalır.
+
+| Marşrut və ssenari | İcazə | Ön plan / fon | Kilidli ekran | Telefon bildirişi | Saat mətni | Vibrasiya | Telefon ms | Saat ms | Qeyd |
+|---|---|---|---|---|---|---|---|---|---|
+| Safari · MQTT bağlantı sınağı | | | | | | | | | |
+| Safari · fiziki səs → model | | | | | | | | | |
+| ntfy → iPhone · fon | | | | | | | | | |
+| ntfy → iPhone → HONOR Watch 4 · kilidli | | | | | | | | | |
+| ntfy · icazə rədd edilib | | | | | | | | | |
+| Android · mock düyməsi | | | | | | | | | |
+| Android · real MQTT | | | | | | | | | |
+| Wi-Fi kəsilib bərpa olunub | | | | | | | | | |
+| Digər səs, danışıq, masa döyülməsi | | | | | | | | | |
+
+## Android quraşdırması
 
 1. Android Studio-da layihəni aç, telefonu USB ilə qoş (USB debugging aktiv).
 2. Run (▶) ilə tətbiqi telefona yüklə.
@@ -11,9 +34,8 @@
 
 ## Hazırkı vəziyyət
 
-* Tətbiq mock hadisələrlə işləyir (5 düymə: other, door_knock, doorbell, alarm, baby_cry).
-* Bütün hadisələr tək giriş nöqtəsindən keçir: `HomeSoundEvent` data class və `handleEvent(event)` funksiyası. MQTT-dən gələn hadisə də bu funksiyaya verilir, dublikat qoruması və bildiriş məntiqi dəyişmir.
-* MQTT hissəsi W4 tərəfindən tətbiqə inteqrasiya oluna bilər (W5 üçün giriş nöqtəsi hazırdır). Bu halda W4 broker, topic və JSON formatını təyin edir. Tətbiqdə MQTT kitabxanası (`hivemq-mqtt-client`) və INTERNET icazəsi əlavə edilib.
+* Mock sınağında beş düymə ilə tətbiqin bildiriş məntiqi yoxlanılır.
+* Android-də real MQTT sınağı üçün ayrıca əlçatan LAN brokeri, `homesound/events` mövzusuna hadisələri ötürən körpü və tətbiqdə uyğun abunəçi tələb olunur. V3.4 daxili brokeri yalnız kompüterdəki iki müştəri üçündür. Bu branch-dəki Android düymələri mock hadisə yaradır.
 
 ## Gözlənilən davranış
 
@@ -25,7 +47,7 @@
 |alarm|"Alarm səsi"|var|
 |baby_cry|"Uşaq ağlaması" (ayrıca hadisə)|var|
 
-## Sınaq nəticələri (real cihazda)
+## Əvvəlki Android mock sınaqları (real cihazda)
 
 |Sınaq|Nəticə|Qeyd|
 |-|-|-|
@@ -42,4 +64,4 @@
 
 * Saat qolda olmayanda mətn saata gəlir, amma vibrasiya və ekranın yanması olmur. Bu HONOR Watch 4-ün wear detection xüsusiyyətidir, tətbiqdən asılı deyil. Demo zamanı saat qolda olmalıdır.
 * Hər sinif üçün fərqli vibrasiya ritmi saatda yoxlanılmayıb. Əsas tələb mətn və standart vibrasiyadır.
-* Hadisələr hələ mock düymələrlə yaradılır, MQTT ilə real səs-saat axını sınaqdan keçirilməyib.
+* Cədvəldəki əvvəlki nəticələr mock hadisələrə aiddir. Real səsdən saata qədər çatdırılma ayrıca sınaq gözləyir.

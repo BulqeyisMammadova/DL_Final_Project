@@ -26,6 +26,11 @@ HOST = '127.0.0.1'
 def scan_qr(image):
     from ctypes import c_char_p, c_int, c_uint, c_ulong, c_void_p
     from PIL import Image
+    if sys.platform == 'win32':
+        import zxingcpp
+        result = zxingcpp.read_barcode(Image.open(io.BytesIO(image)).convert('L'))
+        assert result is not None
+        return result.text
     z = ctypes.CDLL('libzbar.so.0')
 
     def api(name, result, *args):
@@ -51,10 +56,12 @@ def scan_qr(image):
 
 
 class Sender:
-    def __init__(self, sock, secret):
+    def __init__(self, sock, secret, receiver_port):
+        import air
         self.sock = sock
-        self.sock.bind((HOST, 4211))
-        self.sock.connect((HOST, 4210))
+        self.sock.bind((HOST, 0))
+        air.BOARD_PORT = self.sock.getsockname()[1]
+        self.sock.connect((HOST, receiver_port))
         self.secret = secret
         self.nonce = None
         self.challenge = None
@@ -114,7 +121,7 @@ def run(link, pc, phone, sock):
         assert (w.getnchannels(), w.getframerate(), w.getsampwidth()) == (1, 16000, 2)
         pcm = w.readframes(w.getnframes())
     key = secrets.token_bytes(32)
-    sender = Sender(sock, key)
+    sender = Sender(sock, key, link.air._socket.getsockname()[1])
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM','/tmp/chromium'),
                                     headless=True, args=['--no-sandbox','--disable-dev-shm-usage'])
@@ -202,6 +209,14 @@ def main():
         import air, bridge
         for module in (air,bridge):
             module.PRIVATE.append(ipaddress.ip_network('127.0.0.0/8'))
+        air.PORT = 0
+        bridge.win_access.PHONE_PORTS = ()
+        # Restrict the test receiver to loopback even when another LAN is active.
+        from types import SimpleNamespace
+        class LocalSocket(socket.socket):
+            def bind(self, address):
+                return super().bind((HOST, address[1]))
+        air.socket = SimpleNamespace(**dict(vars(socket), socket=LocalSocket))
         link,lan,desk,pc,phone = bridge.start(HOST)
         try:
             assert not link.air.status()['paired']
@@ -212,6 +227,7 @@ def main():
                 server.shutdown()
                 server.server_close()
             link.air.close()
+            link.watch.close()
             link.bus.close()
 
 

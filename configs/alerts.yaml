@@ -1,5 +1,5 @@
 # HomeSound alert davranışı (W5)
-# Status: telefon və HONOR Watch 4 üzərində real cihazda yoxlanılıb (saat qolda olanda).
+# Əvvəlki cihaz nəticələri Android mock sınağına aiddir.
 
 class_map_version: "5class-v1"
 
@@ -42,12 +42,32 @@ phone_vibration:
 
 repeat_rules:
   one_notification_per_event_id: true   # eyni event_id ikinci dəfə bildiriş yaratmır
-  cooldown_s: null                      # validation əsasında W2/W4/W5 ilə təyin ediləcək
-  show_old_events_after_reconnect: false   # MQTT inteqrasiyasından sonra yoxlanacaq
+  cooldown_s: 5
+  cooldown_scope: per_class
+  show_old_events_after_reconnect: false
+
+# Marşrut təsviri. Canlı modelin qərar qaydaları hardware/pc daxilindədir.
+routes:
+  safari:
+    transport: "private_loopback_mqtt_to_lan_http"
+    foreground_only: true
+    native_notification: false
+  iphone_watch:
+    transport: "opt_in_ntfy_to_iphone_to_honor_watch_4"
+    server_acceptance_confirms_device_delivery: false
+    verified_on_device: false
+  android_mock:
+    source: "local_test_buttons"
+    verified_on_device: true
+  android_mqtt:
+    topic: "homesound/events"
+    requires_separate_lan_broker: true
+    verified_on_device: false
 
 watch:
   device: "HONOR Watch 4"
   first_requirement: "mətn + real cihazda yoxlanmış standart vibrasiya"
   custom_rhythm: false                  # yalnız cihaz dəstəyi təsdiqlənərsə
-  verified_on_device: true              # 4 hadisə: mətn + vibrasiya + ekran yanması
+  verified_on_device: true              # Yalnız əvvəlki Android mock sınağı
+  verification_scope: "android_mock"
   wear_detection_note: "Saat qolda olmayanda mətn gəlir, vibrasiya və ekran yanması olmur."

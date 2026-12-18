@@ -48,6 +48,13 @@ class TestStartup(unittest.TestCase):
         udp = SimpleNamespace(**dict(vars(socket), socket=LoopbackSocket))
         use(patch.object(air, 'socket', udp))
         use(patch.object(air, 'PORT', 0))
+        # Reserve two OS-assigned ports for the fallback and firewall mocks.
+        # Keep both sockets until their distinct numbers are known.
+        with socket.socket() as a, socket.socket() as b:
+            a.bind((HOST, 0))
+            b.bind((HOST, 0))
+            ports = (a.getsockname()[1], b.getsockname()[1])
+        use(patch.object(bridge.win_access, 'PHONE_PORTS', ports))
 
     def occupy(self, kind, port=0):
         sock = self.stack.enter_context(socket.socket(socket.AF_INET, kind))
@@ -81,13 +88,10 @@ class TestStartup(unittest.TestCase):
             client.close()
 
     def test_phone_port_in_use_selects_bound_port_for_qr_and_access(self):
-        try:
-            first = self.occupy(socket.SOCK_STREAM, 8765)
-        except OSError:
-            # Another local test already holds 8765. Do not contact or stop it.
-            first = None
+        busy = bridge.win_access.PHONE_PORTS[0]
+        first = self.occupy(socket.SOCK_STREAM, busy)
         link, port, pc, phone = self.start()
-        self.assertNotEqual(port, 8765)
+        self.assertNotEqual(port, busy)
         self.assertEqual(urlsplit(phone).port, port)
         self.assertTrue(urlsplit(phone).path.startswith('/p/'))
         self.assertEqual(link.watch_url, phone)
@@ -96,8 +100,7 @@ class TestStartup(unittest.TestCase):
         self.assertEqual(self.fetch(phone), b'phone')
         self.assertEqual(link.air_error, '')
         self.access.assert_called_once_with(HOST, port, True)
-        if first is not None:
-            self.assertEqual(first.getsockname(), (HOST, 8765))
+        self.assertEqual(first.getsockname(), (HOST, busy))
 
     def test_no_access_change_for_dynamic_phone_port(self):
         busy = self.occupy(socket.SOCK_STREAM).getsockname()[1]

@@ -1,0 +1,13 @@
+**
+!hardware/
+hardware/*
+!hardware/air.py
+!hardware/backend.py
+!hardware/bridge.py
+!hardware/instance.py
+!hardware/qrencoder.py
+!hardware/watchpush.py
+!hardware/win_access.py
+!hardware/mqt/
+hardware/mqt/*
+!hardware/mqt/__init__.py

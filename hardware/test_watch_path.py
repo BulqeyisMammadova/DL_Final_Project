@@ -217,6 +217,7 @@ def main():
             patch.object(air, 'PRIVATE', air.PRIVATE + [loopback]), \
             patch.object(bridge, 'PRIVATE', bridge.PRIVATE + [loopback]), \
             patch.object(air.Air, 'start'), \
+            patch.object(bridge.win_access, 'PHONE_PORTS', ()), \
             patch('watchpush.http.client.HTTPSConnection') as https:
         link, lan, desk, pc, phone = bridge.start(HOST)
         try:

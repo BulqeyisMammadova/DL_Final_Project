@@ -46,7 +46,10 @@ def run():
             except RuntimeError:pass
             else:raise AssertionError('no key')
             channel.set_key(auth)
-            assert filename.read_bytes()==auth and not (filename.stat().st_mode & 0o077)
+            assert filename.read_bytes()==auth
+            # Windows ACLs are not represented by POSIX group/other mode bits.
+            if os.name == 'posix':
+                assert not (filename.stat().st_mode & 0o077)
             assert air.Air(host,filename).status()['paired']
             h=b'HSB1'+secrets.token_bytes(16)
             a.sendto(h+digest(h),dest)
