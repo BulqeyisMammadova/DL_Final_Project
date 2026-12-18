@@ -81,7 +81,7 @@ def test_other_and_per_class_exact_cooldown(link):
 
 def test_stale_delivery_after_disconnect(link):
     link.bus = Mock(ready=True)
-    link.publish(4, 0.75)
+    link.publish(4, 0.90)
     old = link.bus.publish.call_args.args[0]
     with patch.object(bridge, "time") as clock:
         clock.monotonic.return_value = time.monotonic() + 4

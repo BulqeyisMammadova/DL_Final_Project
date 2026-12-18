@@ -29,16 +29,16 @@ class DoorbellGate(unittest.TestCase):
         self.link.bus.publish.assert_called_once()
 
     def test_baby_threshold_precedes_rounding_and_cooldown(self):
-        for score in (0.57, 0.74999, 0.74999999):
+        for score in (0.442, 0.75, 0.89999, 0.89999999):
             with self.subTest(score=score):
                 self.assertEqual(self.detect(4, score)['last'], 0)
                 self.link.bus.publish.assert_not_called()
                 self.assertFalse(self.link.pending)
                 self.assertNotIn(4, self.link.cooldowns)
-        self.assertEqual(self.detect(4, 0.75)['label'], 4)
+        self.assertEqual(self.detect(4, 0.90)['label'], 4)
         self.link.bus.publish.assert_called_once()
         event = self.link.bus.publish.call_args.args[0]
-        self.assertEqual((event['label'], event['score']), ('baby_cry', 0.75))
+        self.assertEqual((event['label'], event['score']), ('baby_cry', 0.90))
         self.detect(4, 0.95)
         self.link.bus.publish.assert_called_once()
 

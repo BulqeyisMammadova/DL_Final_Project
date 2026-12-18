@@ -23,6 +23,24 @@ class BalansFonBundle(TestCase):
             dashboard.write_text(MODEL_SHA + '<input id="wsKey"><button id="wsEnable">')
             bridge.check_dashboard()
 
+    def test_optional_report_requires_verified_bytes(self):
+        import import_release as release
+        from hashlib import sha256
+        from zipfile import ZipFile
+        body = b'<html><head></head></html>'
+        with TemporaryDirectory() as tmp, patch.object(release, 'ASSETS', {}):
+            root = Path(tmp)
+            with ZipFile(root / 'report.zip', 'w') as z:
+                z.writestr('results.html', body)
+            self.assertRaises(ValueError, release.install, root / 'report.zip', root)
+            self.assertFalse((root / 'results.html').exists())
+            with patch.object(release, 'REPORTS', {sha256(body).hexdigest()}):
+                release.install(root / 'report.zip', root)
+                self.assertEqual((root / 'results.html').read_bytes(), body)
+                (root / 'results.html').write_bytes(b'local')
+                release.install(root / 'report.zip', root)
+                self.assertEqual((root / 'results.html').read_bytes(), b'local')
+
     def test_three_exact_heads(self):
         folder = Path(__file__).resolve().parent / 'balans_fon'
         models = dict(selected_checkpoints(folder))
@@ -36,8 +54,8 @@ class BalansFonBundle(TestCase):
         from hashlib import sha256
         import import_release as release
 
-        old = b'old<pre id="license">asset</pre><script>old</script>'
-        new = b'new<pre id="license">asset</pre><script>client</script>'
+        old = b'old<pre id="license">live:[0,.5,.9,.85,.75]</pre><script>old</script>'
+        new = b'new<pre id="license">live:[0,.5,.9,.85,.9]</pre><script>client</script>'
         digest = sha256(old).hexdigest()
         with TemporaryDirectory() as tmp, patch.object(release, 'PREVIOUS', {digest}), \
                 patch.dict(release.ASSETS, {'pc/app.html': sha256(new).hexdigest()}):

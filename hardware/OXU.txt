@@ -26,7 +26,7 @@ Statuslar
 • Açarı bilən şəxs telefonuna bildiriş göndərə bilər. “Yadda saxla” seçilərsə, Windows DPAPI ilə şifrəli nüsxə %LOCALAPPDATA%\HomeSoundWiFi\bark.dpapi faylında saxlanır. “Bark-ı söndür” göndərişi dayandırır. Saxlanmış açarı silmək üçün “Açarı sil” seç. Bu əməl Bark tətbiqində açarı dəyişmir. HomeSound prototipdir. Təhlükəyə qarşı yeganə xəbərdarlıq vasitəsi kimi istifadə etmə.
 
 Model
-“Canlı” rejimində qapı zəngi 90%, siqnal 85%, körpə ağlaması 75% həddini keçməli və ya həddə çatmalıdır. Qapı döyülməsi üçün 2,5 saniyə ərzində ən azı 3 zərbə və 50%-dən aşağı olmayan iki uyğun qərar lazımdır. “Model hədləri” rejimində qapı zəngi 60%-dir, körpə ağlaması üçün əlavə hədd yoxdur və tək zərbə kifayət edə bilər. Rejimi dəyişmək üçün əvvəlcə dinləməni dayandır.
+“Canlı” rejimində qapı zəngi 90%, siqnal 85%, körpə ağlaması 90% həddini keçməli və ya həddə çatmalıdır. Qapı döyülməsi üçün 2,5 saniyə ərzində ən azı 3 zərbə və 50%-dən aşağı olmayan iki uyğun qərar lazımdır. “Model hədləri” rejimində qapı zəngi 60%-dir, körpə ağlaması üçün əlavə hədd yoxdur və tək zərbə kifayət edə bilər. Rejimi dəyişmək üçün əvvəlcə dinləməni dayandır.
 
 Windows və şəbəkə
 • Python 3.9+ tələb olunur. Kompüterdəki Python 3.11 birinci yoxlanılır. Yeni paket yüklənmir. Wi-Fi ünvanı, portlar və HomeSound üçün Windows Firewall icazəsi yoxlanır. Nəticə Chrome-da yuxarıda görünür.

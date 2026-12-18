@@ -3,7 +3,7 @@
 // thresholds and checks for a knock sequence separately in the worker.
 export const gates={
  validation:[0,.50,.60,.85,0],
- live:[0,.50,.90,.85,.75]
+ live:[0,.50,.90,.85,.90]
 };
 export function decide(scores,profile){
  if(!Object.hasOwn(gates,profile))throw Error('Rejim seçilməyib.');

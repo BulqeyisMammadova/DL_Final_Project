@@ -4,18 +4,18 @@ The INMP441 microphone streams audio from the NodeMCU to a Windows PC over Wi-Fi
 
 ## Windows quick start
 
-Use the separately distributed **HS_Bark.zip**. Extract it to its own folder and open **BASLA.cmd**. For Azerbaijani instructions see [OXU.txt](OXU.txt).
+Use the separately distributed **HomeSound_Bark_90.zip**. Extract it to its own folder and open **BASLA.cmd**. For Azerbaijani instructions see [OXU.txt](OXU.txt).
 
-After pulling this branch, users with the original V3.4, V3.4.1 or V3.4.2 assets already installed can close HomeSound and run **hardware/BASLA.cmd**. It upgrades the verified dashboard from the local assets and saves the previous copy in the same folder. No download or board update is needed for that path.
+After pulling this branch, users with the original V3.4 through V3.4.3 assets already installed can close HomeSound and run **hardware/BASLA.cmd**. It upgrades the verified dashboard from the local assets and saves the previous copy in the same folder. No download or board update is needed for that path.
 
 For a fresh Git checkout with the tested model and firmware, use Python 3.9+ and run the following in PowerShell from the repository root. The release ZIP stays outside Git.
 
 ```powershell
-py -3 hardware/import_release.py "$HOME\Downloads\HS_Bark.zip"
+py -3 hardware/import_release.py "$HOME\Downloads\HomeSound_Bark_90.zip"
 .\hardware\BASLA.cmd
 ```
 
-The importer checks SHA-256 for the dashboard with embedded model weights, the USB setup page with firmware and the CC0 doorbell sample. It installs only these three local files. It backs up recognized V3.4 through V3.4.2 dashboards locally before upgrading them. If the importer encounters an unrecognized file, move it outside the checkout and rerun the command. The launcher rejects dashboards that lack the expected model fingerprint. See [DEVELOP.md](DEVELOP.md) for rebuild instructions.
+The importer checks SHA-256 for the dashboard with embedded model weights, the USB setup page with firmware and the CC0 doorbell sample. If included, the verified results page is imported for the desktop only. Existing reports are left untouched. It backs up recognized V3.4 through V3.4.3 dashboards locally before upgrading them. If the importer encounters an unrecognized file, move it outside the checkout and rerun the command. The launcher rejects dashboards that lack the expected model fingerprint. See [DEVELOP.md](DEVELOP.md) for rebuild instructions.
 
 1. Close any previous HomeSound terminal with Ctrl+C. For Safari, put the computer and iPhone on the same trusted network. Keep the terminal open. Approve the optional Private-network firewall rules only if appropriate for that network.
 2. For the optional local display, scan the main QR code using the iPhone camera and open the link in Safari. Click **MQTT-ni yoxla** and check the receipt on the PC. Keep this session link and QR code private. This check uses no microphone or Bark notification.
@@ -36,7 +36,7 @@ The [three trained classifiers](balans_fon/weights) from job 243 use the same fr
 
 | Profile | Knock | Doorbell | Alarm | Baby crying |
 | --- | --- | --- | --- | --- |
-| Canlı (default) | 50% and three hits in 2.5 seconds with two model votes | 90% | 85% | 75% |
+| Canlı (default) | 50% and three hits in 2.5 seconds with two model votes | 90% | 85% | 90% |
 | Model hədləri | 50% | 60% | 85% | Winning class |
 
 Stop listening to switch profiles. The winning class must meet its own threshold. The PC suppresses repeat alerts for the same class for five seconds.

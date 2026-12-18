@@ -7,7 +7,7 @@ const source=fs.readFileSync(path.join(__dirname,'pc/decision.js'),'utf8');
    [1,.49999999,0,0],[1,.50,1,1],[1,.70,1,1],
    [2,.57,0,0],[2,.59999999,0,0],[2,.60,0,2],[2,.89999999,0,2],[2,.90,2,2],[2,.98,2,2],
    [3,.57,0,0],[3,.80,0,0],[3,.84999999,0,0],[3,.85,3,3],
-   [4,.23,0,4],[4,.70,0,4],[4,.74999999,0,4],[4,.75,4,4]
+   [4,.23,0,4],[4,.442,0,4],[4,.75,0,4],[4,.89999999,0,4],[4,.90,4,4],[4,.95,4,4]
  ]){
   const raw=Array(5).fill((1-score)/4);raw[id]=score;
   for(const [profile,label] of Object.entries({live,validation})){
@@ -23,7 +23,9 @@ const source=fs.readFileSync(path.join(__dirname,'pc/decision.js'),'utf8');
  assert.equal(decide([0,0,.52,0,.48],'validation').label,0,'a rejected winner never promotes the runner-up');
  assert.equal(scoreText(.49999999,1,'live'),'<50,0%');
  assert.equal(scoreText(.59999999,2,'validation'),'<60,0%');
- assert.equal(scoreText(.74999999,4,'live'),'<75,0%');
+ assert.equal(scoreText(.442,4,'live'),'44,2%');
+ assert.equal(scoreText(.89999999,4,'live'),'<90,0%');
+ assert.equal(scoreText(.90,4,'live'),'90,0%');
  assert.equal(scoreText(.84999999,3,'live'),'<85,0%');
  assert.equal(scoreText(.89999999,2,'live'),'<90,0%');
  assert.equal(scoreText(.57,4,'validation'),'57,0%');

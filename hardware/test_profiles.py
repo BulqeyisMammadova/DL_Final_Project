@@ -14,7 +14,7 @@ class ProfileGate(unittest.TestCase):
         return self.link.pc(dict(live=True, label=label, score=score, profile=profile, **extra))
 
     def test_live_minimum_before_cooldown_or_rounding(self):
-        for label, floor in ((3, .85), (4, .75)):
+        for label, floor in ((3, .85), (4, .90)):
             self.detect(label, floor - .00000001)
             self.assertNotIn(label, self.link.cooldowns)
             self.assertEqual(self.detect(label, floor)['label'], label)

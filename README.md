@@ -24,7 +24,7 @@ Audio files are not stored in this repository. See docs/dataset.md for download 
 
 ## W4 hardware and live alerts
 
-For **V3.4.3 Bark · Balans+Fon** on Windows, [import the three assets from `HS_Bark.zip`](docs/deployment.md) and run [hardware/BASLA.cmd](hardware/BASLA.cmd). The ESP8266 streams audio over Wi-Fi. A Chrome worker on the PC runs YAMNet and three D0 heads. The PC bridge uses its own loopback-only MQTT broker.
+For **V3.4.3 Bark · Balans+Fon** on Windows, [import the three assets from `HomeSound_Bark_90.zip`](docs/deployment.md) and run [hardware/BASLA.cmd](hardware/BASLA.cmd). The ESP8266 streams audio over Wi-Fi. A Chrome worker on the PC runs YAMNet and three D0 heads. The PC bridge uses its own loopback-only MQTT broker.
 
 | Route | What delivery means |
 |---|---|
